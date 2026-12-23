@@ -1,5 +1,4 @@
 // One preference shared by CSS, the gallery, replay and the Fluxo renderer.
-const system = matchMedia('(prefers-reduced-motion: reduce)')
 const root = document.documentElement
 const key = 'jps-motion'
 let choice: string | null = null
@@ -27,8 +26,7 @@ export function motionLabel() {
   control.querySelector('span')!.textContent = label
 }
 function apply() {
-  root.dataset.motion =
-    choice === 'full' || choice === 'reduced' ? choice : system.matches ? 'reduced' : 'full'
+  root.dataset.motion = choice === 'reduced' ? 'reduced' : 'full'
   motionLabel()
   motion.events.dispatchEvent(new Event('change'))
 }
@@ -39,7 +37,6 @@ control.onclick = () => {
   } catch {}
   apply()
 }
-system.addEventListener('change', apply)
 apply()
 
 export function reveal(element: Element, distance = 10, delay = 0) {

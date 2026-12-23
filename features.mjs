@@ -41,6 +41,8 @@ try {
       await p.waitForTimeout(100)
       await p.screenshot({ path: '../' + name + '-' + width + '.png' })
     }
+    assert.equal(await p.getAttribute('html', 'data-motion'), 'full')
+    await click('#motion') // Exercise the demos with motion explicitly paused.
     await check('Inicio')
     await click('#theme')
     if (!offline) await p.reload()

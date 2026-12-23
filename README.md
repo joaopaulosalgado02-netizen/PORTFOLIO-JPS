@@ -52,8 +52,8 @@ Os testes usam Playwright com Chromium. A variável `CHROME` pode indicar o exec
 - `source.ts` seleciona os trechos exibidos no inspetor.
 - `flux.ts` e `sculpture.ts` desenham o Fluxo em WebGL 2. O clique reúne as partículas no desenho da marca jps. Outro clique solta a corrente. Arraste ou use as setas para girar. Enter e espaço também acionam a transformação.
 - `flow-control.ts` controla gestos, rotação, interpolação e suspensão fora da tela. `particles.ts` gera a assinatura tipográfica e uma versão animada de 13 mil partículas em Canvas 2D quando o WebGL 2 fica indisponível. Sem nenhum contexto gráfico, duas imagens por tema preservam o clique.
-- `motion.ts` unifica a preferência de movimento para a página, o Fluxo, as demos e a galeria. O controle ao lado da instrução de gesto liga e pausa as animações. A escolha explícita prevalece sobre a preferência do sistema até que os dados locais sejam apagados.
+- `motion.ts` unifica a preferência de movimento para a página, o Fluxo, as demos e a galeria. O controle ao lado da instrução de gesto liga e pausa as animações. As animações começam ativas, inclusive quando o sistema pede movimento reduzido. Só a pausa escolhida no site desativa o movimento por padrão nas próximas visitas.
 - `terrain.mjs` calcula um relevo sintético e extrai curvas de nível com [D3 Contour](https://d3js.org/d3-contour). Execute `npm run terrain` após editar o gerador.
 - `public/` e `media/` guardam as capturas e mídias usadas. As fontes são locais. Os avisos de licença estão em `licenses/`.
 
-O tema fica salvo no navegador quando o armazenamento local está disponível. O site respeita a preferência do sistema por movimento reduzido. A tecla Esc sai do zoom, fecha o painel atual ou retorna à galeria.
+O tema e a escolha de movimento ficam salvos no navegador quando o armazenamento local está disponível. A tecla Esc sai do zoom, fecha o painel atual ou retorna à galeria.

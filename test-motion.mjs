@@ -52,8 +52,18 @@ try {
     const model = p.locator('#model')
     const press = (s) => (mobile ? p.tap(s) : p.click(s))
     await p.waitForSelector('#model[data-engine="' + engine + '"]')
-    assert.equal(await p.getAttribute('html', 'data-motion'), 'reduced')
+    // A fresh visit must animate even when the OS requests reduced motion.
+    assert.equal(await p.getAttribute('html', 'data-motion'), 'full')
+    assert.equal(await p.getAttribute('#motion', 'aria-label'), 'Pausar animações')
     const draws = () => p.evaluate(() => window.draws)
+    if (engine !== 'still') await p.waitForFunction((n) => window.draws >= n + 4, await draws())
+    await press('#motion')
+    if (!offline) {
+      await p.reload()
+      await p.waitForSelector('#model[data-engine="' + engine + '"]')
+    }
+    assert.equal(await p.getAttribute('html', 'data-motion'), 'reduced')
+    assert.equal(await p.getAttribute('#motion', 'aria-label'), 'Ativar animações')
     await p.waitForTimeout(250)
     const n = await draws()
     await p.waitForTimeout(200)
