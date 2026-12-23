@@ -1,3 +1,4 @@
+import { motion } from './motion'
 import button from './media/button.png'
 import clip from './media/replay.mp4'
 import { replayStages } from './flows'
@@ -25,7 +26,7 @@ export function replay(body: HTMLElement, en: boolean) {
   const again = body.querySelector<HTMLButtonElement>('.play-again')!
   const slow = body.querySelector<HTMLButtonElement>('.slow')!
   const status = body.querySelector<HTMLElement>('.replay-status')!
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+
   const timers: number[] = []
   status.textContent = labels[0]
   again.disabled = slow.disabled = true
@@ -39,7 +40,7 @@ export function replay(body: HTMLElement, en: boolean) {
     video.pause()
     video.controls = false
     trigger.disabled = again.disabled = slow.disabled = true
-    for (const { stage, delay } of replayStages(reduce)) {
+    for (const { stage, delay } of replayStages(motion.reduced)) {
       timers.push(
         window.setTimeout(() => {
           body.dataset.stage = stage

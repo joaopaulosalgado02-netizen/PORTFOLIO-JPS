@@ -359,3 +359,218 @@ footer,
     font-size: 12px;
   }
 }
+
+/* Motion control shares the gesture hint's space on narrow displays. */
+.drag .gesture {
+  max-width: 29vw;
+  line-height: 1.5;
+}
+#motion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--hair);
+  border-radius: 28px;
+  color: var(--ink);
+  background: var(--paper);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.35s;
+}
+#motion:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+#motion span,
+#motion .play,
+[data-motion='reduced'] #motion .pause {
+  display: none;
+}
+[data-motion='reduced'] #motion {
+  width: auto;
+  gap: 7px;
+  padding: 0 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 550 13px 'Inter Variable';
+  letter-spacing: -0.03em;
+}
+[data-motion='reduced'] #motion .play,
+[data-motion='reduced'] #motion span {
+  display: block;
+}
+[data-motion='reduced'] #motion svg {
+  color: var(--fire);
+}
+[data-motion='reduced'] .drag .gesture {
+  display: none;
+}
+#model canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#model {
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#model .still {
+  position: absolute;
+  inset: 0;
+  background: center/contain no-repeat;
+  transition:
+    opacity 0.7s,
+    transform 0.85s cubic-bezier(0.2, 0.8, 0.22, 1);
+  pointer-events: none;
+}
+#model .still:last-child {
+  opacity: 0;
+  transform: rotate(-16deg) scale(0.74);
+}
+#model[aria-pressed='true'] .still:first-child {
+  opacity: 0;
+  transform: rotate(23deg) scale(0.65);
+}
+#model[aria-pressed='true'] .still:last-child {
+  opacity: 1;
+  transform: none;
+}
+[data-motion='full']
+  :is(.intro p, .drag, #lang, body, .mode-switch, .book, .products .product button, .p0, .p1) {
+  transition:
+    background-color 0.42s,
+    color 0.32s,
+    border-color 0.32s,
+    opacity 0.36s;
+}
+[data-motion='full']
+  :is(
+    nav a,
+    .launch,
+    .source-link,
+    .external,
+    .sheet-head button,
+    .next span,
+    .links a:not(.circle),
+    .surfaces button,
+    .devices button
+  ) {
+  transition:
+    color 0.26s,
+    background-color 0.26s,
+    border-color 0.26s,
+    scale 0.25s cubic-bezier(0.25, 0.9, 0.26, 1.5);
+}
+[data-motion='full'] :is(button, .links a, nav a):active {
+  scale: 0.96;
+}
+[data-motion='full'] .card:active .poster {
+  scale: 0.984;
+}
+[data-motion='full'] .card .poster {
+  transition: scale 0.36s cubic-bezier(0.25, 0.8, 0.26, 1.35);
+}
+[data-motion='full'].code-view .inspect {
+  animation: tag-in 0.48s cubic-bezier(0.2, 0.8, 0.22, 1) both;
+}
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .drag .gesture {
+    white-space: normal;
+  }
+}
+@media (max-width: 760px) {
+  .foot .drag {
+    bottom: 88%;
+    font-size: 9px;
+  }
+  .drag .gesture {
+    max-width: none;
+  }
+  #motion {
+    width: 32px;
+    height: 32px;
+  }
+  [data-motion='reduced'] #motion {
+    font-size: 12px;
+    height: 34px;
+  }
+  .stage {
+    padding-bottom: 30px;
+  }
+}
+.mode-switch {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  --rail: 4px;
+}
+.mode-switch::before {
+  content: '';
+  position: absolute;
+  top: var(--rail);
+  bottom: var(--rail);
+  left: var(--rail);
+  width: calc(50% - var(--rail) - 1px);
+  border-radius: 44px;
+  z-index: -1;
+  background: var(--ink);
+  transition:
+    transform 0.42s cubic-bezier(0.2, 0.84, 0.24, 1),
+    background-color 0.32s;
+}
+.mode-switch.show-code::before {
+  transform: translateX(calc(100% + 2px));
+}
+.mode-switch button {
+  justify-content: center;
+}
+.mode-switch button[aria-pressed='true'] {
+  background: transparent;
+}
+@media (max-width: 760px) {
+  .mode-switch {
+    --rail: 3px;
+  }
+}
+[data-motion='full'] main:before {
+  transition:
+    background-color 0.38s,
+    opacity 0.38s;
+}
+[data-motion='full'] .hero {
+  background: none;
+}
+[data-motion='full'] .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  mask: radial-gradient(ellipse 44% 48% at 18% 49%, #000 10%, transparent 102%);
+  transition: background-color 0.42s;
+  pointer-events: none;
+}
+.hero {
+  position: relative;
+}
+@media (max-width: 760px) {
+  [data-motion='full'] .hero::before {
+    mask: radial-gradient(ellipse 80% 35% at 28% 28%, #000 10%, transparent 100%);
+  }
+}
+#model[data-engine='still'] {
+  cursor: pointer;
+}

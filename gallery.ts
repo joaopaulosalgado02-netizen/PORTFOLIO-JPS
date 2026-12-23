@@ -1,3 +1,4 @@
+import { motion } from './motion'
 import { imageUrl } from './images'
 import { projects } from './projects'
 import './gallery.css'
@@ -24,7 +25,7 @@ const icons = [
     `<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">${d}</svg>`,
 )
 
-export function createGallery(dialog: HTMLDialogElement, reduce: MediaQueryList, isEnglish: () => boolean) {
+export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolean) {
   let active = 0,
     origin: HTMLElement,
     closing = false,
@@ -53,7 +54,7 @@ export function createGallery(dialog: HTMLDialogElement, reduce: MediaQueryList,
       origin.focus({ preventScroll: true })
       closing = false
     }
-    if (reduce.matches) {
+    if (motion.reduced) {
       finish()
       return
     }
@@ -143,7 +144,8 @@ export function createGallery(dialog: HTMLDialogElement, reduce: MediaQueryList,
           : en
             ? 'Homepage of '
             : 'Página inicial de ') + p.name
-      if (!reduce.matches)
+      if (motion.reduced) frame.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 155 })
+      else
         play(
           frame,
           [
@@ -160,14 +162,16 @@ export function createGallery(dialog: HTMLDialogElement, reduce: MediaQueryList,
       const link = $<HTMLAnchorElement>('.external')
       link.href = url()
       link.innerHTML =
-        (app ? (en ? 'Open app' : 'Abrir app') : en ? 'Visit site' : 'Visitar site') + ' <i class="ne"></i>'
+        (app ? (en ? 'Open app' : 'Abrir app') : en ? 'Visit site' : 'Visitar site') +
+        ' <i class="ne"></i>'
       renderFrame()
     }
     surfaces.forEach((b, k) => (b.onclick = () => switchSurface(!!k)))
     spots = installSpots(page, active, en, switchSurface)
     spots.layout(mobile)
     $('.launch').onclick = () => demo(active, en)
-    $('.source-link').onclick = () => openSource(sport ? 'replay' : active ? 'services' : 'order', frame, en)
+    $('.source-link').onclick = () =>
+      openSource(sport ? 'replay' : active ? 'services' : 'order', frame, en)
     const buttons = page.querySelectorAll<HTMLButtonElement>('.devices button')
     buttons.forEach(
       (b, k) =>
@@ -183,8 +187,10 @@ export function createGallery(dialog: HTMLDialogElement, reduce: MediaQueryList,
     $('.logo').onclick = close
     $('.next').onclick = () => show(active + 1, 1)
     $(opening ? '.close' : '.next').focus({ preventScroll: true })
-    if (reduce.matches) {
+    if (motion.reduced) {
       old?.remove()
+      // Short opacity feedback keeps click states legible without spatial motion.
+      page.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 155 })
       return
     }
     if (old) {

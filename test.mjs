@@ -20,7 +20,7 @@ try {
     p.on('pageerror', (e) => errors.push(e))
     if (width === 320) await p.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null))
     await p.goto(process.env.URL || 'http://localhost:3000/')
-    await p.waitForSelector(width === 320 ? '#model[tabindex="-1"]' : 'canvas')
+    await p.waitForSelector(width === 320 ? '#model[data-engine="still"]' : 'canvas')
     await p.waitForTimeout(width === 1440 ? 2200 : 300)
 
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

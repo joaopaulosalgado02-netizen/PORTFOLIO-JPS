@@ -1,5 +1,6 @@
 import styles from './style.css?raw'
-import sculpture from './sculpture.ts?raw'
+import shader from './flux.ts?raw'
+import { motion, reveal } from './motion'
 import logic from './flows.ts?raw'
 import './source.css'
 
@@ -10,13 +11,18 @@ const css = (selector: string) =>
     .map((rule) => rule[0])
     .join('\n')
 const examples: Record<string, string[]> = {
-  replay: ['flows.ts · Kovenza', 'Etapas do replay', 'Replay stages', logic.split('// Replay')[1].trim()],
+  replay: [
+    'flows.ts · Kovenza',
+    'Etapas do replay',
+    'Replay stages',
+    logic.split('// Replay')[1].trim(),
+  ],
   type: ['style.css', 'Tipografia fluida', 'Fluid typography', css('h1')],
   model: [
-    'sculpture.ts · GLSL',
-    'Luz e relevo',
-    'Light and relief',
-    sculpture.split('const fragmentShader = `')[1].split('`')[0].trim(),
+    'flux.ts · GLSL',
+    'Da corrente à assinatura',
+    'From current to signature',
+    shader.slice(shader.indexOf('float f=smoothstep'), shader.indexOf('gl_Position=')).trim(),
   ],
   grid: [
     'style.css',
@@ -48,6 +54,7 @@ export function wireMode(host: HTMLElement) {
   function sync() {
     const coding = document.documentElement.classList.contains('code-view')
     document.querySelectorAll('.mode-switch').forEach((group) => {
+      group.classList.toggle('show-code', coding)
       group.firstElementChild!.ariaPressed = String(!coding)
       group.lastElementChild!.ariaPressed = String(coding)
     })
@@ -55,7 +62,9 @@ export function wireMode(host: HTMLElement) {
   buttons.forEach(
     (btn, k) =>
       (btn.onclick = () => {
+        if (btn.ariaPressed === 'true') return
         document.documentElement.classList.toggle('code-view', k === 1)
+        if (!host.closest('dialog')) reveal(document.querySelector('.intro')!, 7)
         sync()
       }),
   )
@@ -72,14 +81,37 @@ export function overlay(className: string, html: string) {
   } else panel.setAttribute('aria-labelledby', 'overlay-title')
   document.body.append(panel)
   panel.addEventListener('close', () => panel.remove(), { once: true })
-  panel.querySelector<HTMLButtonElement>('[data-dismiss]')!.onclick = () => panel.close()
+  let closing = false
+  const close = () => {
+    if (closing) return
+    if (motion.reduced) {
+      panel.close()
+      return
+    }
+    closing = true
+    const animation = panel.animate(
+      [
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: 'translateY(10px) scale(.98)' },
+      ],
+      { duration: 180, easing: 'ease-in' },
+    )
+    animation.onfinish = animation.oncancel = () => panel.close()
+  }
+  panel.querySelector<HTMLButtonElement>('[data-dismiss]')!.onclick = close
+  panel.addEventListener('cancel', (e) => {
+    if (!e.defaultPrevented && !panel.querySelector('.order-drawer:not([hidden])')) {
+      e.preventDefault()
+      close()
+    }
+  })
   panel.onclick = (e) => {
     const b = panel.getBoundingClientRect()
     if (
       e.target === panel &&
       (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
     )
-      panel.close()
+      close()
   }
   panel.showModal()
   return panel

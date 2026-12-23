@@ -1,3 +1,4 @@
+import { motion, reveal, motionLabel } from './motion'
 import { imageUrl } from './images'
 import '@fontsource-variable/inter/index.css'
 import '@fontsource-variable/inter-tight/index.css'
@@ -7,7 +8,8 @@ import { setup } from './interface'
 import { gsap } from 'gsap'
 const $ = <T extends HTMLElement = HTMLElement>(q: string) => document.querySelector<T>(q)!
 const all = (q: string) => Array.from(document.querySelectorAll<HTMLElement>(q))
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+
+import { installFlow } from './flow-control'
 let current = 0
 const model = $('#model')
 import { createGallery } from './gallery'
@@ -36,12 +38,12 @@ $('#rest').innerHTML = `
 <a class="email" href="mailto:joaopsalgs@gmail.com">joaopsalgs@gmail.com <i class="ne"></i></a>
 <div class="links"><a href="https://wa.me/5562998775144">WhatsApp <i class="ne"></i></a><a href="https://instagram.com/joaopsalgs">Instagram <i class="ne"></i></a><a href="https://github.com/joaopaulosalgado02-netizen">GitHub <i class="ne"></i></a><a href="#inicio" class="circle" aria-label="Topo"><i></i></a></div></footer>`
 setup()
-const show = createGallery(dialog, reduce, () => english)
+const show = createGallery(dialog, () => english)
 all('.card').forEach((card, i) => {
   card.onclick = () => show(i)
   const pat = card.querySelector('.screen')!
   card.onpointermove = (e) => {
-    if (reduce.matches) return
+    if (motion.reduced || e.pointerType === 'touch') return
     const rect = card.getBoundingClientRect()
     gsap.to(pat, {
       rotationY: 9 * ((e.clientX - rect.left) / rect.width - 0.5),
@@ -50,7 +52,9 @@ all('.card').forEach((card, i) => {
       overwrite: true,
     })
   }
-  card.onpointerleave = () => gsap.to(pat, { rotationX: 0, rotationY: 0, overwrite: true })
+  card.onpointerleave = () => {
+    if (!motion.reduced) gsap.to(pat, { rotationX: 0, rotationY: 0, overwrite: true })
+  }
 })
 const lang = $('#lang')
 lang.onclick = () => {
@@ -61,14 +65,15 @@ lang.onclick = () => {
     el.dataset.pt ??= el.textContent!
     el.textContent = english ? el.dataset.en! : el.dataset.pt
   })
-  lang.innerHTML = english ? '<span>PT</span> / <strong>EN</strong>' : '<strong>PT</strong> / <span>EN</span>'
-  all('#audio,#model,.links .circle').forEach((el, i) => {
+  lang.innerHTML = english
+    ? '<span>PT</span> / <strong>EN</strong>'
+    : '<strong>PT</strong> / <span>EN</span>'
+  all('#audio,.links .circle').forEach((el, i) => {
     el.dataset.label ??= el.ariaLabel!
-    el.ariaLabel = english
-      ? ['Sound', '3D sculpture. Drag or use arrow keys to rotate. Tap or press Enter to reshape.', 'Top'][i]
-      : el.dataset.label
+    el.ariaLabel = english ? ['Sound', 'Top'][i] : el.dataset.label
   })
-  if (!model.hasAttribute('role')) model.removeAttribute('aria-label')
+  motionLabel()
+  all('nav, .intro p, h1 span:last-child').forEach((el, i) => reveal(el, 8, 35 * i))
 }
 let ctx: AudioContext | undefined,
   enabled = false
@@ -94,44 +99,18 @@ $('#audio').onclick = () => {
 document.addEventListener('click', (e) => {
   if ((e.target as Element).closest('button,a')) tone([330, 415, 494][current])
 })
-let swap = (n: number) => model.style.setProperty('background-image', `url(${imageUrl('form' + n)})`)
-let origin = [0, 0]
-model.addEventListener('pointerdown', (e) => (origin = [e.clientX, e.clientY]))
-function transform() {
-  current = (current + 1) % 3
-  swap(current)
-  tone([330, 415, 494][current])
-}
-model.onclick = (e) => {
-  if (!e.detail || Math.hypot(e.clientX - origin[0], e.clientY - origin[1]) < 6) transform()
-}
-model.addEventListener('keydown', (e) => {
-  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && model.onclick) {
-    e.preventDefault()
-    transform()
+installFlow(model, (n) => {
+  current = n
+  tone(n ? 494 : 330)
+})
+motion.events.addEventListener('change', () => {
+  if (motion.reduced) {
+    for (const tween of gsap.getTweensOf('h1 span,.art,.card .poster,#sobre p,footer h2,.screen'))
+      tween.progress(1)
+    gsap.set('.card .screen', { rotationX: 0, rotationY: 0 })
   }
 })
-swap(0)
-function fallback() {
-  model.onclick = null
-  model.removeAttribute('role')
-  model.replaceChildren()
-  model.tabIndex = -1
-  model.style.cursor = 'auto'
-  model.style.touchAction = 'auto'
-  model.removeAttribute('aria-label')
-  $('.drag').hidden = true
-  swap(current)
-}
-import('./sculpture')
-  .then(({ start }) => {
-    swap = start(model, reduce)
-    if (current) swap(current)
-    model.style.backgroundImage = 'none'
-    $('canvas').addEventListener('webglcontextlost', fallback)
-  })
-  .catch(fallback)
-if (!reduce.matches) {
+if (!motion.reduced) {
   gsap.from('h1 span', {
     clipPath: 'inset(0 0 100% 0)',
     y: 32,
@@ -140,14 +119,15 @@ if (!reduce.matches) {
     ease: 'power3.out',
   })
   gsap.from('.art', { scale: 0.78, rotation: -18, opacity: 0, duration: 1.15, ease: 'power3.out' })
-  const observer = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        observer.unobserve(entry.target)
-        gsap.from(entry.target, { clipPath: 'inset(0 0 100% 0)', duration: 0.92, ease: 'power3.out' })
-      }),
-    { threshold: 0.08 },
-  )
-  all('.card .poster,#sobre p,footer h2').forEach((el) => observer.observe(el))
 }
+const observer = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return
+      observer.unobserve(entry.target)
+      if (motion.reduced) return
+      gsap.from(entry.target, { clipPath: 'inset(0 0 100% 0)', duration: 0.92, ease: 'power3.out' })
+    }),
+  { threshold: 0.08 },
+)
+all('.card .poster,#sobre p,footer h2').forEach((el) => observer.observe(el))

@@ -70,9 +70,9 @@
           </div>
           <div class="art">
             <div
-              id="model"
+              id="model" aria-pressed="false"
               role="button"
-              aria-label="Escultura 3D. Arraste ou use as setas para girar. Clique ou pressione Enter para transformar."
+              aria-label="Fluxo de partículas. Arraste ou use as setas para girar. Clique ou pressione Enter para formar ou desfazer a assinatura jps."
               tabindex="0"
             ></div>
           </div>
@@ -84,16 +84,14 @@
           >
           <div id="mode"></div>
           <div class="drag mono">
-            <svg
-              width="23"
-              height="23"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.3"
-            >
-              <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4" /></svg
-            ><span data-en="Drag to rotate · Tap to reshape">Arraste para girar · Toque para mudar</span>
+            <span class="gesture" data-en="Drag to rotate · Tap for jps.">Arraste para girar · Toque para formar jps.</span>
+            <button id="motion" aria-label="Pausar animações">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+                <path class="pause" d="M5 3h3.2v14H5zM12 3h3.2v14H12z"/>
+                <path class="play" d="M5 2l13 8-13 8z"/>
+              </svg>
+              <span></span>
+            </button>
           </div>
         </div>
       </section>

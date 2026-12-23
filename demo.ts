@@ -1,9 +1,14 @@
+import { reveal } from './motion'
 import { matches, quote } from './flows'
 import { overlay, openSource } from './source'
 import './demo.css'
 import { replay } from './replay'
 
-const images = import.meta.glob<string>('./media/*.webp', { eager: true, import: 'default', query: '?url' })
+const images = import.meta.glob<string>('./media/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
 const picture = (key: string) => images['./media/' + key + '.webp']
 const products: [string, string, number, number[]][] = [
   ['Agenda', 'Planner', 79, [1, 3]],
@@ -86,7 +91,10 @@ export function demo(index: number, en: boolean) {
 }
 
 function stationery(body: HTMLElement, lang: number) {
-  const currency = new Intl.NumberFormat(lang ? 'en-US' : 'pt-BR', { style: 'currency', currency: 'BRL' })
+  const currency = new Intl.NumberFormat(lang ? 'en-US' : 'pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  })
   const money = (v: number) => currency.format(v)
   const counts = products.map(() => 0)
   const names = products.map((p) => p[lang] as string)
@@ -123,7 +131,8 @@ function stationery(body: HTMLElement, lang: number) {
     notes = $<HTMLTextAreaElement>('textarea')
   const preview = $<HTMLButtonElement>('.preview'),
     draft = $('.draft')
-  const entries = () => names.map((name, i) => (counts[i] ? counts[i] + ' × ' + name : '')).filter(Boolean)
+  const entries = () =>
+    names.map((name, i) => (counts[i] ? counts[i] + ' × ' + name : '')).filter(Boolean)
   const cover = $('.custom-cover'),
     name = $<HTMLInputElement>('.custom-cover input')
   const colors = lang
@@ -197,6 +206,9 @@ function stationery(body: HTMLElement, lang: number) {
       (b.onclick = () => {
         tabs.forEach((t) => (t.ariaPressed = String(t === b)))
         items.forEach((item, i) => (item.hidden = k !== 0 && !products[i][3].includes(k)))
+        Array.from(items)
+          .filter((item) => !item.hidden)
+          .forEach((item, i) => reveal(item, 10, i * 25))
       }),
   )
   items.forEach(
@@ -273,6 +285,7 @@ function engineering(body: HTMLElement, lang: number) {
       return
     }
     const s = services[index]
+    reveal(result, 9)
     result.innerHTML = `<img src="${picture('s' + index)}" alt=""><h3>${s[lang]}</h3>
     <span class="mono">${lang ? 'What it covers' : 'O que inclui'}</span>
     <ul>${s[lang + 2]

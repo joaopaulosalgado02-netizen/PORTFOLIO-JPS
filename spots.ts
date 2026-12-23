@@ -1,3 +1,4 @@
+import { reveal } from './motion'
 import './spots.css'
 import stationery from './media/p0.webp'
 import engineer from './media/engineer.webp'
@@ -156,7 +157,12 @@ const points: Point[][] = [
     },
   ],
 ]
-export function installSpots(page: HTMLElement, index: number, en: boolean, change: (app: boolean) => void) {
+export function installSpots(
+  page: HTMLElement,
+  index: number,
+  en: boolean,
+  change: (app: boolean) => void,
+) {
   const area = page.querySelector<HTMLElement>('.image-area')!
   const story = page.querySelector<HTMLElement>('.explanation')!
   const overview = page.querySelector<HTMLElement>('.overview')!
@@ -196,6 +202,7 @@ export function installSpots(page: HTMLElement, index: number, en: boolean, chan
     out.hidden = false
     overview.hidden = true
     story.hidden = false
+    reveal(story, 9)
     story.innerHTML = `<strong>${title}</strong><p>${copy}</p>`
     if ((pointsIndex === 2 && k === 0) || (pointsIndex === 3 && k === 2)) {
       const link = document.createElement('button')
@@ -225,6 +232,7 @@ export function installSpots(page: HTMLElement, index: number, en: boolean, chan
     out.hidden = true
     story.hidden = true
     overview.hidden = false
+    if (focus) reveal(overview, 7)
     if (focus) buttons[current].focus({ preventScroll: true })
     current = -1
     return true

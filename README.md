@@ -1,6 +1,6 @@
 # Portfólio JPS
 
-Portfólio bilíngue de João Paulo Salgado Gomides. A página combina uma escultura gerada com Three.js e GLSL, transições GSAP, curvas de nível e duas formas de explorar os projetos. Em **Design**, os pontos sobre cada captura ampliam detalhes. Em **Código**, as marcações revelam medidas e trechos da implementação.
+Portfólio bilíngue de João Paulo Salgado Gomides. A página combina o Fluxo de 112 mil partículas em Three.js e GLSL, transições GSAP, curvas de nível e duas formas de explorar os projetos. Em **Design**, os pontos sobre cada captura ampliam detalhes. Em **Código**, as marcações revelam medidas e trechos da implementação.
 
 ## Projetos
 
@@ -41,6 +41,7 @@ Abra `Portfolio-JPS.html` diretamente em um navegador com JavaScript. Fontes, CS
 Os testes usam Playwright com Chromium. A variável `CHROME` pode indicar o executável quando ele não está em `/usr/bin/chromium`.
 
 - `npm run check` gera os dois builds e testa as demonstrações com a rede desativada.
+- Com a prévia ativa, `node test-motion.mjs` verifica o Fluxo com WebGL, Canvas 2D e sem contexto gráfico, a pausa, a retomada e a escolha persistente. Use `OFFLINE=1 node test-motion.mjs` para conferir a versão independente.
 - Com a prévia na porta 3000, execute `npm test` para verificar navegação, idioma, som, acessibilidade por teclado e alternativa sem WebGL. Execute `node features.mjs` para testar também o tema, o modo Código e as demonstrações na versão hospedada. A variável `URL` permite trocar o endereço local.
 
 ## Organização
@@ -49,7 +50,9 @@ Os testes usam Playwright com Chromium. A variável `CHROME` pode indicar o exec
 - `projects.ts`, `gallery.ts` e `spots.ts` controlam a galeria e o zoom em cada dispositivo.
 - `demo.ts`, `flows.ts` e `replay.ts` implementam as interações dos três projetos.
 - `source.ts` seleciona os trechos exibidos no inspetor.
-- `sculpture.ts` gera as formas tridimensionais. Arraste para girar ou clique para mudar a forma. O teclado oferece setas, barra de espaço e Enter.
+- `flux.ts` e `sculpture.ts` desenham o Fluxo em WebGL 2. O clique reúne as partículas no desenho da marca jps. Outro clique solta a corrente. Arraste ou use as setas para girar. Enter e espaço também acionam a transformação.
+- `flow-control.ts` controla gestos, rotação, interpolação e suspensão fora da tela. `particles.ts` gera a assinatura tipográfica e uma versão animada de 13 mil partículas em Canvas 2D quando o WebGL 2 fica indisponível. Sem nenhum contexto gráfico, duas imagens por tema preservam o clique.
+- `motion.ts` unifica a preferência de movimento para a página, o Fluxo, as demos e a galeria. O controle ao lado da instrução de gesto liga e pausa as animações. A escolha explícita prevalece sobre a preferência do sistema até que os dados locais sejam apagados.
 - `terrain.mjs` calcula um relevo sintético e extrai curvas de nível com [D3 Contour](https://d3js.org/d3-contour). Execute `npm run terrain` após editar o gerador.
 - `public/` e `media/` guardam as capturas e mídias usadas. As fontes são locais. Os avisos de licença estão em `licenses/`.
 

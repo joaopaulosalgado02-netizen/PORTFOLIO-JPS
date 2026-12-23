@@ -596,16 +596,14 @@ html:has(dialog[open]) {
     gap: 6px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+html[data-motion='reduced'] {
+  scroll-behavior: auto;
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 h1 {
   word-spacing: 0.04em;
