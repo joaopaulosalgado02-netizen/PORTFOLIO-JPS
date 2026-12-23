@@ -1,0 +1,445 @@
+dialog.demo {
+  position: fixed;
+  width: min(990px, 94vw);
+  overflow: hidden;
+  max-height: 92dvh;
+  background: var(--base);
+  color: var(--text);
+  font-size: 15px;
+  --line: color-mix(in srgb, var(--text) 18%, transparent);
+  --tint: color-mix(in srgb, var(--base) 93%, var(--accent));
+}
+dialog.demo[open] {
+  display: flex;
+  flex-direction: column;
+}
+.demo-body,
+.demo > .sheet-head,
+.demo-end {
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.demo-body {
+  overflow-y: auto;
+  padding-block: 8px 22px;
+  overscroll-behavior: contain;
+}
+.demo > .sheet-head {
+  padding-block: 16px;
+}
+.demo .mono {
+  color: var(--accent);
+  font-size: 11px;
+}
+.order-head,
+.demo-end,
+.product-line,
+.line,
+.step,
+.filter-row,
+.results button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.demo-end {
+  border-top: 1px solid var(--line);
+  padding-block: 15px;
+  font-size: 13px;
+}
+.demo h2 {
+  font: 650 clamp(28px, 3.6vw, 48px) / 1.09 Manrope;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.demo.brand0 h2,
+.demo.brand0 h3 {
+  font-family: Fraunces;
+  font-weight: 500;
+}
+.demo-button,
+.launch {
+  border-radius: 50px;
+  padding: 14px 21px;
+  line-height: 1.2;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--text);
+  color: var(--base);
+  transition: background 0.24s;
+}
+.brand1 .launch,
+.brand1 .demo-button {
+  background: var(--accent);
+  color: var(--base);
+}
+.launch:hover,
+.demo-button:hover {
+  background: var(--accent);
+  color: var(--base);
+}
+.brand1 .launch:hover {
+  background: var(--text);
+}
+.demo [hidden] {
+  display: none;
+}
+.demo button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.filter-row {
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.filter-row button {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  font-size: 14px;
+}
+.filter-row button[aria-pressed='true'],
+.filter-row button:hover {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--base);
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+.product img,
+.service img {
+  display: block;
+  width: 100%;
+  height: clamp(108px, 18svh, 198px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+.product-line {
+  padding: 10px 2px 0;
+}
+.product-line button {
+  background: var(--tint);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--accent);
+  flex: none;
+}
+.product-line button:hover {
+  color: var(--base);
+  background: var(--accent);
+}
+.demo small {
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.84;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #1f172f65;
+  backdrop-filter: blur(4px);
+}
+.order-drawer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(435px, 100%);
+  height: 100%;
+  background: var(--base);
+  padding: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  animation: draw 0.34s ease-out;
+}
+@keyframes draw {
+  from {
+    transform: translateX(100%);
+  }
+}
+.demo h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  margin: 0;
+  letter-spacing: -0.045em;
+}
+.back,
+.source-link {
+  color: var(--accent);
+  font-weight: 670;
+  white-space: nowrap;
+  padding: 6px 0;
+}
+.source-link {
+  display: none;
+}
+.code-view .source-link {
+  display: block;
+}
+.line img {
+  width: 50px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.line strong {
+  flex: 1;
+}
+.line {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.step {
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 14px;
+}
+.step button {
+  width: 32px;
+  height: 36px;
+  color: var(--accent);
+  font-size: 20px;
+}
+.lines {
+  margin: 15px 0 25px;
+}
+.demo textarea,
+.demo input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--tint);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 8px 0 18px;
+  resize: vertical;
+}
+.demo textarea::placeholder,
+.demo input::placeholder {
+  color: currentColor;
+  opacity: 0.7;
+}
+.demo textarea:focus,
+.demo input:focus {
+  outline: 2px solid var(--accent);
+}
+.subtotal {
+  font-weight: 700;
+  margin: 14px 0;
+}
+.preview {
+  width: 100%;
+  margin-bottom: 9px;
+}
+.draft {
+  padding: 14px;
+  background: var(--tint);
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.finder {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 4%;
+  margin-top: 26px;
+}
+.finder input {
+  margin: 0 0 10px;
+}
+.results button {
+  width: 100%;
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.results i {
+  flex: none;
+  width: 14px;
+}
+.results button[aria-pressed='true'],
+.results button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.service img {
+  height: clamp(144px, 28svh, 295px);
+}
+.service h3 {
+  margin: 15px 0;
+}
+.service ul {
+  padding-left: 19px;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+.service li::marker {
+  color: var(--accent);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+@media (max-width: 680px) {
+  .demo > .sheet-head {
+    padding-block: 12px;
+  }
+  .demo-body {
+    padding-bottom: 14px;
+  }
+  .demo-end {
+    font-size: 12px;
+    padding-block: 12px;
+    flex-wrap: wrap;
+  }
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 9px;
+  }
+  .filter-row {
+    margin: 14px 0;
+  }
+  .filter-row button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .product-line {
+    font-size: 13px;
+    padding: 7px 0 0;
+    gap: 3px;
+  }
+  .product-line button {
+    width: 32px;
+    height: 32px;
+  }
+  .product-line small {
+    font-size: 11px;
+  }
+  .basket {
+    padding: 11px 14px;
+    font-size: 13px;
+    flex: none;
+  }
+  .demo h2 {
+    font-size: 26px;
+  }
+  .order-drawer {
+    padding: 16px;
+  }
+  .finder {
+    display: block;
+    margin-top: 16px;
+  }
+  .results {
+    max-height: 145px;
+    overflow: auto;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .results button {
+    font-size: 14px;
+  }
+  .service img {
+    height: 16svh;
+  }
+  .service h3 {
+    margin: 12px 0;
+  }
+  .service ul {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .demo textarea,
+  .demo input {
+    font-size: 16px;
+  }
+}
+.custom-cover {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin: 0 0 22px;
+}
+.book {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.77;
+  background: #f6d3df;
+  box-shadow: 0 8px 10px #37272220;
+  border-radius: 4px 10px 10px 4px;
+  outline: 1px solid currentColor;
+  outline-offset: -9px;
+  color: #1f2a44;
+  font: italic 500 14px Fraunces;
+  transform: rotate(-5deg);
+  transition: background 0.2s;
+}
+.book:before {
+  position: absolute;
+  content: '';
+  width: 10px;
+  left: -4px;
+  height: 88%;
+  background: repeating-linear-gradient(0deg, #a38470 0px 3px, transparent 3px 10px);
+}
+.book span {
+  width: 75%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.swatches {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.swatches button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #74636877;
+}
+.swatches button[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.demo .custom-cover input {
+  padding: 9px;
+  margin-bottom: 12px;
+}
+/* Keep the return action accessible with tall orders and short viewports. */
+.demo.brand0:has(.order-drawer:not([hidden])) {
+  min-height: min(720px, 92dvh);
+}
+.order-drawer > .sheet-head {
+  position: sticky;
+  z-index: 1;
+  top: -24px;
+  margin-top: -24px;
+  padding-block: 18px 12px;
+  background: var(--base);
+}
+@media (max-width: 680px) {
+  .order-drawer > .sheet-head {
+    top: -16px;
+    margin-top: -16px;
+  }
+}

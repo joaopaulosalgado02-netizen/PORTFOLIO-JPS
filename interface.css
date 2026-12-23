@@ -1,0 +1,361 @@
+:root {
+  --paper: #f6f3eb;
+  --muted: #58574f;
+  --hair: #cecabe;
+  --land: #876b43;
+  --density: 0.3;
+  color-scheme: light;
+}
+:root.dark {
+  --paper: #171817;
+  --ink: #f5f3ea;
+  --muted: #c3c2b9;
+  --hair: #464741;
+  --land: #d1b681;
+  --density: 0.24;
+  --fire: #ff6529;
+  color-scheme: dark;
+}
+main {
+  position: relative;
+  isolation: isolate;
+}
+main:before,
+footer:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--land);
+  opacity: var(--density);
+  mask: url('./terrain.svg') center/cover no-repeat;
+}
+.hero {
+  background: radial-gradient(ellipse 44% 48% at 18% 49%, var(--paper) 10%, transparent 102%);
+}
+#sobre {
+  background: radial-gradient(ellipse at 70% 40%, var(--paper) 18%, transparent 75%);
+}
+#rest footer {
+  position: relative;
+  isolation: isolate;
+  background: #181916;
+  color: #f6f3eb;
+}
+footer:before {
+  position: absolute;
+  opacity: 0.17;
+  background: #d1b681;
+}
+.dark footer:before {
+  opacity: 0.22;
+}
+.dark #rest footer {
+  background: #101110;
+}
+.intro p,
+.drag,
+#lang,
+small {
+  color: var(--muted);
+}
+#rest section,
+footer,
+.circle {
+  border-color: var(--hair);
+}
+#rest footer .circle {
+  border-color: #aaa9a1;
+}
+.foot a .circle {
+  color: var(--paper);
+}
+.dark .art:before {
+  background: radial-gradient(ellipse, #000b, transparent 72%);
+}
+.dark .p0 {
+  background: #473638;
+}
+.dark .p1 {
+  background: #203d40;
+}
+#theme {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  width: 32px;
+}
+#theme:hover,
+#audio:hover,
+.inspect:hover {
+  color: var(--fire);
+}
+#theme svg {
+  transition: transform 0.45s;
+}
+.dark #theme svg {
+  transform: rotate(90deg);
+}
+.sun,
+.dark .moon {
+  display: none;
+}
+.dark .sun {
+  display: block;
+}
+.tools {
+  gap: clamp(13px, 1.75vw, 32px);
+}
+#mode {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 88px;
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid var(--hair);
+  color: var(--ink);
+  background: var(--paper);
+}
+.mode-switch button {
+  border-radius: 44px;
+  padding: 10px 17px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 540;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.mode-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mode-switch button[aria-pressed='false']:hover {
+  color: var(--fire);
+}
+.mode-switch svg {
+  width: 17px;
+  height: 17px;
+}
+.intro,
+#projetos,
+#sobre {
+  position: relative;
+}
+.inspect {
+  display: none;
+}
+.code-view {
+  --guide: #ba410d;
+}
+.dark.code-view {
+  --guide: #ff8e53;
+}
+.code-view main:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0 var(--pad);
+  background: repeating-linear-gradient(to right, var(--guide) 0 1px, transparent 1px calc(100% / 12));
+  opacity: 0.19;
+  border-right: 1px solid var(--guide);
+  z-index: 1;
+}
+.code-view .inspect {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  bottom: 100%;
+  left: -1px;
+  padding: 7px 10px;
+  background: var(--guide);
+  color: var(--paper);
+  border-radius: 4px 4px 0 0;
+  pointer-events: auto;
+  z-index: 3;
+  font-size: 11px;
+}
+.code-view .inspect:after {
+  content: '↗';
+  font-size: 13px;
+}
+.code-view .inspect:hover {
+  background: var(--ink);
+}
+.code-view :is(.intro, .art, #projetos, #sobre, footer) {
+  outline: 1px dashed var(--guide);
+  outline-offset: 0;
+}
+.code-view .intro {
+  padding: 1vw;
+  margin-left: -1vw;
+}
+.code-view .art {
+  outline-offset: -4vw;
+}
+.code-view .art .inspect {
+  left: auto;
+  right: 4vw;
+  bottom: calc(100% - 4vw);
+}
+.code-view .art:after {
+  content: '';
+  position: absolute;
+  inset: 4vw;
+  pointer-events: none;
+  border: 1px dotted var(--guide);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+.code-view #projetos .inspect,
+.code-view #sobre .inspect,
+.code-view footer .inspect {
+  top: 0;
+  bottom: auto;
+  left: auto;
+  right: 0;
+  border-radius: 0 0 4px 4px;
+}
+.code-view footer .inspect {
+  right: var(--pad);
+}
+.code-view .intro,
+.code-view .art {
+  z-index: 2;
+}
+.code-view .intro {
+  z-index: 3;
+}
+.code-view .card {
+  outline: 1px dashed var(--guide);
+}
+.code-view .foot {
+  pointer-events: none;
+}
+.code-view .foot a,
+.code-view .foot button {
+  pointer-events: auto;
+}
+@media (max-width: 1060px) {
+  .drag {
+    font-size: 10px;
+    max-width: 28%;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    background: radial-gradient(ellipse 80% 35% at 28% 28%, var(--paper) 10%, transparent 100%);
+  }
+  .tools {
+    gap: 10px;
+  }
+  nav {
+    left: 43%;
+    gap: 3vw;
+  }
+  #theme {
+    width: 22px;
+  }
+  #theme svg {
+    width: 18px;
+  }
+  #mode {
+    position: static;
+    transform: none;
+  }
+  .mode-switch {
+    padding: 3px;
+  }
+  .mode-switch button {
+    font-size: 12px;
+    padding: 9px 11px;
+    gap: 5px;
+  }
+  .mode-switch svg {
+    width: 14px;
+    height: 14px;
+  }
+  .foot .drag {
+    position: absolute;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 95%;
+    max-width: none;
+    white-space: nowrap;
+    font-size: 8px;
+  }
+  .foot .drag svg {
+    width: 13px;
+  }
+  .foot {
+    height: 72px;
+  }
+  .stage {
+    padding-bottom: 23px;
+  }
+  .code-view .stage {
+    padding-top: 34px;
+  }
+  .code-view .intro {
+    padding: 9px;
+    margin-bottom: 27px;
+  }
+  .code-view .art {
+    width: min(88vw, 39svh);
+  }
+  .code-view .inspect {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .code-view .art .inspect {
+    right: 0;
+  }
+  .code-view .hero {
+    min-height: 780px;
+  }
+  .code-view main:after {
+    background-size: 200%;
+  }
+}
+@media (max-width: 440px) {
+  #lang {
+    font-size: 0;
+  }
+  #lang span {
+    font-size: 12px;
+    color: var(--ink);
+  }
+  #lang strong {
+    display: none;
+  }
+  .tools {
+    gap: 12px;
+  }
+}
+@media (max-width: 365px) {
+  nav {
+    gap: 2.4vw;
+    left: 44%;
+  }
+  .tools {
+    gap: 7px;
+  }
+  .mode-switch button {
+    padding: 8px;
+  }
+  .mode-switch svg {
+    display: none;
+  }
+  .foot a {
+    font-size: 12px;
+  }
+}

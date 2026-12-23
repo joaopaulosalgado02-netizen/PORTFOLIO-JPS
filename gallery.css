@@ -1,0 +1,347 @@
+@font-face {
+  font-family: Fraunces;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: transparent;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+dialog::backdrop {
+  background: transparent;
+}
+.case {
+  --head: clamp(84px, 12svh, 135px);
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 36% 61%;
+  column-gap: 3%;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  padding: 0 var(--pad);
+  color: var(--text);
+  background: var(--base);
+  --line: color-mix(in srgb, currentColor 20%, transparent);
+  --sub: color-mix(in srgb, var(--text) 80%, var(--base));
+}
+.case.outgoing {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+.brand0 {
+  --text: #29223e;
+  --base: #f9eae5;
+  --accent: #ac365d;
+  font-family: Manrope, sans-serif;
+}
+.brand1 {
+  --text: #ecf6f8;
+  --base: #0b1d29;
+  --accent: #7cdecf;
+  font-family: Manrope, sans-serif;
+}
+.decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: var(--accent);
+  pointer-events: none;
+}
+.motif {
+  position: absolute;
+  width: 78vw;
+  top: 50%;
+  left: 70%;
+  translate: -50% -50%;
+  opacity: 0.32;
+}
+.brand0 .motif {
+  opacity: 0.22;
+}
+.brand1 .decoration {
+  background:
+    linear-gradient(90deg, #83dfd018 1px, transparent 1px), linear-gradient(#83dfd018 1px, transparent 1px);
+  background-size: 4vw 4vw;
+  mask-image: linear-gradient(90deg, transparent 25%, black);
+}
+.bar,
+.pager {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.bar {
+  grid-row: 1;
+  height: var(--head);
+  border-bottom: 1px solid var(--line);
+}
+.sector {
+  color: var(--accent);
+}
+.close,
+.devices,
+.devices button,
+.pager .next,
+summary,
+.sector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.close span,
+.pager .next > span {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font: 300 30px/1 'Inter Variable';
+  transition: 0.25s;
+}
+.close:hover span,
+.pager .next:hover > span {
+  background: var(--text);
+  color: var(--base);
+}
+.devices {
+  grid-column: 1/-1;
+  grid-row: 1;
+  place-self: center;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 4px;
+  gap: 0;
+  background: var(--base);
+}
+.devices button {
+  padding: 10px 17px;
+  border-radius: 40px;
+  font-size: 14px;
+  gap: 8px;
+}
+.devices button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--base);
+}
+.case article {
+  grid-area: 2/1;
+  align-self: center;
+  padding: 4vw 0;
+  min-width: 0;
+}
+.sector:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.case h2 {
+  font: 750 7.8vw/0.98 'Inter Variable';
+  letter-spacing: -0.075em;
+  margin: 0.18em 0 0.3em -0.045em;
+}
+.brand0 h2 {
+  font: 520 8.1vw/1 Fraunces;
+  letter-spacing: -0.076em;
+}
+.brand1 h2 {
+  font-family: Manrope;
+}
+.case p {
+  font-size: clamp(16px, 1.28vw, 24px);
+  letter-spacing: -0.022em;
+  font-weight: 450;
+  line-height: 1.58;
+  max-width: 34em;
+  color: var(--sub);
+}
+details {
+  margin: 1.6em 0 2.2em;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+  list-style: none;
+  font-size: clamp(15px, 1.1vw, 21px);
+  font-weight: 650;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.4em;
+}
+details[open] summary:after {
+  content: '−';
+}
+details p {
+  margin-top: 0.75em;
+}
+.tech {
+  font: 400 clamp(11px, 0.92vw, 16px) / 1.7 'IBM Plex Mono';
+  color: var(--sub);
+  letter-spacing: 0;
+}
+.exhibit {
+  grid-area: 2/2;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  padding-block: 3vw;
+}
+.showcase {
+  width: min(100%, 99svh);
+  transform-origin: top left;
+  box-shadow:
+    0 2.4vw 4vw -1.2vw #0004,
+    0 4px 15px #0001;
+}
+.showcase img {
+  aspect-ratio: 1440/900;
+}
+.phone {
+  width: min(30svh, 56%);
+  border: 6px solid #191916;
+  border-radius: clamp(22px, 2vw, 45px);
+  transform-origin: center;
+}
+.phone img {
+  aspect-ratio: 390/844;
+}
+.phone:before {
+  display: none;
+}
+.pager {
+  grid-row: 3;
+  min-height: clamp(100px, 14svh, 160px);
+  border-top: 1px solid var(--line);
+}
+.pager .next {
+  text-align: left;
+  font-size: clamp(20px, 1.6vw, 34px);
+  gap: 16px;
+  font-weight: 600;
+}
+.pager .next {
+  text-align: right;
+}
+.pager small {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 0 0 4px;
+}
+@media (max-width: 850px) {
+  .case {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: 0;
+  }
+  .case {
+    --head: 70px;
+  }
+  .close span,
+  .pager .next > span {
+    width: 37px;
+    height: 37px;
+    font-size: 25px;
+  }
+  .close,
+  .devices button {
+    font-size: 13px;
+  }
+  .case .logo {
+    font-size: 35px;
+  }
+  .case article {
+    grid-area: 4/1;
+    padding: 20px 0 25px;
+    align-self: start;
+  }
+  .case h2 {
+    font-size: clamp(48px, 13vw, 80px);
+    margin: 0.16em 0 0.23em;
+  }
+  .case p {
+    font-size: 15px;
+    line-height: 1.48;
+  }
+  .case details {
+    margin: 13px 0;
+  }
+  .exhibit {
+    grid-area: 2/1;
+    padding: 24px 0 18px;
+  }
+  .showcase {
+    width: min(100%, 590px);
+    border-radius: 6px;
+  }
+  .phone {
+    width: min(52%, 222px);
+    border-width: 4px;
+    border-radius: 22px;
+  }
+  .devices {
+    grid-area: 3/1;
+    padding: 3px;
+  }
+  .devices button {
+    padding: 7px 14px;
+  }
+  .pager {
+    grid-row: 5;
+    min-height: 86px;
+  }
+  .pager .next {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .pager small {
+    font-size: 11px;
+  }
+  .decoration {
+    height: clamp(360px, 102vw, 570px);
+    mask-image: linear-gradient(transparent, black 20%, black 76%, transparent);
+  }
+  .case .motif {
+    width: 150vw;
+    left: 50%;
+  }
+}
+.case .decoration {
+  mask-image: linear-gradient(transparent, black 21%, black 76%, transparent);
+}
+@media (min-width: 851px) {
+  .case .decoration {
+    mask-image:
+      linear-gradient(transparent, black 20%, black 78%, transparent),
+      linear-gradient(90deg, transparent 29%, black 48%);
+    mask-composite: intersect;
+  }
+}

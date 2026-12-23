@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>João Paulo Salgado — Web & Mobile</title>
+    <meta
+      name="description"
+      content="Portfólio de João Paulo Salgado Gomides. Desenvolvimento web, design de interfaces e aplicativos em Flutter."
+    />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <a class="logo" href="#inicio" aria-label="João Paulo Salgado">jps.</a>
+    <main>
+      <section class="hero" id="inicio">
+        <header>
+          <nav>
+            <a href="#projetos" data-en="Work">Projetos</a><a href="#sobre" data-en="About">Sobre</a
+            ><a href="#contato"><span data-en="Contact">Contato</span> <i class="ne"></i></a>
+          </nav>
+          <div class="tools">
+            <button
+              id="theme"
+              role="switch"
+              aria-checked="false"
+              aria-label="Modo escuro"
+              title="Modo escuro"
+            >
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.7"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path class="moon" d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z" />
+                <g class="sun">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </g>
+              </svg></button
+            ><button id="audio" aria-label="Som" aria-pressed="false">
+              <b></b><b></b><b></b><b></b><b></b></button
+            ><button id="lang"><strong>PT</strong> / <span>EN</span></button>
+          </div>
+        </header>
+        <div class="stage">
+          <div class="intro">
+            <div class="mono eyebrow"><em></em>João Paulo Salgado</div>
+            <h1>
+              <span>Design &amp;</span
+              ><span
+                ><b data-en="Code">Código</b
+                ><svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path
+                    d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70"
+                    stroke="currentColor"
+                    stroke-width="17"
+                  /></svg
+              ></span>
+            </h1>
+            <p data-en="I design and build websites for brands and mobile apps with Flutter.">
+              Crio sites para marcas e desenvolvo aplicativos para celular com Flutter.
+            </p>
+          </div>
+          <div class="art">
+            <div
+              id="model"
+              role="button"
+              aria-label="Escultura 3D. Arraste ou use as setas para girar. Clique ou pressione Enter para transformar."
+              tabindex="0"
+            ></div>
+          </div>
+        </div>
+        <div class="foot">
+          <a href="#projetos"
+            ><div class="circle"><i class="down"></i></div>
+            <span data-en="Explore work">Explorar projetos</span></a
+          >
+          <div id="mode"></div>
+          <div class="drag mono">
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+            >
+              <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4" /></svg
+            ><span data-en="Drag to rotate · Tap to reshape">Arraste para girar · Toque para mudar</span>
+          </div>
+        </div>
+      </section>
+      <div id="rest"></div>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

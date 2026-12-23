@@ -1,1 +1,56 @@
-# PORTF-LIO-JPS
+# Portfólio JPS
+
+Portfólio bilíngue de João Paulo Salgado Gomides. A página combina uma escultura gerada com Three.js e GLSL, transições GSAP, curvas de nível e duas formas de explorar os projetos. Em **Design**, os pontos sobre cada captura ampliam detalhes. Em **Código**, as marcações revelam medidas e trechos da implementação.
+
+## Projetos
+
+- **DiPaula** — catálogo com filtros, simulação de orçamento, quantidades, capa personalizada e prévia da mensagem. Os valores iniciais são ilustrativos. A demonstração não transmite pedidos.
+- **FCEMP** — busca por serviço, sigla ou atividade em oito áreas de engenharia.
+- **[Kovenza Sports](https://kovenzasports.com.br/)** — projeto de João Paulo e Kauan. Compare a apresentação pública com a entrada do [aplicativo web](https://kovenzasports.com.br/app/). A experiência de replay simula um feed com um trecho do vídeo da página pública. Não acessa câmeras, contas ou partidas reais.
+
+As imagens representam os projetos dos respectivos titulares. As demonstrações foram adaptadas para este portfólio. Os trechos apresentados em Código pertencem ao próprio portfólio.
+
+## Desenvolvimento
+
+Use Node.js 22.12+ ou 24 e npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+### Versão para hospedagem
+
+```sh
+npm run build
+npm run preview -- --port 3000
+```
+
+O build valida o TypeScript e prepara os arquivos estáticos em `dist/`. Em hospedagens como a Vercel, selecione Vite, comando `npm run build` e diretório de saída `dist`. Não há backend nem variáveis secretas.
+
+### HTML independente
+
+```sh
+npm run offline
+```
+
+Abra `Portfolio-JPS.html` diretamente em um navegador com JavaScript. Fontes, CSS, imagens, vídeo e scripts ficam incorporados ao arquivo. Os links para outros sites precisam de internet. O HTML em `dist/` é destinado a um servidor HTTP.
+
+## Testes
+
+Os testes usam Playwright com Chromium. A variável `CHROME` pode indicar o executável quando ele não está em `/usr/bin/chromium`.
+
+- `npm run check` gera os dois builds e testa as demonstrações com a rede desativada.
+- Com a prévia na porta 3000, execute `npm test` para verificar navegação, idioma, som, acessibilidade por teclado e alternativa sem WebGL. Execute `node features.mjs` para testar também o tema, o modo Código e as demonstrações na versão hospedada. A variável `URL` permite trocar o endereço local.
+
+## Organização
+
+- `index.html`, `main.ts` e `interface.ts` definem a navegação, o tema e o conteúdo pessoal.
+- `projects.ts`, `gallery.ts` e `spots.ts` controlam a galeria e o zoom em cada dispositivo.
+- `demo.ts`, `flows.ts` e `replay.ts` implementam as interações dos três projetos.
+- `source.ts` seleciona os trechos exibidos no inspetor.
+- `sculpture.ts` gera as formas tridimensionais. Arraste para girar ou clique para mudar a forma. O teclado oferece setas, barra de espaço e Enter.
+- `terrain.mjs` calcula um relevo sintético e extrai curvas de nível com [D3 Contour](https://d3js.org/d3-contour). Execute `npm run terrain` após editar o gerador.
+- `public/` e `media/` guardam as capturas e mídias usadas. As fontes são locais. Os avisos de licença estão em `licenses/`.
+
+O tema fica salvo no navegador quando o armazenamento local está disponível. O site respeita a preferência do sistema por movimento reduzido. A tecla Esc sai do zoom, fecha o painel atual ou retorna à galeria.

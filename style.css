@@ -1,0 +1,653 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #f7f6f1;
+  --ink: #191916;
+  --fire: #ff5108;
+  --pad: 5vw;
+  --title: 'Inter Tight Variable', sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+  --head: clamp(90px, 13svh, 140px);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 16px 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--fire);
+  outline-offset: 5px;
+}
+.hero {
+  height: 100svh;
+  min-height: 650px;
+  max-height: 78vw;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header,
+.tools,
+nav,
+.foot,
+.foot a,
+.drag,
+.eyebrow,
+#audio {
+  display: flex;
+  align-items: center;
+}
+header,
+.foot {
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+header {
+  height: var(--head);
+  justify-content: flex-end;
+}
+/* Keep the mark outside the hero stacking context so it blends with each section. */
+.logo {
+  position: fixed;
+  z-index: 10;
+  left: var(--pad);
+  top: calc(var(--head) / 2);
+  transform: translateY(calc(-50% - 0.12em));
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font: 850 46px/0.95 var(--title);
+  letter-spacing: -0.095em;
+  color: white;
+  mix-blend-mode: difference;
+}
+.logo:focus-visible {
+  outline-color: white;
+}
+h1 svg {
+  color: var(--fire);
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 3vw;
+}
+nav a,
+.foot a {
+  font-size: clamp(15px, 1.15vw, 20px);
+  font-weight: 550;
+}
+nav a:hover,
+footer a:hover {
+  color: var(--fire);
+}
+i {
+  display: inline-block;
+  width: 18px;
+  height: 1.6px;
+  background: currentColor;
+  position: relative;
+}
+i:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-right: 1.6px solid;
+  border-top: 1.6px solid;
+  transform: translateY(-50%) rotate(45deg);
+}
+.ne {
+  transform: rotate(-45deg);
+  width: 0.86em;
+  vertical-align: 0.3em;
+  margin-left: 0.18em;
+}
+.left {
+  transform: rotate(180deg);
+}
+.down {
+  transform: rotate(90deg);
+}
+.tools {
+  gap: 2vw;
+}
+#lang,
+.mono {
+  font:
+    400 clamp(11px, 0.88vw, 15px) 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+#lang {
+  color: #817f77;
+  word-spacing: 0.12em;
+  font-size: 13px;
+}
+#lang strong,
+#num {
+  color: var(--ink);
+  font-weight: 600;
+}
+#audio {
+  gap: 3px;
+  height: 40px;
+}
+#audio b {
+  width: 2px;
+  background: currentColor;
+  height: 7px;
+}
+#audio b:nth-child(even) {
+  height: 15px;
+  animation-delay: -0.3s;
+}
+#audio b:nth-child(3) {
+  height: 22px;
+  animation-delay: -0.6s;
+}
+#audio[aria-pressed='true'] b {
+  animation-name: sound;
+  animation-duration: 0.7s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  background: var(--fire);
+}
+@keyframes sound {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+.stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.intro {
+  z-index: 1;
+  pointer-events: none;
+}
+.eyebrow {
+  gap: 12px;
+  font-weight: 500;
+}
+em {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fire);
+}
+h1 {
+  font: 600 9.6vw/1.025 var(--title);
+  letter-spacing: -0.058em;
+  margin: 0.235em 0 0.265em -0.045em;
+}
+h1 span {
+  display: block;
+}
+h1 svg {
+  width: 0.49em;
+  vertical-align: top;
+  margin: 0.049em 0 0 0.108em;
+  animation: spin 24s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+p {
+  margin: 0;
+  line-height: 1.46;
+}
+.intro p {
+  font-size: clamp(18px, 1.54vw, 32px);
+  max-width: 18.8em;
+  font-weight: 440;
+  color: #4e4e48;
+}
+.art {
+  position: absolute;
+  right: -4.1vw;
+  width: min(54vw, 84svh);
+  aspect-ratio: 1;
+}
+#model {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+#model:active {
+  cursor: grabbing;
+}
+.art:before {
+  content: '';
+  position: absolute;
+  width: 68%;
+  left: 16%;
+  bottom: 1.8%;
+  height: 8%;
+  background: radial-gradient(ellipse, #60250738, transparent 69%);
+  filter: blur(8px);
+}
+.foot {
+  height: clamp(98px, 15svh, 158px);
+}
+.foot a,
+.drag {
+  gap: 16px;
+}
+.circle {
+  width: clamp(44px, 3.55vw, 68px);
+  aspect-ratio: 1;
+  border: 1px solid #aaa9a1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: 0.3s;
+}
+.foot a .circle {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
+}
+.circle:hover,
+.foot a:hover .circle {
+  background: var(--fire);
+  border-color: var(--fire);
+  color: white;
+  transform: scale(1.08);
+}
+
+.drag {
+  gap: 10px;
+  color: #65655f;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#model {
+  background-size: contain;
+}
+[hidden] {
+  display: none;
+}
+#rest section,
+footer {
+  margin: 0 var(--pad);
+  padding: max(7vw, calc(var(--head) / 2 + 28px)) 0 7vw;
+  border-top: 1px solid #c9c9c1;
+}
+h2 {
+  font: 560 7vw/0.98 var(--title);
+  letter-spacing: -0.065em;
+  margin: 0 0 0.65em;
+}
+sup {
+  font: 400 0.18em 'IBM Plex Mono';
+  letter-spacing: 0;
+  vertical-align: top;
+  display: inline-block;
+  margin: 0.6em;
+  color: var(--fire);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw 2vw;
+}
+.card {
+  text-align: left;
+}
+.poster {
+  position: relative;
+  aspect-ratio: 1.56;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.p0 {
+  background: #ead9d3;
+}
+.p1 {
+  background: #b4ccc9;
+}
+.poster {
+  aspect-ratio: 1.36;
+  perspective: 1000px;
+}
+.screen {
+  width: 87%;
+  box-shadow:
+    0 2.8cqw 4cqw -1.5cqw #13151455,
+    0 0.3cqw 1cqw #1111;
+  border-radius: 0.85cqw;
+  overflow: hidden;
+  background: white;
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.screen:before {
+  content: '';
+  display: block;
+  height: 3cqw;
+  background:
+    radial-gradient(circle at 1.8cqw center, #aaa 0.44cqw, transparent 0.5cqw),
+    radial-gradient(circle at 3.4cqw center, #aaa 0.44cqw, transparent 0.5cqw),
+    radial-gradient(circle at 5cqw center, #aaa 0.44cqw, transparent 0.5cqw), #efefef;
+}
+.caption,
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.caption {
+  font-size: clamp(25px, 2vw, 44px);
+  letter-spacing: -0.05em;
+  padding: 20px 0;
+}
+small {
+  display: block;
+  font-size: clamp(15px, 1.12vw, 22px);
+  color: #5e5e59;
+  letter-spacing: -0.02em;
+  margin-top: 0.3em;
+  font-weight: 420;
+}
+.caption i {
+  width: 17px;
+  margin: 0;
+}
+.card:hover .circle {
+  background: var(--ink);
+  color: white;
+}
+#sobre {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  margin-top: 6vw !important;
+}
+#sobre p,
+#sobre a {
+  font-size: clamp(18px, 1.5vw, 32px);
+  margin-bottom: 1em;
+  letter-spacing: -0.035em;
+  font-weight: 430;
+}
+#sobre p:first-child {
+  font: 500 3.2vw/1.14 var(--title);
+  letter-spacing: -0.045em;
+}
+#sobre a {
+  display: inline-block;
+  margin-top: 1em;
+  border-bottom: 1px solid;
+}
+#sobre a:hover {
+  color: var(--fire);
+}
+footer {
+  background: var(--ink);
+  color: var(--paper);
+  margin: 0;
+  padding: 7vw var(--pad) 3vw;
+}
+footer h2 {
+  font-size: 10.6vw;
+  margin-bottom: 0.3em;
+}
+.email {
+  font-size: 3.4vw;
+  letter-spacing: -0.055em;
+}
+.email i {
+  color: var(--fire);
+}
+.links {
+  margin-top: 9vw;
+  border-top: 1px solid #545450;
+  padding-top: 2vw;
+  gap: 3vw;
+  justify-content: start;
+}
+.links .circle {
+  margin-left: auto;
+  transform: rotate(-90deg);
+}
+.links .circle:hover {
+  color: white;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-aspect-ratio: 6/5) and (min-width: 761px) {
+  .hero {
+    max-height: 90vw;
+  }
+  .art {
+    right: -5vw;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    height: 100svh;
+    min-height: 720px;
+    max-height: 1100px;
+  }
+  html {
+    --head: 77px;
+  }
+  .logo {
+    font-size: 34px;
+  }
+  nav {
+    gap: 4vw;
+    left: 47%;
+  }
+  nav a,
+  .foot a {
+    font-size: 13px;
+  }
+  nav i {
+    display: none;
+  }
+  #lang {
+    font-size: 11px;
+    word-spacing: -0.2em;
+  }
+  .tools {
+    gap: 10px;
+  }
+  #audio {
+    gap: 2px;
+  }
+  #audio b {
+    width: 1.5px;
+  }
+  .stage {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-evenly;
+  }
+  .intro {
+    padding-top: 2vh;
+  }
+  h1 {
+    font-size: min(18.5vw, 10.5svh);
+    margin: 0.23em 0 0.26em;
+    letter-spacing: -0.058em;
+  }
+  .eyebrow {
+    font-size: 10px;
+    gap: 8px;
+  }
+  em {
+    width: 7px;
+    height: 7px;
+  }
+  .intro p {
+    font-size: 17px;
+    max-width: 19em;
+  }
+  .art {
+    position: relative;
+    right: auto;
+    align-self: center;
+    width: min(95vw, 46svh);
+    min-width: 285px;
+  }
+  .foot {
+    height: 86px;
+  }
+  .foot a {
+    gap: 9px;
+  }
+  .circle {
+    width: 39px;
+  }
+
+  .drag {
+    display: none;
+  }
+  .grid,
+  #sobre {
+    display: block;
+  }
+  .card {
+    display: block;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 13vw;
+  }
+  #rest section,
+  footer {
+    padding-block: 65px 55px;
+  }
+  #sobre p:first-child {
+    font-size: 7.3vw;
+  }
+  .email {
+    font-size: 6vw;
+  }
+  .links {
+    font-size: 14px;
+    gap: 4vw;
+    padding-top: 24px;
+  }
+  .links i.ne {
+    display: none;
+  }
+  .caption {
+    padding: 14px 0;
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    gap: 2.5vw;
+  }
+  nav a {
+    font-size: 12px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .foot a {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+h1 {
+  word-spacing: 0.04em;
+}
+@media (pointer: coarse) {
+  #model {
+    touch-action: pan-y;
+  }
+}
+
+h1 b {
+  font-weight: inherit;
+}
+.drag {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .drag {
+    display: flex;
+    max-width: 42%;
+    font-size: 9px;
+    line-height: 1.55;
+    gap: 7px;
+  }
+  .drag svg {
+    flex-shrink: 0;
+    width: 17px;
+  }
+}
+/* Give the fixed mark a clear dark background at the end of the scroll. */
+footer {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+footer h2 {
+  margin-top: auto;
+}
+footer .links {
+  margin-top: auto;
+  width: 100%;
+}
