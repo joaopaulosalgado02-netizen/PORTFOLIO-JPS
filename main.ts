@@ -1,4 +1,6 @@
+import { preview } from './loading'
 import { motion, reveal, motionLabel } from './motion'
+import { contact, setupFooter } from './footer'
 import { imageUrl } from './images'
 import '@fontsource-variable/inter/index.css'
 import '@fontsource-variable/inter-tight/index.css'
@@ -18,7 +20,7 @@ import { projects } from './projects'
 let english = false
 const tr = (pt: string, en: string) => `<span data-en="${en}">${pt}</span>`
 const poster = (i: number) =>
-  `<div class="poster p${i}"><div class="screen"><img loading="lazy" src="${imageUrl('desk' + i)}" alt="" width="1440" height="900"></div>${i === 2 ? `<img class="peek" alt="" src="${appPhone}">` : ''}</div>`
+  `<div class="poster p${i}"><div class="screen"><div class="capture"><img loading="lazy" src="${imageUrl('desk' + i)}" alt="" width="1440" height="900"></div></div>${i === 2 ? `<img class="peek" alt="" src="${appPhone}">` : ''}</div>`
 const dialog = document.createElement('dialog')
 document.body.append(dialog)
 dialog.setAttribute('aria-labelledby', 'caseName')
@@ -29,17 +31,17 @@ $('#rest').innerHTML = `
 </section>
 <section id="sobre">
 <h2>${tr('Sobre', 'About')}</h2>
-<div><p>${tr('Sou João Paulo Salgado Gomides, estudante de desenvolvimento de software. Na web, crio sites para empresas. No mobile, meu foco é Flutter e Dart.', 'I’m João Paulo Salgado Gomides, a software development student. I build websites for businesses and focus on Flutter and Dart for mobile apps.')}</p>
+<div><p>${tr('Sou João, estudante de desenvolvimento de software. Na web, crio sites para empresas. No mobile, meu foco é Flutter e Dart.', 'I’m João, a software development student. I build websites for businesses and focus on Flutter and Dart for mobile apps.')}</p>
 <p>${tr('Gosto de começar pelo que a pessoa veio fazer. Na DiPaula, por exemplo, ela pode montar um pedido enquanto navega pela vitrine e levar a seleção direto para o WhatsApp.', 'I like to start with what someone came to do. On DiPaula, for instance, visitors can build an order while browsing the storefront and take their selection straight to WhatsApp.')}</p>
 <p>${tr('Concluí uma formação em Flutter e Dart pela Udemy. Hoje também estudo Java e Supabase e pratico a integração de aplicativos com bancos de dados.', 'I completed a Flutter and Dart course on Udemy. I’m also studying Java and Supabase and practicing connecting apps to databases.')}</p>
 <a href="https://github.com/joaopaulosalgado02-netizen/ESTUDO" target="_blank" rel="noopener">${tr('Ver estudos no GitHub', 'View studies on GitHub')} <i class="ne"></i></a></div>
 </section>
-<footer id="contato"><h2>${tr('Vamos conversar?', 'Let’s talk.')}</h2>
-<a class="email" href="mailto:joaopsalgs@gmail.com">joaopsalgs@gmail.com <i class="ne"></i></a>
-<div class="links"><a href="https://wa.me/5562998775144">WhatsApp <i class="ne"></i></a><a href="https://instagram.com/joaopsalgs">Instagram <i class="ne"></i></a><a href="https://github.com/joaopaulosalgado02-netizen">GitHub <i class="ne"></i></a><a href="#inicio" class="circle" aria-label="Topo"><i></i></a></div></footer>`
+${contact(tr)}`
+setupFooter()
 setup()
 const show = createGallery(dialog, () => english)
 all('.card').forEach((card, i) => {
+  preview(card.querySelector<HTMLImageElement>('.capture img')!)
   card.onclick = () => show(i)
   const pat = card.querySelector('.screen')!
   card.onpointermove = (e) => {
@@ -73,7 +75,7 @@ lang.onclick = () => {
     el.ariaLabel = english ? ['Sound', 'Top'][i] : el.dataset.label
   })
   motionLabel()
-  all('nav, .intro p, h1 span:last-child').forEach((el, i) => reveal(el, 8, 35 * i))
+  all('header nav, .intro p, h1 span:last-child').forEach((el, i) => reveal(el, 8, 35 * i))
 }
 let ctx: AudioContext | undefined,
   enabled = false
@@ -131,3 +133,5 @@ const observer = new IntersectionObserver(
   { threshold: 0.08 },
 )
 all('.card .poster,#sobre p,footer h2').forEach((el) => observer.observe(el))
+
+document.getElementById('boot')?.remove()

@@ -1,0 +1,96 @@
+dialog.legal[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(760px, 94vw);
+  height: auto;
+  max-height: 90dvh;
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  --gutter: clamp(22px, 4vw, 52px);
+  border: 1px solid var(--hair);
+  box-shadow: 0 32px 140px #0005;
+}
+.legal::backdrop {
+  background: #10100ecd;
+  backdrop-filter: blur(8px);
+}
+.legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--hair);
+}
+.legal-head .mono:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fire);
+  margin-right: 12px;
+}
+.legal-head button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--hair);
+  width: 42px;
+  height: 42px;
+}
+.legal-head button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.legal-copy {
+  padding: var(--gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline-offset: -4px;
+}
+.legal-copy h2 {
+  font: 600 clamp(34px, 5vw, 65px)/1.02 var(--title);
+  letter-spacing: -0.055em;
+  margin: 0 0 13px;
+}
+.legal-copy time {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.legal-copy h3 {
+  font: 600 clamp(22px, 2vw, 28px)/1.16 var(--title);
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+}
+.legal-copy p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 425;
+  line-height: 1.56;
+  letter-spacing: -0.018em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.legal-copy > p {
+  font-size: clamp(18px, 1.6vw, 22px);
+  letter-spacing: -0.03em;
+  line-height: 1.44;
+  margin: 30px 0;
+}
+.legal-copy a {
+  text-decoration: underline;
+  text-decoration-color: var(--fire);
+  text-underline-offset: 0.2em;
+}
+.legal-copy section {
+  margin-top: 25px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hair);
+}
+[data-motion='full'] .legal[open] {
+  animation: pop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1);
+}

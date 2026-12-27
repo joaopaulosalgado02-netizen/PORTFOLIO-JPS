@@ -3,15 +3,75 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>João Paulo Salgado — Web & Mobile</title>
+    <title>João Paulo — Web & Mobile</title>
     <meta
       name="description"
-      content="Portfólio de João Paulo Salgado Gomides. Desenvolvimento web, design de interfaces e aplicativos em Flutter."
+      content="Portfólio de João Paulo. Desenvolvimento web, design de interfaces e aplicativos em Flutter."
     />
     <link rel="icon" href="/mark.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('jps-theme') === 'dark') document.documentElement.classList.add('dark')
+        if (localStorage.getItem('jps-motion') === 'reduced') document.documentElement.dataset.motion = 'reduced'
+      } catch {}
+    </script>
+    <style>
+      /* This first-paint layout ships in the HTML so it also covers a slow JS bundle. */
+      #boot {
+        --base:#f6f3eb;
+        --shape:#e6e2d9;
+        display:grid;
+        grid-template-columns:46% auto;
+        grid-template-rows:13% 1fr 14%;
+        align-items:center;
+        background:var(--base);
+        position:fixed;
+        inset:0;
+        z-index:20;
+        padding:0 5vw;
+        pointer-events:none;
+        overflow:hidden;
+        animation:boot-expire 12s step-end forwards!important;
+      }
+      .dark #boot {--base:#171817;--shape:#292a27}
+      .dark #boot:after {opacity:.09}
+      [data-motion="reduced"] #boot:after {display:none}
+      #boot>div {display:flex;align-items:center;justify-content:space-between;grid-column:1/-1}
+      #boot b {display:block;background:var(--shape);border-radius:1vw;width:14%;height:1.2vw}
+      #boot b:first-child{width:6%;height:2.4vw}
+      #boot aside b:nth-child(2),#boot aside b:nth-child(3){width:86%;height:7vw;margin:1.7vw 0}
+      #boot aside b:nth-child(3){width:67%}
+      #boot aside b:first-child{width:27%;height:.85vw;margin-bottom:3.2vw}
+      #boot aside b:last-child{width:55%;margin-top:3.3vw}
+      #boot figure{
+        margin:auto;aspect-ratio:1;width:min(40vw,63svh);
+        border-radius:50%;
+        background:repeating-radial-gradient(circle,transparent 0 3%,var(--shape) 3.3% 3.8%,transparent 4.1% 6%);
+        mask:radial-gradient(circle,transparent 12%,#000 36% 56%,transparent 71%);
+      }
+      #boot:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,#fff6,transparent 68%);animation:boot-glint 1.65s ease-in-out infinite}
+      @keyframes boot-glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+      @keyframes boot-expire{to{visibility:hidden}}
+      @media(max-width:760px){
+        #boot{grid-template-columns:auto;grid-template-rows:10% 35% 1fr 9%}
+        #boot b{width:24%;height:3vw}
+        #boot b:first-child{width:11%;height:5vw}
+        #boot aside b:first-child{height:2vw}
+        #boot aside b:nth-child(2),#boot aside b:nth-child(3){height:min(14vw,9vh);width:76%;margin:3vw 0}
+        #boot aside b:nth-child(3){width:61%}
+        #boot figure{width:min(87vw,44svh)}
+      }
+      @media(scripting:none){#boot{display:none}}
+    </style>
   </head>
   <body>
-    <a class="logo" href="#inicio" aria-label="João Paulo Salgado">jps.</a>
+    <div id="boot" aria-hidden="true">
+      <div><b></b><b></b><b></b></div>
+      <aside><b></b><b></b><b></b><b></b></aside>
+      <figure></figure>
+      <div><b></b><b></b><b></b></div>
+    </div>
+    <a class="logo" href="#inicio" aria-label="João Paulo">jps.</a>
     <main>
       <section class="hero" id="inicio">
         <header>
@@ -51,7 +111,7 @@
         </header>
         <div class="stage">
           <div class="intro">
-            <div class="mono eyebrow"><em></em>João Paulo Salgado</div>
+            <div class="mono eyebrow"><em></em>João Paulo</div>
             <h1>
               <span>Design &amp;</span
               ><span

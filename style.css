@@ -92,7 +92,7 @@ header {
 h1 svg {
   color: var(--fire);
 }
-nav {
+header nav {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -374,8 +374,7 @@ sup {
     radial-gradient(circle at 3.4cqw center, #aaa 0.44cqw, transparent 0.5cqw),
     radial-gradient(circle at 5cqw center, #aaa 0.44cqw, transparent 0.5cqw), #efefef;
 }
-.caption,
-.links {
+.caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -431,31 +430,6 @@ footer {
   margin: 0;
   padding: 7vw var(--pad) 3vw;
 }
-footer h2 {
-  font-size: 10.6vw;
-  margin-bottom: 0.3em;
-}
-.email {
-  font-size: 3.4vw;
-  letter-spacing: -0.055em;
-}
-.email i {
-  color: var(--fire);
-}
-.links {
-  margin-top: 9vw;
-  border-top: 1px solid #545450;
-  padding-top: 2vw;
-  gap: 3vw;
-  justify-content: start;
-}
-.links .circle {
-  margin-left: auto;
-  transform: rotate(-90deg);
-}
-.links .circle:hover {
-  color: white;
-}
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -479,7 +453,7 @@ html:has(dialog[open]) {
   .logo {
     font-size: 34px;
   }
-  nav {
+  header nav {
     gap: 4vw;
     left: 47%;
   }
@@ -567,23 +541,12 @@ html:has(dialog[open]) {
   #sobre p:first-child {
     font-size: 7.3vw;
   }
-  .email {
-    font-size: 6vw;
-  }
-  .links {
-    font-size: 14px;
-    gap: 4vw;
-    padding-top: 24px;
-  }
-  .links i.ne {
-    display: none;
-  }
   .caption {
     padding: 14px 0;
   }
 }
 @media (max-width: 380px) {
-  nav {
+  header nav {
     gap: 2.5vw;
   }
   nav a {
@@ -634,18 +597,4 @@ h1 b {
     flex-shrink: 0;
     width: 17px;
   }
-}
-/* Give the fixed mark a clear dark background at the end of the scroll. */
-footer {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-footer h2 {
-  margin-top: auto;
-}
-footer .links {
-  margin-top: auto;
-  width: 100%;
 }

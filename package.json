@@ -1,7 +1,7 @@
 {
   "name": "portfolio-jps",
   "version": "1.0.0",
-  "description": "Portfólio interativo de João Paulo Salgado",
+  "description": "Portfólio interativo de João Paulo",
   "scripts": {
     "test": "node test.mjs",
     "dev": "vite",
@@ -11,7 +11,7 @@
     "terrain": "node terrain.mjs",
     "check": "npm run build && npm run offline && OFFLINE=1 node features.mjs"
   },
-  "author": "João Paulo Salgado Gomides",
+  "author": "João Paulo",
   "type": "module",
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",

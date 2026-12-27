@@ -258,7 +258,7 @@ footer,
   .tools {
     gap: 10px;
   }
-  nav {
+  header nav {
     left: 43%;
     gap: 3vw;
   }
@@ -342,7 +342,7 @@ footer,
   }
 }
 @media (max-width: 365px) {
-  nav {
+  header nav {
     gap: 2.4vw;
     left: 44%;
   }

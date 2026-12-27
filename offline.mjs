@@ -24,7 +24,7 @@ const html = readFileSync('index.html', 'utf8')
   .replace('/mark.svg', data('mark.svg', 'svg+xml'))
   .replace('</head>', () => '<style>' + css + '</style></head>')
   .replace(
-    /<script.*?<\/script>/,
+    /<script type="module".*?<\/script>/,
     () =>
       '<script>window.pics=' +
       JSON.stringify(assets) +

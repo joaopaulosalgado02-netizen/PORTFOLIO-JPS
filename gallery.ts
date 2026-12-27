@@ -1,3 +1,4 @@
+import { preview } from './loading'
 import { motion } from './motion'
 import { imageUrl } from './images'
 import { projects } from './projects'
@@ -130,12 +131,13 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     dialog.scrollTop = 0
     const frame = $('.showcase')
     const img = $<HTMLImageElement>('img')
+    preview(img)
     wireMode($('.project-mode'))
     const surfaces = page.querySelectorAll<HTMLButtonElement>('.surfaces button')
     const url = () => (app ? 'https://kovenzasports.com.br/app/' : 'https://kovenzasports.com.br/')
     function renderFrame() {
       spots.layout(mobile, app)
-      img.src = app ? (mobile ? appPhone : appDesk) : imageUrl((mobile ? 'phone' : 'desk') + active)
+      preview(img, app ? (mobile ? appPhone : appDesk) : imageUrl((mobile ? 'phone' : 'desk') + active))
       img.alt =
         (app
           ? en

@@ -1,6 +1,6 @@
 # Portfólio JPS
 
-Portfólio bilíngue de João Paulo Salgado Gomides. A página combina o Fluxo de 112 mil partículas em Three.js e GLSL, transições GSAP, curvas de nível e duas formas de explorar os projetos. Em **Design**, os pontos sobre cada captura ampliam detalhes. Em **Código**, as marcações revelam medidas e trechos da implementação.
+Portfólio bilíngue de João Paulo. A página combina o Fluxo de 112 mil partículas em Three.js e GLSL, transições GSAP, curvas de nível e duas formas de explorar os projetos. Em **Design**, os pontos sobre cada captura ampliam detalhes. Em **Código**, as marcações revelam medidas e trechos da implementação.
 
 ## Projetos
 
@@ -9,6 +9,10 @@ Portfólio bilíngue de João Paulo Salgado Gomides. A página combina o Fluxo d
 - **[Kovenza Sports](https://kovenzasports.com.br/)** — projeto de João Paulo e Kauan. Compare a apresentação pública com a entrada do [aplicativo web](https://kovenzasports.com.br/app/). A experiência de replay simula um feed com um trecho do vídeo da página pública. Não acessa câmeras, contas ou partidas reais.
 
 As imagens representam os projetos dos respectivos titulares. As demonstrações foram adaptadas para este portfólio. Os trechos apresentados em Código pertencem ao próprio portfólio.
+
+## Contato e privacidade
+
+O rodapé reúne o e-mail, LinkedIn, GitHub, Instagram, WhatsApp e a navegação interna. Os links `#privacidade` e `#termos` abrem os documentos em português. Use `#privacy` e `#terms` para as versões em inglês. O texto e a data de atualização ficam em `legal.ts`. Revise as duas línguas se mudar os serviços, as formas de coleta ou a hospedagem.
 
 ## Desenvolvimento
 
@@ -43,6 +47,8 @@ Os testes usam Playwright com Chromium. A variável `CHROME` pode indicar o exec
 - `npm run check` gera os dois builds e testa as demonstrações com a rede desativada.
 - Com a prévia ativa, `node test-motion.mjs` verifica o Fluxo com WebGL, Canvas 2D e sem contexto gráfico, a pausa, a retomada e a escolha persistente. Use `OFFLINE=1 node test-motion.mjs` para conferir a versão independente.
 - Com a prévia na porta 3000, execute `npm test` para verificar navegação, idioma, som, acessibilidade por teclado e alternativa sem WebGL. Execute `node features.mjs` para testar também o tema, o modo Código e as demonstrações na versão hospedada. A variável `URL` permite trocar o endereço local.
+
+- `node test-footer.mjs` verifica as rotas, os idiomas, o nome exibido, o LinkedIn, a navegação pelo histórico e os estados de carregamento em rede lenta.
 
 ## Organização
 
