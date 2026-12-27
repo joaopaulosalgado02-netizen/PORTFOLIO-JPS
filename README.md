@@ -50,6 +50,8 @@ Os testes usam Playwright com Chromium. A variável `CHROME` pode indicar o exec
 
 - `node test-footer.mjs` verifica as rotas, os idiomas, o nome exibido, o LinkedIn, a navegação pelo histórico e os estados de carregamento em rede lenta.
 
+- `node test-navigation.mjs` verifica os menus do topo e do rodapé no computador e no celular, a chegada do foco às seções e os atalhos com animações pausadas.
+
 ## Organização
 
 - `index.html`, `main.ts` e `interface.ts` definem a navegação, o tema e o conteúdo pessoal.

@@ -405,8 +405,7 @@ small {
   grid-template-columns: 1fr 1.6fr;
   margin-top: 6vw !important;
 }
-#sobre p,
-#sobre a {
+#sobre p {
   font-size: clamp(18px, 1.5vw, 32px);
   margin-bottom: 1em;
   letter-spacing: -0.035em;
@@ -416,13 +415,8 @@ small {
   font: 500 3.2vw/1.14 var(--title);
   letter-spacing: -0.045em;
 }
-#sobre a {
-  display: inline-block;
-  margin-top: 1em;
-  border-bottom: 1px solid;
-}
-#sobre a:hover {
-  color: var(--fire);
+#sobre p:last-child {
+  margin-bottom: 0;
 }
 footer {
   background: var(--ink);

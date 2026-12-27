@@ -1,0 +1,43 @@
+.links nav {
+  position: relative;
+}
+nav::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: calc(50% + 0.67em);
+  height: 9px;
+  width: var(--trace-w, 0px);
+  transform: translateX(var(--trace-x, 0px));
+  opacity: 0;
+  background: var(--fire);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 10' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M1 5 Q12 5 20 3 T39 3 T60 5' stroke-width='2'/%3E%3Cpath d='M1 8 Q12 8 20 6 T39 6 T60 8' opacity='.48'/%3E%3C/g%3E%3Ccircle cx='67' cy='5' r='2.6'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  transition: opacity 0.2s;
+}
+nav.tracing::after {
+  opacity: 1;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.82, 0.22, 1),
+    width 0.4s cubic-bezier(0.2, 0.82, 0.22, 1),
+    opacity 0.22s;
+}
+nav a:focus-visible {
+  color: var(--fire);
+}
+nav a .ne {
+  transition: translate 0.36s cubic-bezier(0.2, 0.82, 0.22, 1);
+}
+nav a:is(:hover, :focus-visible) .ne {
+  translate: 2px -2px;
+}
+nav a {
+  touch-action: manipulation;
+}
+@media (max-width: 760px) {
+  nav::after {
+    height: 7px;
+    top: calc(50% + 0.55em);
+  }
+}
