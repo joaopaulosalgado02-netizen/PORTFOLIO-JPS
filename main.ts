@@ -129,7 +129,7 @@ const observer = new IntersectionObserver(
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return
       observer.unobserve(entry.target)
-      if (motion.reduced) return
+      if (motion.reduced || entry.target.closest('.incoming,.arriving')) return
       gsap.from(entry.target, { clipPath: 'inset(0 0 100% 0)', duration: 0.92, ease: 'power3.out' })
     }),
   { threshold: 0.08 },

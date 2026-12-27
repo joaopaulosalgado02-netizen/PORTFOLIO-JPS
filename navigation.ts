@@ -31,12 +31,72 @@ function trace(nav: HTMLElement) {
   new ResizeObserver(align).observe(nav)
 }
 
+// Give each destination the same rhythm, following the reading order of that section.
+const sequences: Record<string, string> = {
+  inicio: '.eyebrow, .intro p, .art, .foot',
+  projetos: '.card',
+  sobre: 'p',
+  contato: '.email, .signature, nav, .profiles a, .fine-print',
+}
+
+let landing: HTMLElement | undefined
+let cleanup = 0
+function finishLanding() {
+  clearTimeout(cleanup)
+  if (!landing) return
+  landing.classList.remove('incoming', 'arriving')
+  for (const a of landing.getAnimations({ subtree: true })) {
+    if (a.id === 'nav-entrance') a.cancel()
+  }
+  landing = undefined
+}
+
+function enter(section: HTMLElement, heading: HTMLElement) {
+  section.classList.remove('incoming')
+  section.classList.add('arriving')
+  const items = section.querySelectorAll<HTMLElement>(sequences[section.id])
+  const ease = 'cubic-bezier(.16,.82,.21,1)'
+  const timing = { id: 'nav-entrance', easing: ease, fill: 'backwards' as const }
+  heading.animate(
+    [
+      { opacity: 0, translate: '0 28px', clipPath: 'inset(-10% -5% 94% -5%)' },
+      { opacity: 1, translate: '0 0', clipPath: 'inset(-10% -5% -35% -5%)' },
+    ],
+    { ...timing, duration: 680 },
+  )
+  items.forEach((item, i) => {
+    const image = item.matches('.art,.card')
+    const small = item.matches('.profiles a')
+    const delay = section.id === 'contato' ? 130 + i * 48 : 140 + i * 110
+    item.animate(
+      [
+        {
+          opacity: 0,
+          translate: small ? '0 10px' : image ? '0 36px' : '0 20px',
+          scale: image ? '.96' : '1',
+        },
+        { opacity: 1, translate: '0 0', scale: '1' },
+      ],
+      { ...timing, delay, duration: image ? 840 : 560 },
+    )
+  })
+  section.querySelector('h1 svg, h2 svg')?.animate(
+    [
+      { rotate: '-125deg', scale: '.45' },
+      { rotate: '0deg', scale: '1' },
+    ],
+    { ...timing, duration: 850, delay: 90 },
+  )
+  cleanup = window.setTimeout(finishLanding, 2200)
+}
+
 export function setupNavigation() {
   document.querySelectorAll<HTMLElement>('nav').forEach(trace)
   let journey: gsap.core.Tween | undefined
   const stop = () => {
     journey?.kill()
     journey = undefined
+    if (landing?.classList.contains('incoming') || motion.reduced) finishLanding()
   }
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'pagehide'])
     window.addEventListener(type, stop, { passive: true })
@@ -65,6 +125,10 @@ export function setupNavigation() {
       }
       event.preventDefault()
       stop()
+      finishLanding()
+      landing = section
+      const bounds = section.getBoundingClientRect()
+      if (bounds.top >= innerHeight || bounds.bottom <= 0) section.classList.add('incoming')
       const y = Math.min(
         scrollY + section.getBoundingClientRect().top,
         document.documentElement.scrollHeight - innerHeight,
@@ -73,36 +137,21 @@ export function setupNavigation() {
       const distance = Math.abs(y - scrollY)
       const position = { y: scrollY }
       let arrived = false
-      const arrive = () => {
-        if (arrived) return
-        arrived = true
-        heading
-          .getAnimations()
-          .filter((a) => a.id === 'arrive')
-          .forEach((a) => a.cancel())
-        heading.animate([{ translate: '0 15px' }, { translate: '0 0' }], {
-          id: 'arrive',
-          duration: 580,
-          easing: 'cubic-bezier(.19,.8,.23,1)',
-        })
-        section.querySelector('h1 svg, h2 svg')?.animate(
-          [
-            { rotate: '-90deg', scale: '.78' },
-            { rotate: '0deg', scale: '1' },
-          ],
-          { duration: 720, easing: 'cubic-bezier(.18,.78,.25,1)' },
-        )
-      }
+      const threshold = Math.min(innerHeight * (y > scrollY ? 0.62 : 0.38), distance * 0.48)
       journey = gsap.to(position, {
         y,
         duration: Math.min(1.1, 0.46 + (0.21 * distance) / innerHeight),
         ease: 'power2.inOut',
         onUpdate: () => {
           window.scrollTo({ top: position.y, behavior: 'instant' })
-          if (Math.abs(y - position.y) < innerHeight * 0.2) arrive()
+          if (!arrived && Math.abs(y - position.y) <= threshold) {
+            arrived = true
+            enter(section, heading)
+          }
         },
         onComplete: () => {
           journey = undefined
+          if (!arrived) enter(section, heading)
           heading.tabIndex = -1
           heading.focus({ preventScroll: true })
         },

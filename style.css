@@ -402,6 +402,8 @@ small {
 }
 #sobre {
   display: grid;
+  min-height: 100svh;
+  align-content: center;
   grid-template-columns: 1fr 1.6fr;
   margin-top: 6vw !important;
 }

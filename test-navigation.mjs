@@ -41,6 +41,7 @@ try {
       ['footer', 'inicio'],
       ['header', 'contato'],
       ['footer', 'projetos'],
+      ['footer', 'sobre'],
     ]) {
       if (area === 'footer')
         await p.evaluate(() => document.querySelector('footer').scrollIntoView({ behavior: 'instant' }))
@@ -53,10 +54,11 @@ try {
       )
       assert.equal(new URL(p.url()).hash, '#' + target)
       assert(Math.abs((await p.locator('#' + target).boundingBox()).y) < 1.2)
-      if (target === 'sobre') {
-        await p.waitForTimeout(550)
-        await snap('about')
-      }
+      const dest = p.locator('#' + target)
+      assert(await dest.evaluate((el) => el.classList.contains('arriving')))
+      await p.waitForTimeout(450)
+      await snap(target)
+      if (target === 'sobre') await p.waitForTimeout(900)
     }
     await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     await click('#motion')

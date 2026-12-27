@@ -41,3 +41,70 @@ nav a {
     top: calc(50% + 0.55em);
   }
 }
+
+/* Keep the space in the layout while the destination is still outside the viewport. */
+.incoming:is(#projetos, #sobre) > :not(.inspect),
+.incoming:is(#contato) > :not(.inspect),
+.incoming#inicio :is(.stage, .foot) {
+  opacity: 0;
+}
+#sobre h2 {
+  align-self: start;
+}
+.arriving:is(#projetos, #sobre) h2,
+.arriving .invitation h2,
+.arriving h1 {
+  position: relative;
+}
+.arriving:is(#projetos, #sobre) h2::after,
+.arriving .invitation h2::after,
+.arriving h1::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0.05em;
+  top: calc(100% + 0.04em);
+  height: clamp(9px, 0.17em, 21px);
+  width: clamp(100px, 2.15em, 245px);
+  background: var(--fire);
+  pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 215 18' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M1 10C50 10 59 -3 111 5S165 11 197 8' stroke-width='2.7'/%3E%3Cpath d='M1 15C50 15 62 1 111 10S168 15 197 12' stroke-width='1.7' opacity='.55'/%3E%3C/g%3E%3Ccircle cx='209' cy='8' r='4.3'/%3E%3C/svg%3E")
+    center/100% 100% no-repeat;
+  animation: draw-contour 1.68s 0.23s both cubic-bezier(0.32, 0.7, 0.22, 1);
+}
+@keyframes draw-contour {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  44%,
+  65% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+/* A highlight travels along the portfolio's existing elevation lines. */
+[data-motion='full'] body:has(main .arriving)::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  z-index: 3;
+  mask: url('./terrain.svg') center/cover no-repeat;
+  background: linear-gradient(108deg, transparent 35%, var(--fire) 49%, transparent 63%) 100% 0/310% 100%;
+  animation: trace-map 1.55s both cubic-bezier(0.34, 0.48, 0.18, 1);
+}
+@keyframes trace-map {
+  from {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  29% {
+    opacity: 0.59;
+  }
+  to {
+    background-position: 0 0;
+    opacity: 0;
+  }
+}
