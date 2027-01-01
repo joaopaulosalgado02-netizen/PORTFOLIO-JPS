@@ -37,27 +37,35 @@ try {
       const stage = p.locator('.about-stage')
       await p.waitForSelector('#sobre .reading-word')
       const readAt = (fraction) =>
-        p.locator('#sobre').evaluate((section, top) => {
+        p.locator('#sobre').evaluate((section, progress) => {
+          const stage = section.querySelector('.about-stage')
           window.scrollTo({
-            top: section.getBoundingClientRect().top + scrollY - top * innerHeight,
+            top:
+              section.getBoundingClientRect().top +
+              scrollY +
+              progress * (section.clientHeight - stage.offsetHeight),
             behavior: 'instant',
           })
         }, fraction)
-      await readAt(0.5)
+      await readAt(0.1)
+      await p.waitForFunction(
+        () => +document.querySelectorAll('#sobre .reading-word')[3].style.opacity === 1,
+      )
+      const start = await stage.boundingBox()
+      await readAt(0.55)
       await p.waitForFunction(() => {
-        const words = document.querySelectorAll('#sobre .reading-word')
+        const words = document.querySelectorAll('#sobre p:nth-of-type(2) .reading-word')
         return +words[0].style.opacity === 1 && +words[words.length - 1].style.opacity < 0.5
       })
       const halfway = await stage.boundingBox()
-      await readAt(0)
+      assert(Math.abs(start.y) < 2 && Math.abs(halfway.y) < 2)
+      await readAt(1.02)
       await p.waitForFunction(() =>
         [...document.querySelectorAll('#sobre .reading-word')].every(
-          (el) => +el.style.opacity === 1,
+          (el) => getComputedStyle(el).opacity === '1',
         ),
       )
-      const top = await stage.boundingBox()
-      assert(Math.abs(halfway.y - top.y - height / 2) < 2)
-      assert(Math.abs((await p.locator('#projetos').boundingBox()).y - top.y - top.height) < 2)
+      assert((await stage.boundingBox()).y < 0)
       await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     } else {
       assert.equal(await p.locator('#sobre .reading-word').count(), 0)

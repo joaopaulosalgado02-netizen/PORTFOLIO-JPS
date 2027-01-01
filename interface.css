@@ -34,7 +34,7 @@ footer:before {
 .hero {
   background: radial-gradient(ellipse 44% 48% at 18% 49%, var(--paper) 10%, transparent 102%);
 }
-#sobre {
+.about-stage {
   background: radial-gradient(ellipse at 70% 40%, var(--paper) 18%, transparent 75%);
 }
 #rest footer {
@@ -574,3 +574,4 @@ footer,
 #model[data-engine='still'] {
   cursor: pointer;
 }
+

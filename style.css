@@ -375,9 +375,50 @@ small {
   left: 0;
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion='full'] .about-stage {
+    position: sticky;
+    top: 0;
+    translate: 0 calc(min(0px, 100svh - 100%) * var(--read, 0));
+  }
+  [data-motion='full'] #sobre::after {
+    content: '';
+    display: block;
+    height: 135svh;
+  }
   [data-motion='full'] #sobre h2 svg {
     display: block;
+  }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  #sobre .about-stage {
+    padding-block: 66px 18px;
+  }
+  #sobre .about-stage p:not(:first-child) {
+    font-size: 16px;
+  }
+  #sobre .about-stage p:first-child {
+    font-size: min(7.3vw, 3.6svh);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #sobre .about-stage {
+    grid-template-columns: 1fr 2.5fr;
+    padding-block: 18px;
+  }
+  #sobre .about-stage h2 {
+    margin-top: 55px;
+    font-size: 6vw;
+  }
+  #sobre .about-stage p:first-child {
+    font-size: clamp(18px, 5svh, 26px);
+  }
+  #sobre .about-stage p:not(:first-child) {
+    font-size: 15px;
+    line-height: 1.32;
+  }
+  #sobre .about-stage p {
+    margin-bottom: 0.6em;
   }
 }
 @media print {
