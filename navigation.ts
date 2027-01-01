@@ -102,61 +102,62 @@ export function setupNavigation() {
     window.addEventListener(type, stop, { passive: true })
   motion.events.addEventListener('change', stop)
 
-  document.querySelectorAll<HTMLAnchorElement>('nav a, .foot a, a[href="#inicio"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (
-        motion.reduced ||
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey ||
-        event.shiftKey
-      )
-        return
-      const section = document.getElementById(link.hash.slice(1))
-      if (!section) return
-      if (location.hash !== link.hash) {
-        try {
-          history.pushState(null, '', link.hash)
-        } catch {
-          return // Keep native fragment navigation in restricted offline viewers.
-        }
-      }
-      event.preventDefault()
-      stop()
-      finishLanding()
-      landing = section
-      const bounds = section.getBoundingClientRect()
-      if (bounds.top >= innerHeight || bounds.bottom <= 0) section.classList.add('incoming')
-      const y = Math.min(
-        scrollY + section.getBoundingClientRect().top,
-        document.documentElement.scrollHeight - innerHeight,
-      )
-      const heading = section.querySelector<HTMLElement>('h1, h2')!
-      const distance = Math.abs(y - scrollY)
-      const position = { y: scrollY }
-      let arrived = false
-      const threshold = Math.min(innerHeight * (y > scrollY ? 0.62 : 0.38), distance * 0.48)
-      journey = gsap.to(position, {
-        y,
-        duration: Math.min(1.1, 0.46 + (0.21 * distance) / innerHeight),
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          window.scrollTo({ top: position.y, behavior: 'instant' })
-          if (!arrived && Math.abs(y - position.y) <= threshold) {
-            arrived = true
-            enter(section, heading)
+  document
+    .querySelectorAll<HTMLAnchorElement>('nav a, .foot a, .to-work, .skip-work, a[href="#inicio"]')
+    .forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (
+          motion.reduced ||
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey
+        )
+          return
+        const section = document.getElementById(link.hash.slice(1))
+        if (!section) return
+        if (location.hash !== link.hash) {
+          try {
+            history.pushState(null, '', link.hash)
+          } catch {
+            return // Keep native fragment navigation in restricted offline viewers.
           }
-        },
-        onComplete: () => {
-          journey = undefined
-          if (!arrived) enter(section, heading)
-          heading.tabIndex = -1
-          heading.focus({ preventScroll: true })
-        },
+        }
+        event.preventDefault()
+        stop()
+        finishLanding()
+        landing = section
+        const bounds = section.getBoundingClientRect()
+        if (bounds.top >= innerHeight || bounds.bottom <= 0) section.classList.add('incoming')
+        const y = Math.min(
+          scrollY + section.getBoundingClientRect().top,
+          document.documentElement.scrollHeight - innerHeight,
+        )
+        const heading = section.querySelector<HTMLElement>('h1, h2')!
+        const distance = Math.abs(y - scrollY)
+        const position = { y: scrollY }
+        let arrived = false
+        const threshold = Math.min(innerHeight * (y > scrollY ? 0.62 : 0.38), distance * 0.48)
+        journey = gsap.to(position, {
+          y,
+          duration: Math.min(1.1, 0.46 + (0.21 * distance) / innerHeight),
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            window.scrollTo({ top: position.y, behavior: 'instant' })
+            if (!arrived && Math.abs(y - position.y) <= threshold) {
+              arrived = true
+              enter(section, heading)
+            }
+          },
+          onComplete: () => {
+            journey = undefined
+            if (!arrived) enter(section, heading)
+            heading.tabIndex = -1
+            heading.focus({ preventScroll: true })
+          },
+        })
       })
     })
-  })
 }
-

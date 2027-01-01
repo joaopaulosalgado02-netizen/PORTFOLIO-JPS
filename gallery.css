@@ -352,56 +352,13 @@ dialog .case {
   --base: #111110;
   --text: #faf8f4;
   --accent: var(--glow);
-  grid-template-rows: 100svh minmax(78svh, auto) auto auto auto;
+  grid-template-rows: 100svh auto minmax(78svh, auto) auto auto auto;
 }
 .case .case-cover {
   position: relative;
   grid-area: 1/1/2/-1;
   margin-inline: calc(-1 * var(--pad));
   text-align: center;
-  color: white;
-}
-.case-cover .cover-heading {
-  position: absolute;
-  inset: 15% 0 auto;
-  display: grid;
-  justify-items: center;
-  font: 500 clamp(18px, 2vw, 34px)/1.15 var(--title);
-  letter-spacing: -0.035em;
-}
-.case-cover .cover-heading strong {
-  font-size: min(12vw, 19svh);
-  max-width: none;
-  margin-bottom: 0.14em;
-}
-.case-cover .object {
-  width: min(70vw, 72svh);
-  height: 68%;
-  bottom: -19%;
-  right: 50%;
-  translate: 50%;
-}
-.case-cover .obj1 {
-  width: 37svh;
-  height: auto;
-  bottom: -17svh;
-}
-.case-cover .obj0,
-.case-cover .obj2,
-.case-cover .obj5 {
-  bottom: -15%;
-  width: min(75vw, 63svh);
-}
-.case-cover .read-case {
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  translate: -50%;
-  white-space: nowrap;
-  padding: 14px 22px;
-  border-radius: 34px;
-  font-size: 15px;
-  background: #151515e8;
   color: white;
 }
 dialog .case .bar {
@@ -421,7 +378,7 @@ dialog .case .bar {
 }
 .case .devices {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 3;
   align-self: start;
   margin-top: 5svh;
   z-index: 1;
@@ -442,31 +399,8 @@ dialog .case .bar {
 .case .launch.visit:hover {
   background: white;
 }
-.case .story {
-  grid-area: 3/1/4/-1;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: 6vw;
-  border-top: 1px solid var(--line);
-  padding: 7vw 0;
-}
-.case .story img {
-  width: min(27vw, 31svh);
-  border-radius: 2vw;
-  box-shadow:
-    0 0 0 5px #333,
-    0 20px 56px #0008;
-}
-.case .story p {
-  font: 500 clamp(24px, 3.3vw, 75px)/1.08 var(--title);
-  letter-spacing: -0.045em;
-  max-width: 18em;
-  margin: 0.65em 0 0;
-  color: var(--text);
-}
 .case .pager {
-  grid-row: 5;
+  grid-row: 6;
 }
 .case .decoration {
   top: 100svh;
@@ -478,78 +412,19 @@ dialog .case .bar {
 }
 @media (max-width: 850px) {
   dialog .case {
-    grid-template-rows: 100svh auto auto auto auto auto auto;
+    grid-template-rows: 100svh auto auto auto auto auto auto auto;
   }
   .case .exhibit {
-    grid-area: 2/1;
+    grid-area: 3/1;
     padding: 90px 0 12px;
   }
   .case .devices {
-    grid-area: 3/1;
+    grid-area: 4/1;
     margin-top: 0;
   }
   .case article {
-    grid-area: 4/1;
-    padding: 36px 0 54px;
-  }
-  .case .story {
     grid-area: 5/1;
-    padding-block: 48px;
-  }
-  .case .pager {
-    grid-row: 7;
-  }
-  .case .story p {
-    font-size: clamp(20px, 3.7vw, 30px);
-  }
-  .case .story img {
-    width: 32%;
-    border-radius: 3vw;
-  }
-  .brand5 h2 {
-    font-size: 12vw;
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  .case-cover .cover-heading {
-    top: 21%;
-  }
-  .case-cover .cover-heading strong {
-    font-size: 18vw;
-    max-width: 96%;
-  }
-  .scene2 .case-cover strong,
-  .scene6 .case-cover strong {
-    font-size: 14vw;
-  }
-  .case-cover .object {
-    height: 55%;
-    width: 98%;
-    bottom: -3%;
-  }
-  .case-cover .obj1 {
-    height: auto;
-    bottom: -13svh;
-    width: min(92%, 36svh);
-  }
-  .case-cover .obj0,
-  .case-cover .obj2,
-  .case-cover .obj5 {
-    bottom: 1%;
-    width: min(98%, 55svh);
-  }
-}
-@media (max-width: 540px) {
-  .case .story {
-    flex-direction: column;
-    gap: 36px;
-  }
-  .case .story img {
-    width: 54%;
-    border-radius: 6vw;
-  }
-  .case .story p {
-    font-size: 7vw;
+    padding: 36px 0 54px;
   }
 }
 .case .strip {
@@ -599,7 +474,7 @@ dialog .case .bar {
   }
 }
 @supports (animation-timeline: view()) {
-  [data-motion='full'] .case :is(.story, .strip img) {
+  [data-motion='full'] .case :is(.specs, .strip img, .brief p) {
     animation: bring-up linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 65%;
@@ -626,11 +501,338 @@ dialog .case .bar {
     scale: 1.2;
   }
 }
-.case.scene2 .cover-heading strong {
-  font-size: min(10vw, 16svh);
+.case-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, transparent, #111110 99%),
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--deep) 60%, transparent),
+      color-mix(in srgb, var(--tint) 67%, transparent)
+    ),
+    var(--backdrop) center/cover;
+  background-blend-mode: normal, multiply, normal;
 }
-@media (max-aspect-ratio: 1/1) {
-  .case.scene2 .cover-heading strong {
-    font-size: 11vw;
+.cover-heading {
+  position: absolute;
+  inset: 18% 0 auto;
+  display: grid;
+  justify-items: center;
+  font: 550 clamp(17px, 1.92vw, 36px)/1.1 var(--title);
+  letter-spacing: -0.024em;
+}
+.cover-heading .folio {
+  font: 400 clamp(11px, 1vw, 18px) 'IBM Plex Mono';
+  margin-bottom: 2.3svh;
+  text-transform: uppercase;
+}
+.case-cover .cover-heading strong {
+  font-size: min(11.5vw, 16svh);
+  margin-bottom: 2.8svh;
+  max-width: 85vw;
+}
+.case-cover .object {
+  width: min(78vw, 68svh);
+  height: 68svh;
+  bottom: -24svh;
+  right: 50%;
+  translate: 50%;
+  mask-image: linear-gradient(#000 50%, transparent 65%);
+}
+.case-cover .read-case {
+  position: absolute;
+  bottom: calc(5svh + 55px);
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+  padding: 13px 22px;
+  border-radius: 34px;
+  font-size: 14px;
+  background: #fff;
+  color: #111;
+}
+.brief {
+  grid-area: 2/1/3/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(83svh, auto));
+  padding: 0 3vw;
+  border-bottom: 1px solid var(--line);
+}
+.challenge,
+.approach {
+  align-self: center;
+  padding-block: 12vh;
+}
+.brief span:not(.object),
+.specs > span {
+  font: 520 clamp(18px, 2.5vw, 48px)/1 var(--title);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+.brief span:not(.object):after,
+.specs > span:after {
+  content: '✳';
+  margin-left: 0.6em;
+  vertical-align: top;
+  color: var(--accent);
+  font-size: 0.65em;
+}
+.case .brief p {
+  margin: 0.55em 0 0;
+  font: 450 clamp(26px, 3.15vw, 70px)/1.04 var(--title);
+  letter-spacing: -0.042em;
+  color: white;
+  text-wrap: pretty;
+}
+.challenge {
+  grid-area: 1/1;
+}
+.approach {
+  grid-area: 2/2;
+}
+.pivot {
+  grid-area: 1/2/3/3;
+  position: sticky;
+  top: 8svh;
+  align-self: start;
+  height: 83svh;
+  translate: calc(-1 * var(--shift, 0%)) 0;
+  pointer-events: none;
+}
+.pivot .object {
+  width: 78%;
+  height: 100%;
+  right: 11%;
+  bottom: 0;
+  rotate: var(--turn, 0deg);
+}
+.pivot .object img {
+  object-position: center;
+}
+.pivot :is(.obj0, .obj1, .obj2, .obj3, .obj5, .obj6) img {
+  mask-image: linear-gradient(#000 66%, transparent 97%);
+}
+[data-motion='reduced'] .pivot {
+  position: relative;
+  grid-row: 1;
+}
+[data-motion='reduced'] .approach {
+  grid-column: 1/3;
+  max-width: 60ch;
+}
+.specs {
+  grid-row: 5;
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 6svh 0 14svh;
+}
+.specs > span {
+  flex-basis: 100%;
+  margin-bottom: 1.3em;
+}
+.specs > div {
+  flex: 1 1 auto;
+  border-top: 1px solid var(--line);
+  padding: 1em 1em 0 0;
+  font: 500 clamp(24px, 3vw, 64px)/1 var(--title);
+  letter-spacing: -0.035em;
+}
+.specs small {
+  font: 400 13px 'IBM Plex Mono';
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+@media (min-width: 851px) {
+  .case article {
+    grid-area: 3/1;
+  }
+  .case .exhibit {
+    grid-area: 3/2;
+  }
+}
+@media (max-width: 850px) {
+  .case .pager {
+    grid-row: 8;
+  }
+  .case .specs {
+    grid-row: 7;
+    gap: 18px 0;
+    padding-bottom: 8svh;
+  }
+  .specs > div {
+    min-width: 43%;
+  }
+  .specs > span {
+    margin-bottom: 0.4em;
+  }
+  .case-cover .cover-heading strong {
+    font-size: 16vw;
+    max-width: 96vw;
+  }
+  .case-cover .cover-heading {
+    top: 21%;
+  }
+  .case-cover .object {
+    width: min(98%, 60svh);
+    height: 60svh;
+    bottom: -7svh;
+    mask-image: linear-gradient(black 58%, transparent 86%);
+  }
+  .brief {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    padding-inline: 1vw;
+  }
+  .challenge {
+    padding: 13svh 0 2vh;
+  }
+  .case .brief p {
+    font-size: clamp(26px, 6.8vw, 43px);
+  }
+  .pivot {
+    grid-area: 2/1;
+    position: relative;
+    top: 0;
+    translate: 0;
+    height: min(80vw, 52svh);
+  }
+  .pivot .object {
+    width: 90%;
+    right: 5%;
+  }
+  .brief .approach {
+    grid-area: 3/1;
+    padding: 3svh 0 8svh;
+  }
+  [data-motion='reduced'] .brief .pivot {
+    grid-row: 2;
+  }
+  .brand5 h2 {
+    font-size: 12vw;
+  }
+}
+.case-cover .read-case {
+  background: #13131380;
+  color: white;
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  padding: 10px 16px;
+}
+.case-dock {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  translate: -50%;
+  bottom: max(3.5svh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 7px;
+  background: #1119;
+  backdrop-filter: blur(14px);
+  border-radius: 40px;
+  color: white;
+}
+.case-dock button {
+  height: 38px;
+  min-width: 35px;
+  display: grid;
+  place-items: center;
+}
+.case-dock .case-contact {
+  background: white;
+  color: #111;
+  display: flex;
+  gap: 10px;
+  line-height: 1;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 570;
+  padding: 0 14px;
+  border-radius: 30px;
+}
+.case-dock i {
+  width: 14px;
+}
+.at-end .case-dock {
+  visibility: hidden;
+}
+.case-cover .obj4 img {
+  object-position: top;
+}
+.pivot .object {
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 85%;
+  top: 50%;
+  translate: 0 -50%;
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .case-cover .cover-heading {
+    top: 12%;
+  }
+  .case-cover .cover-heading strong {
+    font-size: 12svh;
+  }
+  .case-cover .read-case {
+    bottom: 20svh;
+  }
+}
+@media (max-width: 850px) {
+  .brief .approach {
+    padding-block: 10svh 110px;
+  }
+  .case article {
+    padding-bottom: 104px;
+  }
+  .case .exhibit {
+    padding-top: 100px;
+  }
+}
+@media (max-width: 380px) {
+  .case .launch.visit {
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .case-cover .cover-heading {
+    top: 17%;
+  }
+  .case-cover .cover-heading .folio {
+    display: none;
+  }
+  .case-cover .read-case {
+    left: 9%;
+    translate: none;
+    bottom: 9%;
+  }
+  .challenge {
+    padding-top: 85px;
+  }
+  .case .brief p {
+    font-size: clamp(22px, 4vw, 30px);
+  }
+}
+@media (max-width: 850px) {
+  .reading .case-dock {
+    top: calc(var(--head) / 2);
+    bottom: auto;
+    translate: -50% -50%;
+    padding-inline: 5px;
+  }
+  .reading .close {
+    font-size: 0;
+    gap: 0;
+    padding: 4px;
+  }
+}
+@media (max-width: 405px) {
+  .reading .case-contact {
+    display: none;
   }
 }

@@ -33,8 +33,8 @@ export function contact(tr: (pt: string, en: string) => string) {
      <a class="signature" href="#inicio" aria-label="João Paulo">jps<span>.</span></a>
      <nav aria-label="Rodapé">
        <a href="#inicio">${tr('Início', 'Home')}</a>
-       <a href="#projetos">${tr('Projetos', 'Work')}</a>
        <a href="#sobre">${tr('Sobre', 'About')}</a>
+       <a href="#projetos">${tr('Projetos', 'Work')}</a>
        <a href="#contato">${tr('Contato', 'Contact')}</a>
      </nav>
      <div class="profiles">
@@ -105,3 +105,4 @@ export function setupFooter() {
   window.addEventListener('hashchange', sync)
   sync()
 }
+

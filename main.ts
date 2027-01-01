@@ -21,14 +21,15 @@ const dialog = document.createElement('dialog')
 document.body.append(dialog)
 dialog.setAttribute('aria-labelledby', 'caseName')
 $('#rest').innerHTML = `
-${portfolio(tr)}
 <section id="sobre">
 <h2>${tr('Sobre', 'About')}</h2>
 <div><p>${tr('Sou João, estudante de desenvolvimento de software. Na web, crio sites para empresas. No mobile, meu foco é Flutter e Dart.', 'I’m João, a software development student. I build websites for businesses and focus on Flutter and Dart for mobile apps.')}</p>
 <p>${tr('Gosto de começar pelo que a pessoa veio fazer. Na DiPaula, por exemplo, ela pode montar um pedido enquanto navega pela vitrine e levar a seleção direto para o WhatsApp.', 'I like to start with what someone came to do. On DiPaula, for instance, visitors can build an order while browsing the storefront and take their selection straight to WhatsApp.')}</p>
 <p>${tr('Concluí uma formação em Flutter e Dart pela Udemy. Hoje também estudo Java e Supabase e pratico a integração de aplicativos com bancos de dados.', 'I completed a Flutter and Dart course on Udemy. I’m also studying Java and Supabase and practicing connecting apps to databases.')}</p>
+<a href="#projetos" class="to-work">${tr('Explorar projetos','Explore work')}<i class="down"></i></a>
 </div>
 </section>
+${portfolio(tr)}
 ${contact(tr)}`
 setupFooter()
 setup()

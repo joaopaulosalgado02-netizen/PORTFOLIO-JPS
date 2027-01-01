@@ -359,7 +359,7 @@ small {
   min-height: 100svh;
   align-content: center;
   grid-template-columns: 1fr 1.6fr;
-  margin-top: 6vw !important;
+
 }
 #sobre p {
   font-size: clamp(18px, 1.5vw, 32px);

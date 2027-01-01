@@ -51,12 +51,12 @@ nav a {
 #sobre h2 {
   align-self: start;
 }
-.arriving:is(#projetos, #sobre) h2,
+.arriving#sobre h2,
 .arriving .invitation h2,
 .arriving h1 {
   position: relative;
 }
-.arriving:is(#projetos, #sobre) h2::after,
+.arriving#sobre h2::after,
 .arriving .invitation h2::after,
 .arriving h1::after {
   content: '';
@@ -108,3 +108,4 @@ nav a {
     opacity: 0;
   }
 }
+

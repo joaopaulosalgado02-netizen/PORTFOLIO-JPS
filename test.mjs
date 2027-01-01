@@ -34,7 +34,7 @@ try {
     await p.click('#lang')
     await p.click('#audio')
     assert.equal(await p.getAttribute('#audio', 'aria-pressed'), 'true')
-    await p.click('nav a')
+    await p.click('nav a[href="#projetos"]')
     await p.locator('.card').first().click()
     for (let i = 0; i < 7; i++) {
       await p.waitForSelector('.outgoing', { state: 'detached' })

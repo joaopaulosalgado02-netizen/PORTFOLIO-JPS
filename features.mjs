@@ -44,13 +44,22 @@ try {
     assert.equal(await p.getAttribute('html', 'data-motion'), 'full')
     await click('#motion') // Exercise the demos with motion explicitly paused.
     await check('Inicio')
+    assert.deepEqual(
+      await $('main section, main footer').evaluateAll((nodes) => nodes.map((el) => el.id)),
+      ['inicio', 'sobre', 'projetos', 'contato'],
+    )
+    for (const nav of ['header nav', 'footer nav']) {
+      const hashes = await $(nav + ' a').evaluateAll((links) => links.map((a) => a.hash))
+      assert.deepEqual(hashes.slice(-3), ['#sobre', '#projetos', '#contato'])
+    }
+    assert.equal(await $('.mini').count(), 7)
     await click('#theme')
     if (!offline) await p.reload()
     assert.equal(await $('#theme').getAttribute('aria-checked'), 'true')
     await check('Escuro')
     await click('#mode button:last-child')
     await check('Codigo')
-    for (const part of ['.intro', '.art', '#projetos', '#sobre', 'footer']) {
+    for (const part of ['.intro', '.art', '#sobre', '#projetos', 'footer']) {
       await click(part + ' .inspect')
       assert((await $('.inspector code').innerText()).length > 25)
       await check('Trecho-' + part.replace(/[^a-z]/g, ''))
@@ -59,7 +68,7 @@ try {
     await click('#mode button:first-child')
     await click('#theme')
     assert.equal(await $('.card').count(), 7)
-    await click('nav a')
+    await click('nav a[href="#projetos"]')
     await check('Galeria')
     await click('.card')
     await check('DiPaula')
