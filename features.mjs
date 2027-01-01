@@ -150,6 +150,7 @@ try {
     await press('Escape')
     await click('.next-work')
     assert.equal(await $('.tick[aria-current=true]').getAttribute('aria-label'), 'FCEMP')
+    assert.equal(await $('.work-count b').innerText(), '02')
     await click('.prev-work')
     assert.equal(await $('.tick[aria-current=true]').getAttribute('aria-label'), 'DiPaula')
     await click('#lang')

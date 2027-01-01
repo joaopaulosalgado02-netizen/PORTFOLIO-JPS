@@ -35,7 +35,7 @@ function trace(nav: HTMLElement) {
 const sequences: Record<string, string> = {
   inicio: '.eyebrow, .intro p, .art, .foot',
   projetos: '.works',
-  sobre: 'p',
+  sobre: '.to-work',
   contato: '.email, .signature, nav, .profiles a, .fine-print',
 }
 
@@ -80,7 +80,7 @@ function enter(section: HTMLElement, heading: HTMLElement) {
       { ...timing, delay, duration: image ? 840 : 560 },
     )
   })
-  section.querySelector('h1 svg, h2 svg')?.animate(
+  section.querySelector('h1 svg, .invitation h2 svg')?.animate(
     [
       { rotate: '-125deg', scale: '.45' },
       { rotate: '0deg', scale: '1' },

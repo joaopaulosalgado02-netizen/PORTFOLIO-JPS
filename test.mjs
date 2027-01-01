@@ -18,7 +18,8 @@ try {
     })
     const errors = []
     p.on('pageerror', (e) => errors.push(e))
-    if (width === 320) await p.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null))
+    if (width === 320)
+      await p.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null))
     await p.goto(process.env.URL || 'http://localhost:3000/')
     await p.waitForSelector(width === 320 ? '#model[data-engine="still"]' : 'canvas')
     await p.waitForTimeout(width === 1440 ? 2200 : 300)
@@ -32,6 +33,31 @@ try {
     assert.equal(await p.textContent('h1 b'), 'Código')
     if (width !== 320) await p.keyboard.press('Enter')
     await p.click('#lang')
+    if (width === 1440) {
+      const readTo = (progress) =>
+        p.locator('#sobre').evaluate((section, fraction) => {
+          window.scrollTo({
+            top:
+              section.getBoundingClientRect().top +
+              scrollY +
+              fraction * (section.offsetHeight - innerHeight),
+            behavior: 'instant',
+          })
+        }, progress)
+      await p.waitForSelector('#sobre .letter')
+      await readTo(0.45)
+      await p.waitForFunction(() => {
+        const letters = document.querySelectorAll('#sobre .letter')
+        return +letters[0].style.opacity === 1 && +letters[letters.length - 1].style.opacity < 0.5
+      })
+      await readTo(1)
+      await p.waitForFunction(() =>
+        [...document.querySelectorAll('#sobre .letter')].every((el) => +el.style.opacity === 1),
+      )
+      await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    } else {
+      assert.equal(await p.locator('#sobre .letter').count(), 0)
+    }
     await p.click('#audio')
     assert.equal(await p.getAttribute('#audio', 'aria-pressed'), 'true')
     await p.click('nav a[href="#projetos"]')
@@ -60,4 +86,3 @@ try {
 } finally {
   await b.close()
 }
-

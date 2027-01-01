@@ -56,7 +56,6 @@ nav a {
 .arriving h1 {
   position: relative;
 }
-.arriving#sobre h2::after,
 .arriving .invitation h2::after,
 .arriving h1::after {
   content: '';

@@ -43,7 +43,7 @@ function deck() {
  <linearGradient id="edge"><stop stop-color="#282323"/><stop offset=".014" stop-color="#d6b7a5"/><stop offset=".035" stop-color="#614f4b"/><stop offset=".48" stop-color="#392f2d"/><stop offset=".85" stop-color="#705957"/><stop offset="1" stop-color="#1c1918"/></linearGradient>
  <linearGradient id="alloy" x1="0" x2=".98" y2=".28"><stop stop-color="#726360"/><stop offset=".21" stop-color="#b39a91"/><stop offset=".52" stop-color="#877673"/><stop offset=".84" stop-color="#c4aba1"/><stop offset="1" stop-color="#655858"/></linearGradient>
  <linearGradient id="key" x2="0" y2="1"><stop stop-color="#82716d"/><stop offset=".18" stop-color="#534949"/><stop offset=".9" stop-color="#302728"/><stop offset="1" stop-color="#141113"/></linearGradient>
- <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ffd8c4"/><stop offset=".35" stop-color="#ff6038"/><stop offset="1" stop-color="#c42814"/></linearGradient>
+ <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ffd8c4"/><stop offset=".35" stop-color="var(--fire)"/><stop offset="1" stop-color="#c42814"/></linearGradient>
  <linearGradient id="pad" x2=".15" y2="1"><stop stop-color="#4d403e"/><stop offset="1" stop-color="#82716b"/></linearGradient>
  <symbol id="deck" viewBox="0 0 544 120">
  <path d="M1 85 L541 103 L540 113 Q538 120 521 119 L13 101 Q1 101 1 94Z" fill="url(#edge)"/>
@@ -59,7 +59,8 @@ function deck() {
 export function portfolio(tr: Translate) {
   return `<section id="projetos" aria-labelledby="work-title">
  ${deck()}
- <h2 id="work-title">${tr('Projetos', 'Work')}</h2>
+ <div class="work-heading"><h2 id="work-title">${tr('Projetos', 'Work')}</h2>
+ <span class="work-count mono" aria-hidden="true"><b>01</b><span></span>${String(projects.length).padStart(2, '0')}</span></div>
  <div class="works" role="group" aria-labelledby="work-title">
  <div class="rail">
  ${projects
@@ -96,6 +97,7 @@ export function mountPortfolio(open: Open) {
   const pairs = list<HTMLElement>('.pair'),
     captions = list<HTMLButtonElement>('.caption'),
     ticks = list<HTMLButtonElement>('.tick')
+  const counter = document.querySelector<HTMLElement>('.work-count')!
   const count = pairs.length
   const wrap = (v: number) => ((v % count) + count) % count
   // Compute positions continuously, including the short way from last to first.
@@ -128,6 +130,8 @@ export function mountPortfolio(open: Open) {
     const focus =
       pairs[active].contains(document.activeElement) || captions[active] === document.activeElement
     active = next
+    counter.querySelector('b')!.textContent = String(next + 1).padStart(2, '0')
+    counter.style.setProperty('--progress', String((next + 1) / count))
     pairs.forEach((el, i) => {
       const selected = i === active
       el.classList.toggle('selected', selected)

@@ -354,12 +354,54 @@ small {
   margin-top: 0.3em;
   font-weight: 420;
 }
-#sobre {
+#rest #sobre {
+  padding: 0;
+}
+.about-stage {
+  padding: max(7vw, calc(var(--head) / 2 + 28px)) 0 7vw;
   display: grid;
   min-height: 100svh;
   align-content: center;
   grid-template-columns: 1fr 1.6fr;
-
+}
+#sobre h2 {
+  position: relative;
+  width: fit-content;
+}
+#sobre h2 svg {
+  position: absolute;
+  top: 104%;
+  width: 100%;
+  left: 0;
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='full'] .about-stage {
+    position: sticky;
+    top: 0;
+  }
+  [data-motion='full'] #sobre::after {
+    content: '';
+    display: block;
+    height: 112svh;
+  }
+  [data-motion='full'] #sobre h2 svg {
+    display: block;
+  }
+}
+@media (max-height: 550px) {
+  [data-motion='full'] #sobre::after {
+    height: 55svh;
+  }
+}
+@media print {
+  #sobre .letter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #rest #sobre::after {
+    display: none;
+  }
 }
 #sobre p {
   font-size: clamp(18px, 1.5vw, 32px);
@@ -472,8 +514,9 @@ html:has(dialog[open]) {
   .drag {
     display: none;
   }
-  #sobre {
-    display: block;
+  .about-stage {
+    padding: 76px 0 48px;
+    grid-template-columns: 1fr;
   }
   h2 {
     font-size: 13vw;

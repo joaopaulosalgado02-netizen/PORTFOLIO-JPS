@@ -1,4 +1,5 @@
 .works {
+  display: flow-root;
   --size: min(43vw, 78svh);
   --spacing: 0.92;
   --turn: 0deg;
@@ -8,7 +9,9 @@
   position: relative;
   width: 100%;
   isolation: isolate;
-  height: calc(var(--size) * 0.72);
+  /* Give the ground shadows room inside the horizontal fade. */
+  height: calc(var(--size) * 0.94);
+  margin-block: calc(var(--size) * -0.11);
   user-select: none;
   touch-action: pan-y pinch-zoom;
 }
@@ -22,7 +25,8 @@
   transform: translateX(calc(var(--slide) * var(--spacing) * 100%))
     scale(calc(1 - 0.215 * var(--edge))) perspective(105vw) rotateY(calc(var(--yaw) * -23deg))
     rotateZ(calc(var(--yaw) * 7deg));
-  filter: brightness(calc(1 - var(--edge) * 0.47));
+  opacity: calc(1 - var(--edge) * 0.34);
+  filter: saturate(calc(1 - var(--edge) * 0.44));
 }
 .rig {
   position: absolute;
@@ -38,26 +42,58 @@
   isolation: isolate;
   overflow: hidden;
   margin: 0;
-  padding: clamp(70px, 9.7svh, 125px) 0 clamp(44px, 6svh, 90px);
+  padding: max(6vw, calc(var(--head) / 2 + 31px)) 0 clamp(50px, 6svh, 90px);
   border: 0;
-  background:
-    radial-gradient(ellipse 47% 71% at 50% 45%, #393632 0%, #262425 51%, transparent 100%),
-    linear-gradient(166deg, #18191b 0%, #111216 78%);
-  color: #f8f6ef;
+  background: radial-gradient(ellipse 52% 59% at 50% 56%, var(--paper) 36%, transparent);
 }
-#projetos::after {
+#projetos::before {
   content: '';
   position: absolute;
-  z-index: 2;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to right, #0a0b10de, transparent 26%, transparent 74%, #0a0b10de);
+  inset: 0 var(--pad) auto;
+  border-top: 1px solid var(--hair);
 }
-#projetos #work-title {
-  font: 760 clamp(46px, 5.2vw, 99px)/1 var(--title);
-  letter-spacing: -0.058em;
-  text-align: center;
-  margin: 0 auto clamp(24px, 3svh, 48px);
+.work-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--pad) clamp(18px, 2.4svh, 48px);
+}
+#work-title {
+  margin: 0;
+}
+.work-count {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.work-count b {
+  color: var(--ink);
+}
+.work-count span {
+  width: clamp(40px, 7vw, 115px);
+  height: 2px;
+  background: var(--hair);
+}
+.work-count span::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--fire);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  transition: transform 0.6s cubic-bezier(0.2, 0.82, 0.2, 1);
+}
+.rail {
+  --fade: 20%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    transparent
+  );
 }
 .to-work {
   display: inline-flex;
@@ -81,8 +117,8 @@
   content: '';
   position: absolute;
   inset: 2% -4% -7%;
-  opacity: calc(0.76 - 0.64 * var(--edge));
-  background: radial-gradient(ellipse closest-side, #ffbc8566, #f2995831 60%, transparent 100%);
+  opacity: calc(0.38 - 0.32 * var(--edge));
+  background: radial-gradient(ellipse closest-side, #ff702b50, #ff663525 60%, transparent 100%);
   pointer-events: none;
 }
 .pair::after {
@@ -91,7 +127,7 @@
   inset: 85% 3% -7% 0;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse closest-side, #080609bc, transparent);
+  background: radial-gradient(ellipse closest-side, #26150750, transparent);
   filter: blur(9px);
 }
 .pair button {
@@ -176,7 +212,7 @@
   width: 100%;
   height: 30.1%;
   z-index: 0;
-  filter: drop-shadow(0 0.8cqw 0.9cqw #120e0c88);
+  filter: drop-shadow(0 0.8cqw 0.9cqw #120e0c44);
 }
 .handset {
   width: 22.2%;
@@ -274,38 +310,39 @@
   display: none;
 }
 .caption strong {
-  font: 760 clamp(28px, 3.05vw, 63px)/1.08 var(--title);
-  letter-spacing: -0.04em;
+  font: 570 clamp(28px, 3.05vw, 63px)/1.08 var(--title);
+  letter-spacing: -0.05em;
 }
 .caption span {
   font:
     460 clamp(14px, 1.02vw, 20px)/1.36 'Inter Variable',
     sans-serif;
   letter-spacing: -0.023em;
-  color: #dedad3;
+  color: var(--muted);
 }
 .turn {
   display: grid;
   place-items: center;
   width: clamp(45px, 3.2vw, 64px);
   aspect-ratio: 1;
-  background: #ffffff18;
+  background: var(--paper);
   border-radius: 50%;
-  border: 1px solid #ffffff17;
-  color: white;
+  border: 1px solid var(--ink);
+  color: var(--ink);
   transition:
     background 0.18s,
-    box-shadow 0.22s;
+    color 0.22s,
+    border-color 0.22s,
+    transform 0.22s;
 }
 .turn:is(:hover, :focus-visible) {
-  background: #ff623622;
-  box-shadow:
-    0 0 0 2px #151516,
-    0 0 0 4px #ff673e;
+  background: var(--fire);
+  color: #191916;
+  border-color: var(--fire);
+  transform: scale(1.06);
 }
 .turn i {
-  width: 14px;
-  height: 2px;
+  width: 17px;
 }
 .indices {
   display: flex;
@@ -323,18 +360,18 @@
 }
 .tick:after {
   content: '';
-  background: #ffffff4d;
+  background: var(--hair);
   width: 6px;
   height: 6px;
   border-radius: 8px;
   transition: width 0.25s;
 }
 .tick[aria-current='true']:after {
-  background: #ff7041;
+  background: var(--fire);
   width: 20px;
 }
 .tick:hover:after {
-  background: #ffaf91;
+  background: var(--ink);
 }
 @media (max-width: 1050px), (max-aspect-ratio: 6/5) {
   .works {
@@ -347,8 +384,8 @@
   .pair {
     translate: -47% -50%;
   }
-  #projetos:after {
-    background: linear-gradient(to right, #0e0e12a3, transparent 19%, transparent 81%, #0e0e12a3);
+  .rail {
+    --fade: 15%;
   }
 }
 @media (max-width: 700px) {
@@ -374,15 +411,14 @@
   .turn {
     width: 42px;
   }
-  #projetos #work-title {
-    font-size: clamp(40px, 11vw, 64px);
-    margin-bottom: 8vw;
+  .work-heading {
+    margin-bottom: 10vw;
   }
   #rest #projetos {
     padding: 80px 0 53px;
   }
-  #projetos:after {
-    background: linear-gradient(to right, #0e0e1266, transparent 10%, transparent 90%, #0e0e1266);
+  .rail {
+    --fade: 6%;
   }
   .tick {
     height: 42px;
@@ -390,13 +426,16 @@
 }
 @media (max-height: 550px) and (orientation: landscape) {
   .works {
-    --size: 82svh;
+    --size: 77svh;
   }
   #rest #projetos {
     padding: 26px 0;
   }
-  #projetos #work-title {
+  #work-title {
     font-size: 9svh;
+  }
+  .work-heading {
+    padding-left: 94px;
     margin-bottom: 10px;
   }
   .work-meta {
