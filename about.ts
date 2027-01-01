@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 // Keep whole words together and leave a single accessible label per paragraph.
 export function mountAbout() {
   const section = document.querySelector<HTMLElement>('#sobre')!
-  const copy = section.querySelectorAll('p > [data-en]')
+  const paragraphs = Array.from(section.querySelectorAll('p'))
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   let undo: (() => void) | undefined
   let ready = false
@@ -19,41 +19,58 @@ export function mountAbout() {
   function render() {
     reset()
     if (!ready || motion.reduced || preference.matches) return
-    const split = SplitText.create(copy, {
-      type: 'words,chars',
-      tag: 'span',
-      aria: 'auto',
-      charsClass: 'letter',
+    // Adjacent paragraphs share a boundary. Their height sets the reading distance
+    // even when the text wraps differently on a phone or after a language change.
+    const ranges = paragraphs.map((trigger, i) => {
+      const next = paragraphs[i + 1]
+      const edge = (n: number) => 96 - (14 * n) / paragraphs.length + '%'
+      return {
+        trigger,
+        start: 'top ' + edge(i),
+        endTrigger: next ?? trigger,
+        end: (next ? 'top ' : 'bottom ') + edge(i + 1),
+        scrub: true,
+      }
     })
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 32%',
-        end: 'bottom 105%',
-        scrub: 0.62,
-      },
-    })
-    timeline.fromTo(
-      split.chars,
-      { opacity: 0.21, y: '0.13em' },
-      {
-        opacity: 1,
-        y: '0em',
-        duration: 24,
-        stagger: 1,
-        ease: 'sine.inOut',
-      },
+    const splits = paragraphs.map((p) =>
+      SplitText.create(p.querySelector('[data-en]')!, {
+        type: 'words',
+        tag: 'span',
+        aria: 'auto',
+        wordsClass: 'reading-word',
+      }),
     )
-    timeline.fromTo(
-      section.querySelector('.reading-path'),
-      { attr: { 'stroke-dashoffset': 1 } },
-      { attr: { 'stroke-dashoffset': 0 }, duration: timeline.duration(), ease: 'none' },
-      0,
+    const animations = splits.map((split, i) =>
+      gsap.fromTo(
+        split.words,
+        { opacity: 0.23 },
+        {
+          opacity: 1,
+          stagger: 1,
+          duration: 3.5,
+          ease: 'sine.inOut',
+          scrollTrigger: ranges[i],
+        },
+      ),
+    )
+    const last = ranges[ranges.length - 1]
+    animations.push(
+      gsap.fromTo(
+        section.querySelector('.reading-path'),
+        { attr: { 'stroke-dashoffset': 1 } },
+        {
+          attr: { 'stroke-dashoffset': 0 },
+          ease: 'none',
+          scrollTrigger: { ...ranges[0], endTrigger: last.endTrigger, end: last.end },
+        },
+      ),
     )
     undo = () => {
-      timeline.scrollTrigger?.kill()
-      timeline.kill()
-      split.revert()
+      for (const animation of animations) {
+        animation.scrollTrigger?.kill()
+        animation.kill()
+      }
+      splits.forEach((split) => split.revert())
     }
   }
   document.fonts.ready.then(() => {

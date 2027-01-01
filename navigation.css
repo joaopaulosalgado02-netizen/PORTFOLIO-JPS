@@ -43,7 +43,7 @@ nav a {
 }
 
 /* Keep the space in the layout while the destination is still outside the viewport. */
-.incoming:is(#projetos, #sobre) > :not(.inspect),
+.incoming#projetos > :not(.inspect),
 .incoming:is(#contato) > :not(.inspect),
 .incoming#inicio :is(.stage, .foot) {
   opacity: 0;

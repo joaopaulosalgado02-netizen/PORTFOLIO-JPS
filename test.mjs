@@ -34,29 +34,33 @@ try {
     if (width !== 320) await p.keyboard.press('Enter')
     await p.click('#lang')
     if (width === 1440) {
-      const readTo = (progress) =>
-        p.locator('#sobre').evaluate((section, fraction) => {
+      const stage = p.locator('.about-stage')
+      await p.waitForSelector('#sobre .reading-word')
+      const readAt = (fraction) =>
+        p.locator('#sobre').evaluate((section, top) => {
           window.scrollTo({
-            top:
-              section.getBoundingClientRect().top +
-              scrollY +
-              fraction * (section.offsetHeight - innerHeight),
+            top: section.getBoundingClientRect().top + scrollY - top * innerHeight,
             behavior: 'instant',
           })
-        }, progress)
-      await p.waitForSelector('#sobre .letter')
-      await readTo(0.45)
+        }, fraction)
+      await readAt(0.5)
       await p.waitForFunction(() => {
-        const letters = document.querySelectorAll('#sobre .letter')
-        return +letters[0].style.opacity === 1 && +letters[letters.length - 1].style.opacity < 0.5
+        const words = document.querySelectorAll('#sobre .reading-word')
+        return +words[0].style.opacity === 1 && +words[words.length - 1].style.opacity < 0.5
       })
-      await readTo(1)
+      const halfway = await stage.boundingBox()
+      await readAt(0)
       await p.waitForFunction(() =>
-        [...document.querySelectorAll('#sobre .letter')].every((el) => +el.style.opacity === 1),
+        [...document.querySelectorAll('#sobre .reading-word')].every(
+          (el) => +el.style.opacity === 1,
+        ),
       )
+      const top = await stage.boundingBox()
+      assert(Math.abs(halfway.y - top.y - height / 2) < 2)
+      assert(Math.abs((await p.locator('#projetos').boundingBox()).y - top.y - top.height) < 2)
       await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     } else {
-      assert.equal(await p.locator('#sobre .letter').count(), 0)
+      assert.equal(await p.locator('#sobre .reading-word').count(), 0)
     }
     await p.click('#audio')
     assert.equal(await p.getAttribute('#audio', 'aria-pressed'), 'true')

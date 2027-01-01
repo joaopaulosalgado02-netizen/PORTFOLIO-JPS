@@ -376,31 +376,13 @@ small {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion='full'] .about-stage {
-    position: sticky;
-    top: 0;
-  }
-  [data-motion='full'] #sobre::after {
-    content: '';
-    display: block;
-    height: 112svh;
-  }
   [data-motion='full'] #sobre h2 svg {
     display: block;
   }
 }
-@media (max-height: 550px) {
-  [data-motion='full'] #sobre::after {
-    height: 55svh;
-  }
-}
 @media print {
-  #sobre .letter {
+  #sobre .reading-word {
     opacity: 1 !important;
-    transform: none !important;
-  }
-  #rest #sobre::after {
-    display: none;
   }
 }
 #sobre p {
