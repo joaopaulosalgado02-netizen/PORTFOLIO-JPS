@@ -1,248 +1,244 @@
-import { projects } from './projects'
-import { motion } from './motion'
+import { gsap } from 'gsap'
 import { imageUrl } from './images'
+import { motion } from './motion'
+import { projects } from './projects'
 import './portfolio.css'
-const labels = [
-  [
-    ['Personalização', 'Customization'],
-    ['Orçamento', 'Quote'],
-    ['WhatsApp', 'WhatsApp'],
-  ],
-  [
-    ['Serviços', 'Services'],
-    ['Blog técnico', 'Technical blog'],
-    ['Busca', 'Search'],
-  ],
-  [
-    ['Web app', 'Web app'],
-    ['Replay', 'Replay'],
-    ['Flutter', 'Flutter'],
-  ],
-  [
-    ['Musculação', 'Weight training'],
-    ['Horários', 'Schedule'],
-    ['Visitas', 'Visits'],
-  ],
-  [
-    ['Buquês', 'Bouquets'],
-    ['Presentes', 'Gifts'],
-    ['WhatsApp', 'WhatsApp'],
-  ],
-  [
-    ['Catálogo', 'Catalog'],
-    ['Sacola', 'Bag'],
-    ['Pedidos', 'Orders'],
-  ],
-  [
-    ['Serviços', 'Services'],
-    ['Preços', 'Pricing'],
-    ['Agendamento', 'Booking'],
-  ],
-] as const
-const number = (i: number) => String(i + 1).padStart(2, '0')
-export function artwork(i: number) {
-  return `<span class="object obj${i}" aria-hidden="true"><img alt="" loading="lazy" src="${imageUrl('cover' + i)}"></span>`
-}
-export function portfolio(tr: (pt: string, en: string) => string) {
-  return `<section id="projetos" aria-labelledby="work-title" style="--steps:${projects.length - 1}">
- <div class="works">
- <h2 id="work-title">${tr('Projetos', 'Work')}</h2>
- ${projects
-   .map(
-     (p, i) => `<button class="card scene${i}" aria-haspopup="dialog" ${i ? 'inert hidden' : ''}>
- <span class="poster">
- <span class="echo" aria-hidden="true">${p.name}</span>
- ${artwork(i)}
- <span class="sheet">
- <span class="folio"><b>${number(i)} / ${number(projects.length - 1)}</b>${p.url ? tr('Demonstração', 'Demo') : i === 2 ? 'Web + Mobile' : 'Web'}</span>
- <strong>${p.name}</strong>
- <span class="discipline">${tr(...p.tag)}</span>
- <span class="keywords">${labels[i].map(([a, b]) => `<span>${tr(a, b)}</span>`).join('')}</span>
- <span class="view">${tr('Ver projeto', 'View project')} <i class="ne" aria-hidden="true"></i></span>
- </span></span></button>`,
-   )
-   .join('')}
- <div class="work-nav"><div class="jumps">
- <button class="prev-work"><span aria-hidden="true">←</span><span class="sr">${tr('Projeto anterior', 'Previous project')}</span></button>
- ${projects.map((p, i) => `<button class="tick" aria-label="${p.name}" aria-current="${!i}"></button>`).join('')}
- <button class="next-work"><span aria-hidden="true">→</span><span class="sr">${tr('Próximo projeto', 'Next project')}</span></button>
- </div>
- <a href="#contato" class="skip-work">${tr('Contato', 'Contact')} <i aria-hidden="true"></i></a>
- </div>
- <span class="sr" aria-live="polite"></span>
- </div></section>
- <div class="archive">
- <div class="archive-header"><h2>${tr('Todos os projetos', 'All projects')} <sup>(${number(projects.length - 1)})</sup></h2>
- <div class="browse"><button><i class="left"></i><span class="sr">${tr('Voltar', 'Back')}</span></button><button><i></i><span class="sr">${tr('Avançar', 'Forward')}</span></button></div></div>
- <div class="reel">${projects.map((p, i) => `<button class="mini scene${i}">${artwork(i)}<span>${p.name} <i class="ne"></i></span></button>`).join('')}</div>
- </div>`
+
+type Translate = (pt: string, en: string) => string
+type Open = (index: number, dir?: number, phone?: boolean) => void
+
+// The keyboard and palm rest share the lid's vanishing point. Draw a single
+// metal deck and reuse it across all seven pairs of devices.
+function deck() {
+  const rows = [
+    [1, ...Array(12).fill(1), 1],
+    [1, ...Array(12).fill(1), 1.55],
+    [1.45, ...Array(12).fill(1), 1.1],
+    [1.8, ...Array(11).fill(1), 1.8],
+    [2.25, ...Array(10).fill(1), 2.25],
+    [1, 1, 1, 1.25, 5.6, 1.25, 1, 1, 1],
+  ]
+  const keys = rows
+    .map((r, y) => {
+      const total = r.reduce((a, b) => a + b)
+      let x = 0
+      return r
+        .map((size, k) => {
+          const width = size / total
+          const at = (u: number, v: number) =>
+            [75 - v * 28 + (399 + v * 44) * u, 9 + v * 42 + 13 * u].join(',')
+          const u = x + 0.0017,
+            right = x + width - 0.0017,
+            top = y / 6,
+            end = (y + 0.82) / 6
+          const glow = (!y && !k) || (y === 3 && k === r.length - 1)
+          x += width
+          return `<polygon points="${at(u, top)} ${at(right, top)} ${at(right, end)} ${at(u, end)}" fill="url(#${glow ? 'lit' : 'key'})" stroke="#070606" stroke-width=".65" stroke-linejoin="round"/>`
+        })
+        .join('')
+    })
+    .join('')
+  return `<svg class="hardware-defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="edge"><stop stop-color="#282323"/><stop offset=".014" stop-color="#d6b7a5"/><stop offset=".035" stop-color="#614f4b"/><stop offset=".48" stop-color="#392f2d"/><stop offset=".85" stop-color="#705957"/><stop offset="1" stop-color="#1c1918"/></linearGradient>
+ <linearGradient id="alloy" x1="0" x2=".98" y2=".28"><stop stop-color="#726360"/><stop offset=".21" stop-color="#b39a91"/><stop offset=".52" stop-color="#877673"/><stop offset=".84" stop-color="#c4aba1"/><stop offset="1" stop-color="#655858"/></linearGradient>
+ <linearGradient id="key" x2="0" y2="1"><stop stop-color="#82716d"/><stop offset=".18" stop-color="#534949"/><stop offset=".9" stop-color="#302728"/><stop offset="1" stop-color="#141113"/></linearGradient>
+ <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ffd8c4"/><stop offset=".35" stop-color="#ff6038"/><stop offset="1" stop-color="#c42814"/></linearGradient>
+ <linearGradient id="pad" x2=".15" y2="1"><stop stop-color="#4d403e"/><stop offset="1" stop-color="#82716b"/></linearGradient>
+ <symbol id="deck" viewBox="0 0 544 120">
+ <path d="M1 85 L541 103 L540 113 Q538 120 521 119 L13 101 Q1 101 1 94Z" fill="url(#edge)"/>
+ <path d="M55 1 L493 15 Q498 15 501 21 L541 101 Q544 106 535 106 L7 87 Q-2 87 2 82 L49 4 Q51 1 55 1Z" fill="url(#alloy)" stroke="#dbc8b9" stroke-width=".9"/>
+ <path d="M73 7L476 20L494 66L45 52Z" fill="#191517" stroke="#362626"/>
+ ${keys}
+ <path d="M182 60L328 65Q331 65 331 68L333 93L173 87L179 63Z" fill="url(#pad)" stroke="#4a3c3a" stroke-width="1.1"/>
+ <path d="M7 87L534 106" stroke="#e9d3c6" stroke-width="1.8"/>
+ <path d="M207 95L303 98Q302 101 297 101L213 98Z" fill="#352c2a"/>
+ </symbol></defs></svg>`
 }
 
-export function mountPortfolio(open: (index: number, dir?: number, from?: HTMLElement) => void) {
-  const section = document.querySelector<HTMLElement>('#projetos')!
-  const stage = section.querySelector<HTMLElement>('.works')!
-  const cards = Array.from(stage.querySelectorAll<HTMLButtonElement>('.card'))
-  const ticks = Array.from(stage.querySelectorAll<HTMLButtonElement>('.tick'))
-  const last = cards.length - 1
+export function portfolio(tr: Translate) {
+  return `<section id="projetos" aria-labelledby="work-title">
+ ${deck()}
+ <h2 id="work-title">${tr('Projetos', 'Work')}</h2>
+ <div class="works" role="group" aria-labelledby="work-title">
+ <div class="rail">
+ ${projects
+   .map(
+     (p, i) => `<div class="pair" data-index="${i}">
+ <div class="rig">
+ <button class="card laptop" aria-haspopup="dialog" aria-label="${p.name} · Notebook">
+  <span class="lid"><span class="display"><img draggable="false" loading="lazy" width="1440" height="900" src="${imageUrl('desk' + i)}" alt=""></span></span>
+  <svg class="base" viewBox="0 0 544 120" aria-hidden="true"><use href="#deck"/></svg>
+ </button>
+ <button class="handset" aria-haspopup="dialog" aria-label="${p.name} · Mobile"><span class="glass">
+  <img draggable="false" loading="lazy" width="390" height="844" src="${imageUrl('phone' + i)}" alt="">
+ </span></button>
+ </div>
+ </div>`,
+   )
+   .join('')}
+ </div>
+ <div class="work-meta">
+ <button class="prev-work turn"><i class="left"></i><span class="sr">${tr('Projeto anterior', 'Previous project')}</span></button>
+ <div class="selection" aria-live="polite" aria-atomic="true">
+ ${projects.map((p, i) => `<button class="caption" aria-haspopup="dialog" ${i ? 'hidden' : ''}><strong>${p.name}</strong><span>${tr(...p.tag)}${p.url ? ' · ' + tr('Demonstração', 'Demo') : ''}</span></button>`).join('')}
+ </div>
+ <button class="next-work turn"><i></i><span class="sr">${tr('Próximo projeto', 'Next project')}</span></button>
+ </div>
+ <div class="indices">${projects.map((p, i) => `<button class="tick" aria-label="${p.name}" aria-current="${i === 0}"></button>`).join('')}</div>
+ </div></section>`
+}
+
+export function mountPortfolio(open: Open) {
+  const root = document.querySelector<HTMLElement>('.works')!
+  const rail = root.querySelector<HTMLElement>('.rail')!
+  const list = <T extends HTMLElement>(s: string) => Array.from(root.querySelectorAll<T>(s))
+  const pairs = list<HTMLElement>('.pair'),
+    captions = list<HTMLButtonElement>('.caption'),
+    ticks = list<HTMLButtonElement>('.tick')
+  const count = pairs.length
+  const wrap = (v: number) => ((v % count) + count) % count
+  // Compute positions continuously, including the short way from last to first.
+  const distance = (index: number, position: number) =>
+    wrap(index - position + count / 2) - count / 2
+  const state = { position: 0 }
   let active = 0
-  const current = () => cards[active]
-  const reel = document.querySelector<HTMLElement>('.reel')!
-  const minis = Array.from(reel.querySelectorAll<HTMLButtonElement>('.mini'))
-  minis.forEach((btn, i) => (btn.onclick = () => open(i, 0, btn)))
-  function fan() {
-    const middle = reel.clientWidth / 2
-    for (const btn of minis) {
-      const d = (btn.offsetLeft + btn.offsetWidth / 2 - reel.scrollLeft - middle) / middle
-      btn.style.transform = motion.reduced
-        ? 'none'
-        : `rotateY(${-d * 30}deg) translateZ(${-Math.abs(d) * 95}px)`
-    }
+  let dragging = false
+  let gesture: { id: number; x: number; y: number; origin: number; time: number } | undefined
+  let suppress = false
+  function paint() {
+    pairs.forEach((el, i) => {
+      const d = distance(i, state.position),
+        side = Math.min(Math.abs(d), 1)
+      if (Math.abs(d) > 1.85) {
+        el.style.visibility = 'hidden'
+        return
+      }
+      el.style.visibility = 'visible'
+      el.style.zIndex = String(Math.round(100 - Math.abs(d) * 25))
+      el.style.setProperty('--slide', String(d))
+      el.style.setProperty('--edge', String(side))
+      el.style.setProperty('--yaw', String(Math.max(-1, Math.min(1, d))))
+    })
   }
-  document.querySelectorAll<HTMLButtonElement>('.browse button').forEach((btn, i) => {
-    btn.onclick = () => {
-      const distance = minis[1].offsetLeft - minis[0].offsetLeft
-      const end = reel.scrollWidth - reel.clientWidth
-      const left = i
-        ? reel.scrollLeft >= end - 1
-          ? 0
-          : reel.scrollLeft + distance
-        : reel.scrollLeft < 1
-          ? end
-          : reel.scrollLeft - distance
-      reel.scrollTo({ left, behavior: motion.reduced ? 'instant' : 'smooth' })
-    }
-  })
-  reel.onscroll = fan
-  motion.events.addEventListener('change', fan)
-  new ResizeObserver(fan).observe(reel)
-  fan()
-  cards[1].querySelector('img')!.loading = 'eager'
-  const step = () => (section.offsetHeight - stage.offsetHeight) / last
-  let entered = false
-  function change(i: number, first = false) {
-    if (i === active && !first) return
-    const prev = current()
-    const focus = prev === document.activeElement
-    if (!first) prev.inert = true
-    active = i
-    const card = current()
-    card.hidden = false
-    const next = cards[i + 1]?.querySelector('img')
-    if (next) next.loading = 'eager'
-    card.inert = false
-    if (focus) card.focus({ preventScroll: true })
-    ticks.forEach((t, k) => t.setAttribute('aria-current', String(k === active)))
-    stage.querySelector('[aria-live]')!.textContent = projects[i].name
-    for (const c of cards) {
-      c.getAnimations({ subtree: true }).forEach((a) => a.cancel())
-      c.hidden = c !== card && c !== prev
-    }
-    if (motion.reduced) {
-      if (prev !== card) prev.hidden = true
+  function move(index: number, animate = true) {
+    gsap.killTweensOf(state)
+    const next = wrap(index)
+    const moved = next !== active
+    const focus =
+      pairs[active].contains(document.activeElement) || captions[active] === document.activeElement
+    active = next
+    pairs.forEach((el, i) => {
+      const selected = i === active
+      el.classList.toggle('selected', selected)
+      el.querySelectorAll('button').forEach((b) => (b.tabIndex = selected ? 0 : -1))
+      el.setAttribute('aria-hidden', String(!selected))
+      captions[i].hidden = !selected
+      ticks[i].setAttribute('aria-current', String(selected))
+    })
+    if (moved && focus) captions[next].focus({ preventScroll: true })
+    const target = state.position + distance(next, state.position)
+    if (!animate || motion.reduced) {
+      state.position = target
+      paint()
       return
     }
-    const timing = {
-      duration: 520,
-      easing: 'cubic-bezier(.22,.74,.18,1)',
-      fill: 'backwards' as const,
-    }
-    const word = document.createElement('span')
-    word.className = 'wipe'
-    word.textContent = projects[i].name.split(' ')[0]
-    word.style.backgroundImage = `url("${imageUrl('cover' + i)}"),linear-gradient(var(--glow),var(--tint))`
-    word.ariaHidden = 'true'
-    card.append(word)
-    const flash = word.animate(
-      [
-        { transform: 'scale(.62)', opacity: 0 },
-        { transform: 'scale(1)', opacity: 1, offset: 0.32 },
-        { transform: 'scale(11)', opacity: 0 },
-      ],
-      { duration: 410, easing: 'cubic-bezier(.42,0,.64,1)' },
-    )
-    flash.onfinish = flash.oncancel = () => word.remove()
-    const fade = card
-      .querySelector('.poster')!
-      .animate([{ opacity: 0 }, { opacity: 1 }], { ...timing, delay: 155, duration: 170 })
-    fade.onfinish = () => {
-      if (prev !== current()) prev.hidden = true
-    }
-    card.querySelector('.sheet')!.animate(
-      [
-        { transform: 'translateY(40px)', opacity: 0 },
-        { transform: 'none', opacity: 1 },
-      ],
-      { ...timing, delay: 180 },
-    )
-    card
-      .querySelector('.object')!
-      .animate([{ transform: 'translate(7%,8%) scale(.86) rotate(6deg)' }, { transform: 'none' }], {
-        ...timing,
-        delay: 135,
-        duration: 730,
-      })
+    gsap.to(state, { position: target, duration: 0.68, ease: 'power3.out', onUpdate: paint })
+    if (moved)
+      captions[next].animate(
+        [
+          { opacity: 0, transform: 'translateY(10px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 400, easing: 'ease-out' },
+      )
   }
-  function sync() {
-    if (document.querySelector('dialog[open]')) return
-    const y = -section.getBoundingClientRect().top
-    const first = !entered && y > -stage.offsetHeight * 0.48 && y < step() / 2
-    if (first || y >= 0) entered = true
-    if (y < -stage.offsetHeight) entered = false
-    change(Math.max(0, Math.min(last, Math.round(y / step()))), first)
-  }
-  function go(i: number) {
-    const n = (i + cards.length) % cards.length
-    window.scrollTo({
-      top: scrollY + section.getBoundingClientRect().top + n * step(),
-      behavior: 'instant',
+  pairs.forEach((el, i) => {
+    el.querySelectorAll('button').forEach((b, k) => {
+      b.onclick = () => {
+        if (i !== active) move(i)
+        else open(i, 0, k === 1)
+      }
     })
-    sync()
-  }
-  cards.forEach((c, i) => (c.onclick = () => open(i)))
-  ticks.forEach((t, i) => (t.onclick = () => go(i)))
-  stage.querySelector<HTMLButtonElement>('.prev-work')!.onclick = () => go(active - 1)
-  stage.querySelector<HTMLButtonElement>('.next-work')!.onclick = () => go(active + 1)
-  stage.onkeydown = (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    captions[i].onclick = () => open(i)
+    ticks[i].onclick = () => move(i)
+  })
+  root.querySelector<HTMLButtonElement>('.prev-work')!.onclick = () => move(active - 1)
+  root.querySelector<HTMLButtonElement>('.next-work')!.onclick = () => move(active + 1)
+  root.onkeydown = (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
-      go(active + (e.key === 'ArrowRight' ? 1 : -1))
+      move(active + (e.key === 'ArrowRight' ? 1 : -1))
     }
   }
-  let start: Touch | undefined
-  stage.addEventListener(
-    'touchstart',
-    (e) => {
-      start = e.touches.length === 1 ? e.touches[0] : undefined
-    },
-    { passive: true },
-  )
-  stage.addEventListener(
-    'touchend',
-    (e) => {
-      if (!start) return
-      const end = e.changedTouches[0],
-        dx = end.clientX - start.clientX
-      if (Math.abs(dx) > Math.max(50, 1.6 * Math.abs(end.clientY - start.clientY)))
-        go(active + (dx < 0 ? 1 : -1))
-      start = undefined
-    },
-    { passive: true },
-  )
-  stage.onpointermove = (e) => {
-    if (e.pointerType !== 'mouse' || motion.reduced) return
-    const rect = stage.getBoundingClientRect()
-    stage.style.setProperty('--mx', e.clientX - rect.left + 'px')
-    stage.style.setProperty('--my', e.clientY - rect.top + 'px')
-    stage.style.setProperty('--dx', ((e.clientX - rect.left) / rect.width - 0.5) * 32 + 'px')
-    stage.style.setProperty('--dy', ((e.clientY - rect.top) / rect.height - 0.5) * 24 + 'px')
+  function resetTilt() {
+    rail.style.setProperty('--pitch', '0deg')
+    rail.style.setProperty('--turn', '0deg')
   }
-  stage.onpointerleave = () => {
-    stage.style.removeProperty('--mx')
-    stage.style.removeProperty('--my')
-    stage.style.removeProperty('--dx')
-    stage.style.removeProperty('--dy')
+  rail.onpointerdown = (e) => {
+    if (e.button !== 0 || !e.isPrimary) return
+    suppress = false
+    gesture = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      origin: state.position,
+      time: e.timeStamp,
+    }
   }
-  window.addEventListener('scroll', sync, { passive: true })
-  new ResizeObserver(sync).observe(section)
-  sync()
+  rail.onpointermove = (e) => {
+    if (!gesture) {
+      if (e.pointerType === 'mouse' && !motion.reduced) {
+        const r = rail.getBoundingClientRect()
+        rail.style.setProperty('--pitch', (0.5 - (e.clientY - r.top) / r.height) * 8 + 'deg')
+        rail.style.setProperty('--turn', ((e.clientX - r.left) / r.width - 0.5) * 12 + 'deg')
+      }
+      return
+    }
+    if (gesture.id !== e.pointerId) return
+    const dx = e.clientX - gesture.x,
+      dy = e.clientY - gesture.y
+    if (!dragging) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return
+      rail.setPointerCapture(e.pointerId)
+      gsap.killTweensOf(state)
+      resetTilt()
+      dragging = suppress = true
+    }
+    if (!motion.reduced) {
+      state.position = gesture.origin - Math.max(-1, Math.min(1, dx / pairs[0].offsetWidth))
+      paint()
+    }
+  }
+  function end(e: PointerEvent) {
+    if (!gesture || gesture.id !== e.pointerId) return
+    const dx = e.clientX - gesture.x,
+      dt = e.timeStamp - gesture.time
+    gesture = undefined
+    if (!dragging) return
+    dragging = false
+    const step =
+      Math.abs(dx) > Math.min(82, pairs[0].offsetWidth * 0.17) || (Math.abs(dx) > 22 && dt < 330)
+    move(active + (step && e.type !== 'pointercancel' ? -Math.sign(dx) : 0))
+  }
+  rail.onpointerup = rail.onpointercancel = end
+  rail.onpointerleave = (e) => {
+    resetTilt()
+    if (!dragging && e.pointerType === 'mouse') gesture = undefined
+  }
+  rail.addEventListener(
+    'click',
+    (e) => {
+      if (suppress && e.detail) {
+        e.stopPropagation()
+        suppress = false
+      }
+    },
+    true,
+  )
+  motion.events.addEventListener('change', () => {
+    resetTilt()
+    move(active, false)
+  })
+  move(0, false)
 }

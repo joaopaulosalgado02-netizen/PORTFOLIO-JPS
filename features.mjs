@@ -52,7 +52,7 @@ try {
       const hashes = await $(nav + ' a').evaluateAll((links) => links.map((a) => a.hash))
       assert.deepEqual(hashes.slice(-3), ['#sobre', '#projetos', '#contato'])
     }
-    assert.equal(await $('.mini').count(), 7)
+    assert.equal(await $('.handset').count(), 7)
     await click('#theme')
     if (!offline) await p.reload()
     assert.equal(await $('#theme').getAttribute('aria-checked'), 'true')
@@ -143,7 +143,6 @@ try {
     ]) {
       assert.equal(await $('#caseName').innerText(), name)
       assert.equal(await $('.visit').getAttribute('href'), 'https://' + host + '-bbwjqxqtqa-wl.a.run.app/')
-      await click('.read-case')
       await $('.showcase img').evaluate((img) => img.decode())
       await check(name)
       await click('.next')

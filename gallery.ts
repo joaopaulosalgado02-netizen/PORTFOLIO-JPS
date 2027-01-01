@@ -1,10 +1,3 @@
-import paper from './media/p2.webp'
-import gift from './media/p5.webp'
-import planner from './media/p0.webp'
-import factory from './media/s0.webp'
-import tanks from './media/s1.webp'
-import cranes from './media/s2.webp'
-import { artwork } from './portfolio'
 import { preview } from './loading'
 import { motion } from './motion'
 import { imageUrl } from './images'
@@ -16,45 +9,15 @@ import appPhone from './media/phone-app.webp'
 import { demo } from './demo'
 import { wireMode, openSource } from './source'
 
-const challenge = [
-  [
-    'Como pedir uma peça personalizada sem perder as escolhas ao explorar o catálogo?',
-    'How can shoppers customize an item without losing their choices as they browse?',
-  ],
-  [
-    'Ajudar quem conhece o problema de uma máquina a encontrar o serviço certo, mesmo sem saber o nome da norma.',
-    'Help people find the right engineering service even when they know the problem but not the standard.',
-  ],
-  [
-    'O melhor lance da partida dura segundos. Como guardar o que aconteceu antes de alguém pensar em gravar?',
-    'The best play lasts seconds. How do you capture what happened before anyone thought to hit record?',
-  ],
-  [
-    'Mostrar a quem nunca entrou numa academia como vai ser o primeiro treino.',
-    'Show someone who has never set foot in a gym what to expect on day one.',
-  ],
-  [
-    'Transformar a intenção de presentear alguém em uma escolha de flores, cores e acabamento.',
-    'Turn the thought of a gift into a choice of flowers, colors and finishing touches.',
-  ],
-  [
-    'Dar a cada produto o espaço de uma página de revista sem perder a facilidade de montar um pedido.',
-    'Give each product a full magazine page while keeping the shopping bag within easy reach.',
-  ],
-  [
-    'Ajudar o tutor a entender o cuidado que o pet vai receber e quanto vai pagar antes de marcar o horário.',
-    'Help owners understand the care their pet will receive and the price before booking.',
-  ],
-]
-const strips = [
-  [planner, paper, gift],
-  [factory, tanks, cranes],
-  [appDesk, appPhone],
-  ['espaco-1', 'professor', 'equipe-0'].map(imageUrl),
-  ['b1', 'peony', 'b4'].map(imageUrl),
-  ['cat-canetas', 'hero-scene', 'cat-organizadores'].map(imageUrl),
-  ['groom-1', 'groom-3', 'groom-2'].map(imageUrl),
-]
+function motif(i: number) {
+  if (i === 2)
+    return `<svg class="motif" viewBox="-500 -500 1000 1000" aria-hidden="true" stroke="currentColor" fill="none">${Array.from({ length: 13 }, (_, n) => `<path transform="rotate(${n * 14})" d="M-490 0 Q-140 -410 0 0T490 0" stroke-width="2"/>`).join('')}<circle r="420"/><circle r="430"/></svg>`
+  const paths = Array.from({ length: 24 }, (_, k) => {
+    if (i === 0) return `<ellipse rx="135" ry="315" cy="-165" transform="rotate(${k * 15})"/>`
+    return `<g transform="rotate(${k * 15})"><path d="M0 -360V-392M0 -411V-414"/><circle cy="-379" r="4"/></g>`
+  }).join('')
+  return `<svg aria-hidden="true" class="motif" viewBox="-500 -500 1000 1000" fill="none" stroke="currentColor">${paths}${i === 1 ? '<circle r="360"/><circle r="406"/><circle r="413"/><path d="M-500 0H500M0 -500V500"/>' : ''}</svg>`
+}
 const icons = [
   '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>',
   '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/>',
@@ -81,15 +44,19 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       fill: 'backwards',
     })
   function clip() {
-    const r = origin.getBoundingClientRect()
+    const r = origin.closest('.pair')!.getBoundingClientRect()
     return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px)`
+  }
+  function offset() {
+    const a = origin.querySelector('.display, .glass')!.getBoundingClientRect()
+    const b = $('.showcase').getBoundingClientRect()
+    return `translate(${a.x - b.x}px,${a.y - b.y}px) scale(${a.width / b.width},${a.height / b.height})`
   }
   function close() {
     if (closing || !dialog.open) return
     closing = true
     const finish = () => {
       dialog.close()
-      dialog.onscroll = null
       dialog.replaceChildren()
       origin.focus({ preventScroll: true })
       closing = false
@@ -99,11 +66,18 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       return
     }
     const page = $('.case')
+    const same =
+      origin === cards[active] &&
+      !origin.classList.contains('handset') &&
+      !mobile &&
+      !dialog.scrollTop &&
+      !page.querySelector('.surfaces button:last-child[aria-pressed="true"]')
+    if (same) play($('.showcase'), [{ transform: 'none' }, { transform: offset() }], 470)
     const exit = play(
       page,
       [
         { clipPath: 'inset(0px)', opacity: 1 },
-        { clipPath: clip(), opacity: 0 },
+        { clipPath: clip(), opacity: same ? 1 : 0 },
       ],
       470,
     )
@@ -114,12 +88,14 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       finish()
     }
   }
-  function show(index: number, dir = 0, from?: HTMLElement) {
+  function show(index: number, dir = 0, phone = false) {
     if (closing) return
     const opening = !dialog.open
     if (opening) {
-      origin = from ?? cards[index]
-      mobile = false
+      origin = phone
+        ? cards[index].parentElement!.querySelector<HTMLElement>('.handset')!
+        : cards[index]
+      mobile = phone
     }
     active = wrap(index)
     const en = isEnglish(),
@@ -136,36 +112,18 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       old.classList.add('outgoing')
     }
     const page = document.createElement('div')
-    page.className = 'case brand' + active + ' scene' + active
+    page.className = 'case brand' + active
     page.innerHTML = `
-
+   <div class="decoration">${motif(active)}</div>
    <button class="logo" aria-label="${en ? 'Back to projects' : 'Voltar aos projetos'}">jps.</button>
    <div class="bar">
    <button class="close">${en ? 'Close' : 'Fechar'} <span aria-hidden="true">×</span></button></div>
-   <div class="case-dock">
-   <button class="earlier" aria-label="${en ? 'Previous project' : 'Projeto anterior'}"><i class="left"></i></button>
-   <button class="all-work" aria-label="${en ? 'Back to projects' : 'Voltar aos projetos'}"><svg viewBox="0 0 16 16" fill="currentColor" width="14" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg></button>
-   <button class="later" aria-label="${en ? 'Next project' : 'Próximo projeto'}"><i></i></button>
-   <button class="case-contact">${en ? 'Contact' : 'Contato'} <i></i></button>
-   </div>
-   <div class="case-cover" style="--backdrop:url('${active === 2 ? imageUrl('court') : strips[active][1]}')">
-   <div class="cover-heading"><span class="folio">${p.url ? (en ? 'Demo' : 'Demonstração') : 'JPS'} &nbsp; / &nbsp; 0${active + 1}</span>
-   <strong aria-hidden="true">${p.name}</strong>
-   <span>${p.tag[lang]}</span></div>
-   ${artwork(active)}
-   <button class="read-case">${en ? 'Explore project' : 'Explorar projeto'} ↓</button>
-   </div>
-   <div class="brief">
-     <div class="challenge"><span>${en ? 'The challenge' : 'O desafio'}</span><p>${challenge[active][lang]}</p></div>
-     <div class="pivot">${artwork(active)}</div>
-     <div class="approach"><span>${en ? 'The approach' : 'A abordagem'}</span><p>${p.description[lang]}</p></div>
-   </div>
    <div class="devices">${['Desktop', en ? 'Mobile' : 'Celular'].map((label, k) => `<button aria-pressed="${mobile === !!k}">${icons[k]}${label}</button>`).join('')}</div>
    <article>
    <div class="sector mono">${p.tag[lang]}</div>
    <h2 id="caseName" aria-live="polite">${p.name}</h2>
    ${sport ? `<div class="surfaces"><button aria-pressed="true">Landing page</button><button aria-pressed="false">Web app</button></div>` : ''}
-   <p class="overview">${p.detail[lang]}</p>
+   <p class="overview">${p.description[lang]}</p>
    <div class="explanation" aria-live="polite" hidden></div>
    ${
      p.url
@@ -174,17 +132,10 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
    ${sport ? `<a class="external" href="https://kovenzasports.com.br/" target="_blank" rel="noopener">${en ? 'Visit site' : 'Visitar site'} <i class="ne"></i></a>` : ''}
    <button class="source-link">&lt;/&gt; ${en ? 'Demo code' : 'Código da demonstração'}</button>`
    }
-
-
+   <details><summary>${en ? 'Project details' : 'Detalhes do projeto'}</summary><p>${p.detail[lang]}</p></details>
+   <div class="tech">${p.tech}</div>
    </article>
    <div class="exhibit"><div class="showcase screen${mobile ? ' phone' : ''}"><div class="image-area"><img alt="${en ? 'Homepage of' : 'Página inicial de'} ${p.name}" src="${imageUrl((mobile ? 'phone' : 'desk') + active)}"></div></div></div>
-   <div class="strip" tabindex="0" role="group" aria-label="${en ? 'Project images' : 'Imagens do projeto'} · ${p.name}">
-   ${strips[active].map((src) => `<img loading="lazy" alt="" src="${src}">`).join('')}
-   </div>
-   <div class="specs"><span>${en ? 'Tools' : 'Tecnologias'}</span>${p.tech
-     .split(' · ')
-     .map((x, k) => `<div><small>0${k + 1}</small>${x}</div>`)
-     .join('')}</div>
    <div class="pager"><div class="project-mode"></div>
     <button class="next"><div><small>${en ? 'Other project' : 'Outro projeto'}</small>${next.name}</div><span><i></i></span></button>
    </div>`
@@ -192,7 +143,7 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     if (opening) dialog.showModal()
     dialog.scrollTop = 0
     const frame = $('.showcase')
-    const img = $<HTMLImageElement>('.showcase img')
+    const img = $<HTMLImageElement>('img')
     preview(img)
     wireMode($('.project-mode'))
     const surfaces = page.querySelectorAll<HTMLButtonElement>('.surfaces button')
@@ -236,26 +187,6 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     surfaces.forEach((b, k) => (b.onclick = () => switchSurface(!!k)))
     spots = p.url ? undefined : installSpots(page, active, en, switchSurface)
     spots?.layout(mobile)
-    const brief = $('.brief')
-    const pivot = $('.pivot')
-    dialog.onscroll = () => {
-      page.classList.toggle('reading', dialog.scrollTop > brief.offsetTop * .7)
-      page.classList.toggle(
-        'at-end',
-        dialog.scrollTop + dialog.clientHeight > dialog.scrollHeight - 150,
-      )
-      if (motion.reduced) return
-      const h = brief.offsetHeight / 2
-      const progress = Math.max(0, Math.min(1, (dialog.scrollTop - brief.offsetTop) / h))
-      const ease = progress * progress * (3 - 2 * progress)
-      pivot.style.setProperty('--shift', ease * 100 + '%')
-      pivot.style.setProperty('--turn', ease * 19 - 9.5 + 'deg')
-    }
-    $('.read-case').onclick = () =>
-      dialog.scrollTo({
-        top: $('.case-cover').offsetHeight,
-        behavior: motion.reduced ? 'instant' : 'smooth',
-      })
     if (!p.url) {
       $('.launch').onclick = () => demo(active, en)
       $('.source-link').onclick = () =>
@@ -272,21 +203,10 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
           renderFrame()
         }),
     )
-    $('.earlier').onclick = () => show(active - 1, -1)
-    $('.later').onclick = () => show(active + 1, 1)
-    $('.all-work').onclick = close
-    $('.case-contact').onclick = () => {
-      dialog.addEventListener(
-        'close',
-        () => document.querySelector<HTMLAnchorElement>('.skip-work')!.click(),
-        { once: true },
-      )
-      close()
-    }
     $('.close').onclick = close
     $('.logo').onclick = close
     $('.next').onclick = () => show(active + 1, 1)
-    $('.close').focus({ preventScroll: true })
+    $(opening ? '.close' : '.next').focus({ preventScroll: true })
     if (motion.reduced) {
       old?.remove()
       // Short opacity feedback keeps click states legible without spatial motion.
@@ -296,24 +216,25 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     if (old) {
       const cut = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)'
       play(page, [{ clipPath: cut }, { clipPath: 'inset(0px)' }], 640).onfinish = () => old.remove()
+      play(
+        frame,
+        [{ transform: `translateX(${dir * 12}vw) scale(.9)` }, { transform: 'none' }],
+        740,
+      )
     } else {
-      play(page, [{ opacity: 0 }, { opacity: 1 }], 320)
+      play(page, [{ clipPath: clip() }, { clipPath: 'inset(0px)' }], 680)
+      if (!phone) play(frame, [{ transform: offset() }, { transform: 'none' }], 710)
+      else
+        play(
+          frame,
+          [
+            { transform: 'scale(.74)', opacity: 0 },
+            { transform: 'none', opacity: 1 },
+          ],
+          540,
+        )
     }
-    play(
-      $('.cover-heading'),
-      [
-        { opacity: 0, transform: 'translateY(12vh) scale(.76)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      760,
-      90,
-    )
-    play(
-      $('.case-cover .object'),
-      [{ transform: 'translateY(55%) scale(1.25)' }, { transform: 'none' }],
-      1000,
-    )
-
+    play($('.motif'), [{ transform: 'scale(.64) rotate(-18deg)' }, { transform: 'none' }], 1150)
     page.querySelectorAll('article > *, .bar,.pager,.devices').forEach((el, k) =>
       play(
         el,
@@ -336,7 +257,6 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       if (!e.repeat && !spots?.reset()) close()
       return
     }
-    if (e.target instanceof Element && e.target.closest('.strip')) return
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault()
       if (!e.repeat) {

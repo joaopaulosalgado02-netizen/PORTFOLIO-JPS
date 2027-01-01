@@ -27,9 +27,9 @@ const examples: Record<string, string[]> = {
   ],
   grid: [
     'portfolio.css',
-    'Rolagem dos projetos',
-    'Project scrolling',
-    portfolioCSS.slice(0,portfolioCSS.indexOf('/* Covers */')).trim(),
+    'Carrossel de projetos',
+    'Project carousel',
+    portfolioCSS.slice(0, portfolioCSS.indexOf('/* Hardware */')).trim(),
   ],
   about: ['style.css', 'Colunas da biografia', 'About columns', css('#sobre')],
   footer: ['style.css', 'Área de contato', 'Contact section', css('footer')],
@@ -130,9 +130,10 @@ export function openSource(token: string, el: HTMLElement, en: boolean) {
   const dims = [Math.round(box.width) + ' × ' + Math.round(box.height) + ' px']
   if (computed.display === 'grid') dims.push('gap ' + computed.columnGap)
   if (token === 'type')
-    dims.push('h1 · ' + parseFloat(getComputedStyle(el.querySelector('h1')!).fontSize).toFixed(1) + 'px')
+    dims.push(
+      'h1 · ' + parseFloat(getComputedStyle(el.querySelector('h1')!).fontSize).toFixed(1) + 'px',
+    )
   if (token === 'model') dims.push('Three.js')
   panel.querySelector('.geometry')!.textContent = dims.join('  /  ')
   panel.querySelector('code')!.textContent = code
 }
-

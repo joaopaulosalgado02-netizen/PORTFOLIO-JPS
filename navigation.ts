@@ -103,7 +103,7 @@ export function setupNavigation() {
   motion.events.addEventListener('change', stop)
 
   document
-    .querySelectorAll<HTMLAnchorElement>('nav a, .foot a, .to-work, .skip-work, a[href="#inicio"]')
+    .querySelectorAll<HTMLAnchorElement>('nav a, .foot a, .to-work, a[href="#inicio"]')
     .forEach((link) => {
       link.addEventListener('click', (event) => {
         if (
