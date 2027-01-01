@@ -1,8 +1,7 @@
 import { setupNavigation } from './navigation'
-import { preview } from './loading'
+import { portfolio, mountPortfolio } from './portfolio'
 import { motion, reveal, motionLabel } from './motion'
 import { contact, setupFooter } from './footer'
-import { imageUrl } from './images'
 import '@fontsource-variable/inter/index.css'
 import '@fontsource-variable/inter-tight/index.css'
 import '@fontsource/ibm-plex-mono/latin-400.css'
@@ -16,20 +15,13 @@ import { installFlow } from './flow-control'
 let current = 0
 const model = $('#model')
 import { createGallery } from './gallery'
-import appPhone from './media/phone-app.webp'
-import { projects } from './projects'
 let english = false
 const tr = (pt: string, en: string) => `<span data-en="${en}">${pt}</span>`
-const poster = (i: number) =>
-  `<div class="poster p${i}"><div class="screen"><div class="capture"><img loading="lazy" src="${imageUrl('desk' + i)}" alt="" width="1440" height="900"></div></div>${i === 2 ? `<img class="peek" alt="" src="${appPhone}">` : ''}</div>`
 const dialog = document.createElement('dialog')
 document.body.append(dialog)
 dialog.setAttribute('aria-labelledby', 'caseName')
 $('#rest').innerHTML = `
-<section id="projetos">
-<h2>${tr('Projetos', 'Work')}<sup>(${String(projects.length).padStart(2, '0')})</sup></h2>
-<div class="grid">${projects.map((p, i) => `<button class="card">${poster(i)}<div class="caption"><div>${p.name}<small>${tr(...(p.tag as [string, string]))}</small></div><div class="circle"><i class="ne"></i></div></div></button>`).join('')}</div>
-</section>
+${portfolio(tr)}
 <section id="sobre">
 <h2>${tr('Sobre', 'About')}</h2>
 <div><p>${tr('Sou João, estudante de desenvolvimento de software. Na web, crio sites para empresas. No mobile, meu foco é Flutter e Dart.', 'I’m João, a software development student. I build websites for businesses and focus on Flutter and Dart for mobile apps.')}</p>
@@ -42,24 +34,7 @@ setupFooter()
 setup()
 setupNavigation()
 const show = createGallery(dialog, () => english)
-all('.card').forEach((card, i) => {
-  preview(card.querySelector<HTMLImageElement>('.capture img')!)
-  card.onclick = () => show(i)
-  const pat = card.querySelector('.screen')!
-  card.onpointermove = (e) => {
-    if (motion.reduced || e.pointerType === 'touch') return
-    const rect = card.getBoundingClientRect()
-    gsap.to(pat, {
-      rotationY: 9 * ((e.clientX - rect.left) / rect.width - 0.5),
-      rotationX: -9 * ((e.clientY - rect.top) / rect.height - 0.5),
-      duration: 0.65,
-      overwrite: true,
-    })
-  }
-  card.onpointerleave = () => {
-    if (!motion.reduced) gsap.to(pat, { rotationX: 0, rotationY: 0, overwrite: true })
-  }
-})
+mountPortfolio(show)
 const lang = $('#lang')
 lang.onclick = () => {
   english = !english
@@ -109,9 +84,8 @@ installFlow(model, (n) => {
 })
 motion.events.addEventListener('change', () => {
   if (motion.reduced) {
-    for (const tween of gsap.getTweensOf('h1 span,.art,.card .poster,#sobre p,footer h2,.screen'))
+    for (const tween of gsap.getTweensOf('h1 span,.art,#sobre p,footer h2,.screen'))
       tween.progress(1)
-    gsap.set('.card .screen', { rotationX: 0, rotationY: 0 })
   }
 })
 if (!motion.reduced) {
@@ -134,6 +108,7 @@ const observer = new IntersectionObserver(
     }),
   { threshold: 0.08 },
 )
-all('.card .poster,#sobre p,footer h2').forEach((el) => observer.observe(el))
+all('#sobre p,footer h2').forEach((el) => observer.observe(el))
 
 document.getElementById('boot')?.remove()
+

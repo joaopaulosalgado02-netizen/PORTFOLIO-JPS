@@ -1,3 +1,10 @@
+import paper from './media/p2.webp'
+import gift from './media/p5.webp'
+import planner from './media/p0.webp'
+import factory from './media/s0.webp'
+import tanks from './media/s1.webp'
+import cranes from './media/s2.webp'
+import { artwork } from './portfolio'
 import { preview } from './loading'
 import { motion } from './motion'
 import { imageUrl } from './images'
@@ -9,6 +16,15 @@ import appPhone from './media/phone-app.webp'
 import { demo } from './demo'
 import { wireMode, openSource } from './source'
 
+const strips = [
+  [planner, paper, gift],
+  [factory, tanks, cranes],
+  [appDesk, appPhone],
+  ['espaco-1', 'professor', 'equipe-0'].map(imageUrl),
+  ['b1', 'peony', 'b4'].map(imageUrl),
+  ['cat-canetas', 'hero-scene', 'cat-organizadores'].map(imageUrl),
+  ['groom-1', 'groom-3', 'groom-2'].map(imageUrl),
+]
 function motif(i: number) {
   if (i === 2)
     return `<svg class="motif" viewBox="-500 -500 1000 1000" aria-hidden="true" stroke="currentColor" fill="none">${Array.from({ length: 13 }, (_, n) => `<path transform="rotate(${n * 14})" d="M-490 0 Q-140 -410 0 0T490 0" stroke-width="2"/>`).join('')}<circle r="420"/><circle r="430"/></svg>`
@@ -31,20 +47,21 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     origin: HTMLElement,
     closing = false,
     mobile = false
-  let spots: ReturnType<typeof installSpots>
+  let spots: ReturnType<typeof installSpots> | undefined
   const cards = document.querySelectorAll<HTMLElement>('.card')
-  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
+    dialog.querySelector<T>(selector)!
   const wrap = (index: number) => (index + projects.length) % projects.length
   const play = (target: Element, frames: Keyframe[], duration: number, delay = 0) =>
-    target.animate(frames, { duration, delay, easing: 'cubic-bezier(.22,.78,.16,1)', fill: 'backwards' })
+    target.animate(frames, {
+      duration,
+      delay,
+      easing: 'cubic-bezier(.22,.78,.16,1)',
+      fill: 'backwards',
+    })
   function clip() {
     const r = origin.querySelector('.poster')!.getBoundingClientRect()
     return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px)`
-  }
-  function offset() {
-    const a = origin.querySelector('.screen')!.getBoundingClientRect()
-    const b = $('.showcase').getBoundingClientRect()
-    return `translate(${a.x - b.x}px,${a.y - b.y}px) scale(${a.width / b.width},${a.height / b.height})`
   }
   function close() {
     if (closing || !dialog.open) return
@@ -60,17 +77,11 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       return
     }
     const page = $('.case')
-    const same =
-      origin === cards[active] &&
-      !mobile &&
-      !dialog.scrollTop &&
-      !page.querySelector('.surfaces button:last-child[aria-pressed="true"]')
-    if (same) play($('.showcase'), [{ transform: 'none' }, { transform: offset() }], 470)
     const exit = play(
       page,
       [
         { clipPath: 'inset(0px)', opacity: 1 },
-        { clipPath: clip(), opacity: same ? 1 : 0 },
+        { clipPath: clip(), opacity: 0 },
       ],
       470,
     )
@@ -103,12 +114,19 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       old.classList.add('outgoing')
     }
     const page = document.createElement('div')
-    page.className = 'case brand' + active
+    page.className = 'case brand' + active + ' scene' + active
     page.innerHTML = `
    <div class="decoration">${motif(active)}</div>
    <button class="logo" aria-label="${en ? 'Back to projects' : 'Voltar aos projetos'}">jps.</button>
    <div class="bar">
    <button class="close">${en ? 'Close' : 'Fechar'} <span aria-hidden="true">×</span></button></div>
+   <div class="case-cover">
+   <div class="cover-heading"><span class="folio">${p.url ? (en ? 'Demo' : 'Demonstração') : 'JPS'} &nbsp; / &nbsp; 0${active + 1}</span>
+   <strong aria-hidden="true">${p.name}</strong>
+   <span>${p.tag[lang]}</span></div>
+   ${artwork(active)}
+   <button class="read-case">${en ? 'Explore project' : 'Explorar projeto'} ↓</button>
+   </div>
    <div class="devices">${['Desktop', en ? 'Mobile' : 'Celular'].map((label, k) => `<button aria-pressed="${mobile === !!k}">${icons[k]}${label}</button>`).join('')}</div>
    <article>
    <div class="sector mono">${p.tag[lang]}</div>
@@ -116,13 +134,24 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
    ${sport ? `<div class="surfaces"><button aria-pressed="true">Landing page</button><button aria-pressed="false">Web app</button></div>` : ''}
    <p class="overview">${p.description[lang]}</p>
    <div class="explanation" aria-live="polite" hidden></div>
-   <button class="launch">${sport ? (en ? 'Try replay' : 'Testar replay') : active ? (en ? 'Explore services' : 'Explorar serviços') : en ? 'Build a quote' : 'Simular orçamento'}</button>
+   ${
+     p.url
+       ? `<a class="launch visit" href="${p.url}" target="_blank" rel="noopener noreferrer">${en ? 'Open demo' : 'Abrir demonstração'} <i class="ne"></i></a>`
+       : `<button class="launch">${sport ? (en ? 'Try replay' : 'Testar replay') : active ? (en ? 'Explore services' : 'Explorar serviços') : en ? 'Build a quote' : 'Simular orçamento'}</button>
    ${sport ? `<a class="external" href="https://kovenzasports.com.br/" target="_blank" rel="noopener">${en ? 'Visit site' : 'Visitar site'} <i class="ne"></i></a>` : ''}
-   <button class="source-link">&lt;/&gt; ${en ? 'Demo code' : 'Código da demonstração'}</button>
-   <details><summary>${en ? 'Project details' : 'Detalhes do projeto'}</summary><p>${p.detail[lang]}</p></details>
+   <button class="source-link">&lt;/&gt; ${en ? 'Demo code' : 'Código da demonstração'}</button>`
+   }
+
    <div class="tech">${p.tech}</div>
    </article>
    <div class="exhibit"><div class="showcase screen${mobile ? ' phone' : ''}"><div class="image-area"><img alt="${en ? 'Homepage of' : 'Página inicial de'} ${p.name}" src="${imageUrl((mobile ? 'phone' : 'desk') + active)}"></div></div></div>
+   <div class="story">
+   <div><span class="sector mono">${en ? 'Interaction' : 'Interação'}</span><p>${p.detail[lang]}</p></div>
+   <img loading="lazy" alt="${en ? 'Mobile view' : 'Versão para celular'} · ${p.name}" src="${imageUrl('phone' + active)}">
+   </div>
+   <div class="strip" tabindex="0" role="group" aria-label="${en ? 'Project images' : 'Imagens do projeto'} · ${p.name}">
+   ${strips[active].map((src) => `<img loading="lazy" alt="" src="${src}">`).join('')}
+   </div>
    <div class="pager"><div class="project-mode"></div>
     <button class="next"><div><small>${en ? 'Other project' : 'Outro projeto'}</small>${next.name}</div><span><i></i></span></button>
    </div>`
@@ -130,14 +159,17 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     if (opening) dialog.showModal()
     dialog.scrollTop = 0
     const frame = $('.showcase')
-    const img = $<HTMLImageElement>('img')
+    const img = $<HTMLImageElement>('.showcase img')
     preview(img)
     wireMode($('.project-mode'))
     const surfaces = page.querySelectorAll<HTMLButtonElement>('.surfaces button')
     const url = () => (app ? 'https://kovenzasports.com.br/app/' : 'https://kovenzasports.com.br/')
     function renderFrame() {
-      spots.layout(mobile, app)
-      preview(img, app ? (mobile ? appPhone : appDesk) : imageUrl((mobile ? 'phone' : 'desk') + active))
+      spots?.layout(mobile, app)
+      preview(
+        img,
+        app ? (mobile ? appPhone : appDesk) : imageUrl((mobile ? 'phone' : 'desk') + active),
+      )
       img.alt =
         (app
           ? en
@@ -169,11 +201,18 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
       renderFrame()
     }
     surfaces.forEach((b, k) => (b.onclick = () => switchSurface(!!k)))
-    spots = installSpots(page, active, en, switchSurface)
-    spots.layout(mobile)
-    $('.launch').onclick = () => demo(active, en)
-    $('.source-link').onclick = () =>
-      openSource(sport ? 'replay' : active ? 'services' : 'order', frame, en)
+    spots = p.url ? undefined : installSpots(page, active, en, switchSurface)
+    spots?.layout(mobile)
+    $('.read-case').onclick = () =>
+      dialog.scrollTo({
+        top: $('.case-cover').offsetHeight,
+        behavior: motion.reduced ? 'instant' : 'smooth',
+      })
+    if (!p.url) {
+      $('.launch').onclick = () => demo(active, en)
+      $('.source-link').onclick = () =>
+        openSource(sport ? 'replay' : active ? 'services' : 'order', frame, en)
+    }
     const buttons = page.querySelectorAll<HTMLButtonElement>('.devices button')
     buttons.forEach(
       (b, k) =>
@@ -188,7 +227,7 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     $('.close').onclick = close
     $('.logo').onclick = close
     $('.next').onclick = () => show(active + 1, 1)
-    $(opening ? '.close' : '.next').focus({ preventScroll: true })
+    $('.close').focus({ preventScroll: true })
     if (motion.reduced) {
       old?.remove()
       // Short opacity feedback keeps click states legible without spatial motion.
@@ -198,11 +237,23 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
     if (old) {
       const cut = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)'
       play(page, [{ clipPath: cut }, { clipPath: 'inset(0px)' }], 640).onfinish = () => old.remove()
-      play(frame, [{ transform: `translateX(${dir * 12}vw) scale(.9)` }, { transform: 'none' }], 740)
     } else {
-      play(page, [{ clipPath: clip() }, { clipPath: 'inset(0px)' }], 680)
-      play(frame, [{ transform: offset() }, { transform: 'none' }], 710)
+      play(page, [{ opacity: 0 }, { opacity: 1 }], 320)
     }
+    play(
+      $('.cover-heading'),
+      [
+        { opacity: 0, transform: 'translateY(12vh) scale(.76)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      760,
+      90,
+    )
+    play(
+      $('.case-cover .object'),
+      [{ transform: 'translateY(55%) scale(1.25)' }, { transform: 'none' }],
+      1000,
+    )
     play($('.motif'), [{ transform: 'scale(.64) rotate(-18deg)' }, { transform: 'none' }], 1150)
     page.querySelectorAll('article > *, .bar,.pager,.devices').forEach((el, k) =>
       play(
@@ -218,14 +269,15 @@ export function createGallery(dialog: HTMLDialogElement, isEnglish: () => boolea
   }
   dialog.oncancel = (e) => {
     e.preventDefault()
-    if (!spots.reset()) close()
+    if (!spots?.reset()) close()
   }
   dialog.onkeydown = (e) => {
     if (e.key === 'Escape') {
       e.preventDefault()
-      if (!e.repeat && !spots.reset()) close()
+      if (!e.repeat && !spots?.reset()) close()
       return
     }
+    if (e.target instanceof Element && e.target.closest('.strip')) return
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault()
       if (!e.repeat) {

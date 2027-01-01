@@ -24,7 +24,7 @@ export function setup() {
   for (const [selector, token, label] of [
     ['.intro', 'type', 'h1 / Inter Tight'],
     ['.art', 'model', 'WebGL / GLSL'],
-    ['#projetos', 'grid', '.grid'],
+    ['#projetos', 'grid', '.works'],
     ['#sobre', 'about', '#sobre'],
     ['footer', 'footer', 'footer'],
   ]) {
@@ -36,3 +36,4 @@ export function setup() {
     el.append(btn)
   }
 }
+

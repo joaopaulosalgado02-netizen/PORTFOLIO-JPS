@@ -1,3 +1,4 @@
+import portfolioCSS from './portfolio.css?raw'
 import styles from './style.css?raw'
 import shader from './flux.ts?raw'
 import { motion, reveal } from './motion'
@@ -25,10 +26,10 @@ const examples: Record<string, string[]> = {
     shader.slice(shader.indexOf('float f=smoothstep'), shader.indexOf('gl_Position=')).trim(),
   ],
   grid: [
-    'style.css',
-    'Grade de projetos',
-    'Project grid',
-    css('.grid') + '\n\n@media (max-width:760px) {\n  .grid, #sobre { display: block; }\n}',
+    'portfolio.css',
+    'Rolagem dos projetos',
+    'Project scrolling',
+    portfolioCSS.slice(0,portfolioCSS.indexOf('/* Covers */')).trim(),
   ],
   about: ['style.css', 'Colunas da biografia', 'About columns', css('#sobre')],
   footer: ['style.css', 'Área de contato', 'Contact section', css('footer')],
@@ -134,3 +135,4 @@ export function openSource(token: string, el: HTMLElement, en: boolean) {
   panel.querySelector('.geometry')!.textContent = dims.join('  /  ')
   panel.querySelector('code')!.textContent = code
 }
+

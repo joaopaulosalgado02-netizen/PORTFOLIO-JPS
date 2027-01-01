@@ -34,7 +34,7 @@ function trace(nav: HTMLElement) {
 // Give each destination the same rhythm, following the reading order of that section.
 const sequences: Record<string, string> = {
   inicio: '.eyebrow, .intro p, .art, .foot',
-  projetos: '.card',
+  projetos: '.works',
   sobre: 'p',
   contato: '.email, .signature, nav, .profiles a, .fine-print',
 }
@@ -65,7 +65,7 @@ function enter(section: HTMLElement, heading: HTMLElement) {
     { ...timing, duration: 680 },
   )
   items.forEach((item, i) => {
-    const image = item.matches('.art,.card')
+    const image = item.matches('.art,.works')
     const small = item.matches('.profiles a')
     const delay = section.id === 'contato' ? 130 + i * 48 : 140 + i * 110
     item.animate(
@@ -159,3 +159,4 @@ export function setupNavigation() {
     })
   })
 }
+

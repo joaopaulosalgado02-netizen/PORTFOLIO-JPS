@@ -323,34 +323,6 @@ sup {
   margin: 0.6em;
   color: var(--fire);
 }
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw 2vw;
-}
-.card {
-  text-align: left;
-}
-.poster {
-  position: relative;
-  aspect-ratio: 1.56;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  container-type: inline-size;
-}
-
-.p0 {
-  background: #ead9d3;
-}
-.p1 {
-  background: #b4ccc9;
-}
-.poster {
-  aspect-ratio: 1.36;
-  perspective: 1000px;
-}
 .screen {
   width: 87%;
   box-shadow:
@@ -374,16 +346,6 @@ sup {
     radial-gradient(circle at 3.4cqw center, #aaa 0.44cqw, transparent 0.5cqw),
     radial-gradient(circle at 5cqw center, #aaa 0.44cqw, transparent 0.5cqw), #efefef;
 }
-.caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.caption {
-  font-size: clamp(25px, 2vw, 44px);
-  letter-spacing: -0.05em;
-  padding: 20px 0;
-}
 small {
   display: block;
   font-size: clamp(15px, 1.12vw, 22px);
@@ -391,14 +353,6 @@ small {
   letter-spacing: -0.02em;
   margin-top: 0.3em;
   font-weight: 420;
-}
-.caption i {
-  width: 17px;
-  margin: 0;
-}
-.card:hover .circle {
-  background: var(--ink);
-  color: white;
 }
 #sobre {
   display: grid;
@@ -518,14 +472,8 @@ html:has(dialog[open]) {
   .drag {
     display: none;
   }
-  .grid,
   #sobre {
     display: block;
-  }
-  .card {
-    display: block;
-    width: 100%;
-    margin-bottom: 24px;
   }
   h2 {
     font-size: 13vw;
@@ -537,9 +485,7 @@ html:has(dialog[open]) {
   #sobre p:first-child {
     font-size: 7.3vw;
   }
-  .caption {
-    padding: 14px 0;
-  }
+
 }
 @media (max-width: 380px) {
   header nav {
@@ -594,3 +540,4 @@ h1 b {
     width: 17px;
   }
 }
+

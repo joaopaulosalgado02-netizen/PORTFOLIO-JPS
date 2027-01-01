@@ -235,46 +235,6 @@
   color: var(--accent);
   border-color: currentColor;
 }
-.card:has(.p2) {
-  grid-column: 1/-1;
-}
-.p2 {
-  background:
-    radial-gradient(ellipse 46% 95% at 72% 90%, #d0520d, transparent),
-    linear-gradient(115deg, #1c1918, #5b2b12);
-  aspect-ratio: 2.52;
-  isolation: isolate;
-}
-.p2:before {
-  content: '';
-  position: absolute;
-  inset: -50%;
-  transform: rotate(-23deg);
-  background: repeating-radial-gradient(
-    ellipse 39% 33% at 48% 51%,
-    transparent 0 1.7cqw,
-    #ff995936 1.75cqw 1.8cqw
-  );
-  z-index: -1;
-}
-.p2 .screen {
-  width: 51%;
-  margin-right: 14%;
-  border-radius: 0.5cqw;
-}
-.p2 .screen:before {
-  height: 1.6cqw;
-  background-size: auto;
-}
-.p2 .peek {
-  position: absolute;
-  width: 14.5%;
-  left: 65%;
-  top: 16%;
-  border-radius: 1.65cqw;
-  border: 0.39cqw solid #131413;
-  box-shadow: 0 2cqw 4cqw #12080080;
-}
 @media (max-width: 850px) {
   .brand2 h2 {
     font-size: clamp(39px, 11vw, 74px);
@@ -282,25 +242,5 @@
   .brand2 .external {
     font-size: 14px;
     margin-left: 12px;
-  }
-}
-@media (max-width: 760px) {
-  .p2 {
-    aspect-ratio: 1.36;
-  }
-  .p2 .screen {
-    width: 77%;
-    margin-right: 10%;
-    border-radius: 1cqw;
-  }
-  .p2 .screen:before {
-    height: 3cqw;
-  }
-  .p2 .peek {
-    width: 23%;
-    left: 72%;
-    top: 21%;
-    border-radius: 3cqw;
-    border-width: 0.75cqw;
   }
 }

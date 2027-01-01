@@ -36,14 +36,14 @@ try {
     assert.equal(await p.getAttribute('#audio', 'aria-pressed'), 'true')
     await p.click('nav a')
     await p.locator('.card').first().click()
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 7; i++) {
       await p.waitForSelector('.outgoing', { state: 'detached' })
       await p.click('.devices button:last-child')
-      await p.locator('dialog img').evaluate((img) => img.decode())
-      assert.equal(await p.getAttribute('dialog img', 'src'), '/phone' + i + '.webp')
+      await p.locator('.showcase img').evaluate((img) => img.decode())
+      assert.equal(await p.getAttribute('.showcase img', 'src'), '/phone' + i + '.webp')
       await p.click('.devices button:first-child')
-      await p.locator('dialog img').evaluate((img) => img.decode())
-      assert.equal(await p.getAttribute('dialog img', 'src'), '/desk' + i + '.webp')
+      await p.locator('.showcase img').evaluate((img) => img.decode())
+      assert.equal(await p.getAttribute('.showcase img', 'src'), '/desk' + i + '.webp')
       await p.click('.next')
       await p.waitForSelector('.outgoing', { state: 'detached' })
     }
@@ -60,3 +60,4 @@ try {
 } finally {
   await b.close()
 }
+

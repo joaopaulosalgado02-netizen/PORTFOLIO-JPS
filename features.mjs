@@ -58,7 +58,7 @@ try {
     }
     await click('#mode button:first-child')
     await click('#theme')
-    assert.equal(await $('.card').count(), 3)
+    assert.equal(await $('.card').count(), 7)
     await click('nav a')
     await check('Galeria')
     await click('.card')
@@ -126,7 +126,24 @@ try {
       await click('.demo [data-dismiss]')
       await click('.next')
     }
+    for (const [name, host] of [
+      ['Fitness', 'fitness-academia'],
+      ['Amora', 'amora-floral'],
+      ['papelaria.', 'papelaria-modelo'],
+      ['Casa Pet', 'casa-pet-modelo'],
+    ]) {
+      assert.equal(await $('#caseName').innerText(), name)
+      assert.equal(await $('.visit').getAttribute('href'), 'https://' + host + '-bbwjqxqtqa-wl.a.run.app/')
+      await click('.read-case')
+      await $('.showcase img').evaluate((img) => img.decode())
+      await check(name)
+      await click('.next')
+    }
     await press('Escape')
+    await click('.next-work')
+    assert.equal(await $('.tick[aria-current=true]').getAttribute('aria-label'), 'FCEMP')
+    await click('.prev-work')
+    assert.equal(await $('.tick[aria-current=true]').getAttribute('aria-label'), 'DiPaula')
     await click('#lang')
     assert.equal(await $('h1 b').innerText(), 'Code')
     assert.deepEqual(errors, [])
@@ -136,3 +153,4 @@ try {
 } finally {
   await b.close()
 }
+
