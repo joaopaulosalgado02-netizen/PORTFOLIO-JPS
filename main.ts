@@ -22,6 +22,7 @@ const dialog = document.createElement('dialog')
 document.body.append(dialog)
 dialog.setAttribute('aria-labelledby', 'caseName')
 $('#rest').innerHTML = `
+<div class="reading-track"><div class="reading-frame"><div class="reading-sheet">
 <section id="sobre"><div class="about-stage">
 <h2>${tr('Sobre', 'About')}<svg aria-hidden="true" viewBox="0 0 215 18" fill="none" stroke-linecap="round">
 <path id="reading-line" pathLength="1" d="M2 10C50 10 59 -3 111 5S165 11 211 8"/>
@@ -33,9 +34,10 @@ $('#rest').innerHTML = `
 <p>${tr('Concluí uma formação em Flutter e Dart pela Udemy. Hoje também estudo Java e Supabase e pratico a integração de aplicativos com bancos de dados.', 'I completed a Flutter and Dart course on Udemy. I’m also studying Java and Supabase and practicing connecting apps to databases.')}</p>
 <a href="#projetos" class="to-work">${tr('Explorar projetos','Explore work')}<i class="down"></i></a>
 </div></div>
-</section>
+</section></div></div></div>
 ${portfolio(tr)}
 ${contact(tr)}`
+$('.reading-sheet').prepend($('#inicio'))
 setupFooter()
 setup()
 setupNavigation()

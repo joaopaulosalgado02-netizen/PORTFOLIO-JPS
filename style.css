@@ -304,7 +304,7 @@ p {
 [hidden] {
   display: none;
 }
-#rest section,
+#rest section:where(:not(.hero)),
 footer {
   margin: 0 var(--pad);
   padding: max(7vw, calc(var(--head) / 2 + 28px)) 0 7vw;
@@ -376,29 +376,24 @@ small {
   display: none;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  [data-motion='full'] .about-stage {
-    position: sticky;
-    top: 0;
-    translate: 0 calc(min(0px, 100svh - 100%) * var(--read, 0));
+  .logo.over-copy:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
   }
-  [data-motion='full'] #sobre::after {
-    content: '';
-    display: block;
-    height: 135svh;
+  .reading-frame {
+    position: sticky;
+  }
+  .reading-track {
+    overflow-anchor: none;
   }
   [data-motion='full'] #sobre h2 svg {
     display: block;
   }
 }
-@media (max-width: 760px) and (max-height: 760px) {
-  #sobre .about-stage {
-    padding-block: 66px 18px;
-  }
-  #sobre .about-stage p:not(:first-child) {
-    font-size: 16px;
-  }
-  #sobre .about-stage p:first-child {
-    font-size: min(7.3vw, 3.6svh);
+@media screen and (min-width: 761px) and (min-height: 551px) and (prefers-reduced-motion: no-preference) {
+  /* Keep the heading and its underline visible at the first line's stop. */
+  [data-motion='full'] #sobre h2 {
+    top: -0.72em;
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
@@ -422,7 +417,7 @@ small {
   }
 }
 @media print {
-  #sobre .reading-word {
+  #sobre .reading-letter {
     opacity: 1 !important;
   }
 }
@@ -544,12 +539,15 @@ html:has(dialog[open]) {
   h2 {
     font-size: 13vw;
   }
-  #rest section,
+  #rest section:where(:not(.hero)),
   footer {
     padding-block: 65px 55px;
   }
+  #sobre p {
+    font-size: clamp(18px, 5vw, 23px);
+  }
   #sobre p:first-child {
-    font-size: 7.3vw;
+    font-size: clamp(25px, 7.3vw, 40px);
   }
 
 }

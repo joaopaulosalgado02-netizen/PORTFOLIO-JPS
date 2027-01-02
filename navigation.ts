@@ -90,7 +90,27 @@ function enter(section: HTMLElement, heading: HTMLElement) {
   cleanup = window.setTimeout(finishLanding, 2200)
 }
 
+function destination(section: HTMLElement) {
+  if (section.id === 'inicio') return 0
+  if (section.id === 'sobre') {
+    const start = section.closest<HTMLElement>('.reading-track')?.dataset.readStart
+    if (start !== undefined) return Number(start)
+  }
+  return scrollY + section.getBoundingClientRect().top
+}
+
 export function setupNavigation() {
+  // Resolve deep links after the biography's measured scroll space is in place.
+  const hash = location.hash
+  if (['#sobre', '#projetos', '#contato'].includes(hash)) {
+    document.fonts.ready.then(() =>
+      requestAnimationFrame(() => {
+        if (location.hash !== hash || motion.reduced) return
+        const section = document.getElementById(hash.slice(1))
+        if (section) window.scrollTo({ top: destination(section), behavior: 'instant' })
+      }),
+    )
+  }
   document.querySelectorAll<HTMLElement>('nav').forEach(trace)
   let journey: gsap.core.Tween | undefined
   const stop = () => {
@@ -132,7 +152,7 @@ export function setupNavigation() {
         const bounds = section.getBoundingClientRect()
         if (bounds.top >= innerHeight || bounds.bottom <= 0) section.classList.add('incoming')
         const y = Math.min(
-          scrollY + section.getBoundingClientRect().top,
+          destination(section),
           document.documentElement.scrollHeight - innerHeight,
         )
         const heading = section.querySelector<HTMLElement>('h1, h2')!
