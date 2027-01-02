@@ -8,7 +8,7 @@ export function CinematicIntro(): boolean {
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const guard = root.dataset.cinematic
   if (guard) clearTimeout(Number(guard))
-  if (!overlay || !guard || media.matches || root.dataset.motion === 'reduced' || scrollY > 0) {
+  if (!overlay || !guard || media.matches || root.dataset.motion === 'reduced') {
     overlay?.remove()
     delete root.dataset.cinematic
     return false
@@ -117,7 +117,6 @@ export function CinematicIntro(): boolean {
     timeline.eventCallback('onComplete', finish)
     // Exclude the synchronous app setup from the first animation tick.
     gsap.ticker.tick()
-    sessionStorage.setItem('jps-intro', '1')
     timeline.play()
     return true
   } catch {

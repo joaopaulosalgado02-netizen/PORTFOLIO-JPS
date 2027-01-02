@@ -19,10 +19,11 @@
       // Decide before first paint, including on a cold module cache.
       try {
         const root = document.documentElement
-        if ((!location.hash || location.hash === '#inicio') &&
+        const navigation = performance.getEntriesByType('navigation')[0]?.type
+        const home = !location.hash || location.hash === '#inicio'
+        if ((navigation === 'reload' || (home && navigation !== 'back_forward')) &&
             root.dataset.motion !== 'reduced' &&
-            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-            !sessionStorage.getItem('jps-intro')) {
+            !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           root.dataset.cinematic = String(setTimeout(() => {
             delete root.dataset.cinematic
             document.getElementById('cinematic-intro')?.remove()

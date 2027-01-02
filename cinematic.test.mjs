@@ -73,8 +73,8 @@ try {
     // Wall-clock time includes scheduling delays on a software renderer.
     assert(result.ms >= 2400 && result.ms <= 2700, JSON.stringify(result))
     await page.reload()
-    await page.waitForSelector('.card', { state: 'attached' })
-    assert.equal(await page.evaluate(() => window.probe.runs), 0)
+    await page.waitForFunction(() => window.probe.ms, undefined, { timeout: 7000 })
+    assert.equal(await page.evaluate(() => window.probe.runs), 1)
     assert.equal(await page.locator('#cinematic-intro').count(), 0)
     await page.evaluate(() =>
       document.getElementById('projetos').scrollIntoView({ behavior: 'instant' }),
@@ -85,6 +85,18 @@ try {
     })
     assert(Math.abs(margins[0] - margins[1]) < width * 0.013)
     if (width < 700) assert(margins.every((m) => Math.abs(m - width * 0.05) < 3))
+    if (width === 390 || width === 1440) {
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await page.click('header a[href="#projetos"]')
+      await page.waitForFunction(
+        () => Math.abs(document.querySelector('#projetos').getBoundingClientRect().top) < 2,
+      )
+      assert.equal(await page.locator('#cinematic-intro').count(), 0)
+      await page.reload()
+      await page.waitForFunction(() => window.probe.ms, undefined, { timeout: 7000 })
+      assert.equal(await page.evaluate(() => window.probe.runs), 1)
+      assert.equal(await page.evaluate(() => location.hash), '#projetos')
+    }
     assert.deepEqual(errors, [])
     console.log('OK', width, Math.round(result.ms), 'ms', margins.map(Math.round))
     await page.close()
