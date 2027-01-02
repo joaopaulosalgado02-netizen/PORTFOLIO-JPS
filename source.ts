@@ -31,7 +31,7 @@ const examples: Record<string, string[]> = {
     'Project carousel',
     portfolioCSS.slice(0, portfolioCSS.indexOf('/* Hardware */')).trim(),
   ],
-  about: ['style.css', 'Colunas da biografia', 'About columns', css('.about-stage')],
+  about: ['style.css', 'Colunas da biografia', 'About columns', css('#sobre')],
   footer: ['style.css', 'Área de contato', 'Contact section', css('footer')],
   order: [
     'flows.ts · DiPaula',

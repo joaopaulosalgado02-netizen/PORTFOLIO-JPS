@@ -217,7 +217,7 @@ details p {
   padding-block: 3vw;
 }
 .showcase {
-  width: min(100%, 99svh);
+  width: 100%;
   transform-origin: top left;
   box-shadow:
     0 2.4vw 4vw -1.2vw #0004,
@@ -227,7 +227,7 @@ details p {
   aspect-ratio: 1440/900;
 }
 .phone {
-  width: min(30svh, 56%);
+  width: min(32svh, 70%);
   border: 6px solid #191916;
   border-radius: clamp(22px, 2vw, 45px);
   transform-origin: center;
@@ -300,11 +300,11 @@ details p {
     padding: 24px 0 18px;
   }
   .showcase {
-    width: min(100%, 590px);
+    width: 100%;
     border-radius: 6px;
   }
   .phone {
-    width: min(52%, 222px);
+    width: min(65%, 32svh, 300px);
     border-width: 4px;
     border-radius: 22px;
   }

@@ -15,62 +15,56 @@
         if (localStorage.getItem('jps-motion') === 'reduced') document.documentElement.dataset.motion = 'reduced'
       } catch {}
     </script>
+    <script>
+      // Decide before first paint, including on a cold module cache.
+      try {
+        const root = document.documentElement
+        if ((!location.hash || location.hash === '#inicio') &&
+            root.dataset.motion !== 'reduced' &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !sessionStorage.getItem('jps-intro')) {
+          root.dataset.cinematic = String(setTimeout(() => {
+            delete root.dataset.cinematic
+            document.getElementById('cinematic-intro')?.remove()
+          }, 5500))
+        }
+      } catch {}
+    </script>
     <style>
-      /* This first-paint layout ships in the HTML so it also covers a slow JS bundle. */
-      #boot {
-        --base:#f6f3eb;
-        --shape:#e6e2d9;
-        display:grid;
-        grid-template-columns:46% auto;
-        grid-template-rows:13% 1fr 14%;
-        align-items:center;
-        background:var(--base);
-        position:fixed;
-        inset:0;
-        z-index:20;
-        padding:0 5vw;
-        pointer-events:none;
-        overflow:hidden;
-        animation:boot-expire 12s step-end forwards!important;
+      #cinematic-intro { display:none }
+      html[data-cinematic] { overscroll-behavior:none }
+      html[data-cinematic="locked"] { overflow:hidden }
+      html[data-cinematic="gutter"] { overflow:hidden; scrollbar-gutter:stable }
+      html[data-cinematic] #cinematic-intro {
+        --ground:#f6f3eb; --letter:#191916;
+        display:block; position:fixed; inset:0; width:100vw; height:100%;
+        z-index:1000; touch-action:none; user-select:none; overflow:hidden;
       }
-      .dark #boot {--base:#171817;--shape:#292a27}
-      .dark #boot:after {opacity:.09}
-      [data-motion="reduced"] #boot:after {display:none}
-      #boot>div {display:flex;align-items:center;justify-content:space-between;grid-column:1/-1}
-      #boot b {display:block;background:var(--shape);border-radius:1vw;width:14%;height:1.2vw}
-      #boot b:first-child{width:6%;height:2.4vw}
-      #boot aside b:nth-child(2),#boot aside b:nth-child(3){width:86%;height:7vw;margin:1.7vw 0}
-      #boot aside b:nth-child(3){width:67%}
-      #boot aside b:first-child{width:27%;height:.85vw;margin-bottom:3.2vw}
-      #boot aside b:last-child{width:55%;margin-top:3.3vw}
-      #boot figure{
-        margin:auto;aspect-ratio:1;width:min(40vw,63svh);
-        border-radius:50%;
-        background:repeating-radial-gradient(circle,transparent 0 3%,var(--shape) 3.3% 3.8%,transparent 4.1% 6%);
-        mask:radial-gradient(circle,transparent 12%,#000 36% 56%,transparent 71%);
-      }
-      #boot:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,#fff6,transparent 68%);animation:boot-glint 1.65s ease-in-out infinite}
-      @keyframes boot-glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-      @keyframes boot-expire{to{visibility:hidden}}
-      @media(max-width:760px){
-        #boot{grid-template-columns:auto;grid-template-rows:10% 35% 1fr 9%}
-        #boot b{width:24%;height:3vw}
-        #boot b:first-child{width:11%;height:5vw}
-        #boot aside b:first-child{height:2vw}
-        #boot aside b:nth-child(2),#boot aside b:nth-child(3){height:min(14vw,9vh);width:76%;margin:3vw 0}
-        #boot aside b:nth-child(3){width:61%}
-        #boot figure{width:min(87vw,44svh)}
-      }
-      @media(scripting:none){#boot{display:none}}
+      html.dark[data-cinematic] #cinematic-intro { --ground:#171817; --letter:#f5f3ea }
+      #cinematic-intro:not([data-ready]) { background:var(--ground) }
+      #cinematic-intro:not([data-ready]) .opening, #cinematic-intro[data-ready] .poster { display:none }
     </style>
   </head>
   <body>
-    <div id="boot" aria-hidden="true">
-      <div><b></b><b></b><b></b></div>
-      <aside><b></b><b></b><b></b><b></b></aside>
-      <figure></figure>
-      <div><b></b><b></b><b></b></div>
-    </div>
+    <svg id="cinematic-intro" aria-hidden="true" focusable="false" viewBox="-133.3333 0 1066.6666 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- JPS. The uninterrupted stem of the P spans x=252..346, y=4..296. -->
+        <path id="jps-type" fill-rule="evenodd" d="
+          M145 4H239V190C239 262 193 300 119 300C42 300 0 261 0 192V167H91V190C91 215 101 226 119 226C138 226 145 214 145 190Z
+          M252 4H398C470 4 515 43 515 110C515 176 470 216 398 216H346V296H252Z
+          M346 76V145H384C409 145 422 133 422 110C422 88 409 76 384 76Z
+          M792 95H700C698 74 682 65 656 65C633 65 620 72 620 85C620 98 638 103 677 110C751 123 800 141 800 203C800 268 743 300 658 300C565 300 519 263 517 196H611C614 220 632 232 661 232C687 232 703 225 703 211C703 197 683 192 644 185C575 173 526 154 526 94C526 35 576 0 658 0C740 0 789 32 792 95Z"/>
+        <mask id="jps-window" maskUnits="userSpaceOnUse" mask-type="luminance">
+          <rect width="100%" height="100%" fill="white"/>
+          <use href="#jps-type" fill="black" id="jps-cut"/>
+        </mask>
+      </defs>
+      <use class="poster" href="#jps-type" fill="var(--letter)"/>
+      <g class="opening">
+        <rect id="jps-ink" width="100%" height="100%" fill="var(--letter)"/>
+        <rect width="100%" height="100%" fill="var(--ground)" mask="url(#jps-window)"/>
+      </g>
+    </svg>
     <a class="logo" href="#inicio" aria-label="João Paulo">jps.</a>
     <main>
       <section class="hero" id="inicio">

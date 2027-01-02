@@ -145,9 +145,6 @@
   .case .exhibit {
     scroll-margin-top: 48px;
   }
-  .case .phone {
-    width: min(55%, 230px);
-  }
   .case article {
     padding-top: 14px;
   }

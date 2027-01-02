@@ -35,7 +35,7 @@ function trace(nav: HTMLElement) {
 const sequences: Record<string, string> = {
   inicio: '.eyebrow, .intro p, .art, .foot',
   projetos: '.works',
-  sobre: '.to-work',
+  sobre: 'p',
   contato: '.email, .signature, nav, .profiles a, .fine-print',
 }
 
@@ -80,7 +80,7 @@ function enter(section: HTMLElement, heading: HTMLElement) {
       { ...timing, delay, duration: image ? 840 : 560 },
     )
   })
-  section.querySelector('h1 svg, .invitation h2 svg')?.animate(
+  section.querySelector('h1 svg, h2 svg')?.animate(
     [
       { rotate: '-125deg', scale: '.45' },
       { rotate: '0deg', scale: '1' },
@@ -90,27 +90,7 @@ function enter(section: HTMLElement, heading: HTMLElement) {
   cleanup = window.setTimeout(finishLanding, 2200)
 }
 
-function destination(section: HTMLElement) {
-  if (section.id === 'inicio') return 0
-  if (section.id === 'sobre') {
-    const start = section.closest<HTMLElement>('.reading-track')?.dataset.readStart
-    if (start !== undefined) return Number(start)
-  }
-  return scrollY + section.getBoundingClientRect().top
-}
-
 export function setupNavigation() {
-  // Resolve deep links after the biography's measured scroll space is in place.
-  const hash = location.hash
-  if (['#sobre', '#projetos', '#contato'].includes(hash)) {
-    document.fonts.ready.then(() =>
-      requestAnimationFrame(() => {
-        if (location.hash !== hash || motion.reduced) return
-        const section = document.getElementById(hash.slice(1))
-        if (section) window.scrollTo({ top: destination(section), behavior: 'instant' })
-      }),
-    )
-  }
   document.querySelectorAll<HTMLElement>('nav').forEach(trace)
   let journey: gsap.core.Tween | undefined
   const stop = () => {
@@ -152,7 +132,7 @@ export function setupNavigation() {
         const bounds = section.getBoundingClientRect()
         if (bounds.top >= innerHeight || bounds.bottom <= 0) section.classList.add('incoming')
         const y = Math.min(
-          destination(section),
+          scrollY + section.getBoundingClientRect().top,
           document.documentElement.scrollHeight - innerHeight,
         )
         const heading = section.querySelector<HTMLElement>('h1, h2')!

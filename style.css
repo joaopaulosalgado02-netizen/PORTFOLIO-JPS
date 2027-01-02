@@ -304,7 +304,7 @@ p {
 [hidden] {
   display: none;
 }
-#rest section:where(:not(.hero)),
+#rest section,
 footer {
   margin: 0 var(--pad);
   padding: max(7vw, calc(var(--head) / 2 + 28px)) 0 7vw;
@@ -354,72 +354,12 @@ small {
   margin-top: 0.3em;
   font-weight: 420;
 }
-#rest #sobre {
-  padding: 0;
-}
-.about-stage {
-  padding: max(7vw, calc(var(--head) / 2 + 28px)) 0 7vw;
+#sobre {
   display: grid;
   min-height: 100svh;
   align-content: center;
   grid-template-columns: 1fr 1.6fr;
-}
-#sobre h2 {
-  position: relative;
-  width: fit-content;
-}
-#sobre h2 svg {
-  position: absolute;
-  top: 104%;
-  width: 100%;
-  left: 0;
-  display: none;
-}
-@media screen and (prefers-reduced-motion: no-preference) {
-  .logo.over-copy:not(:focus-visible) {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .reading-frame {
-    position: sticky;
-  }
-  .reading-track {
-    overflow-anchor: none;
-  }
-  [data-motion='full'] #sobre h2 svg {
-    display: block;
-  }
-}
-@media screen and (min-width: 761px) and (min-height: 551px) and (prefers-reduced-motion: no-preference) {
-  /* Keep the heading and its underline visible at the first line's stop. */
-  [data-motion='full'] #sobre h2 {
-    top: -0.72em;
-  }
-}
-@media (max-height: 550px) and (orientation: landscape) {
-  #sobre .about-stage {
-    grid-template-columns: 1fr 2.5fr;
-    padding-block: 18px;
-  }
-  #sobre .about-stage h2 {
-    margin-top: 55px;
-    font-size: 6vw;
-  }
-  #sobre .about-stage p:first-child {
-    font-size: clamp(18px, 5svh, 26px);
-  }
-  #sobre .about-stage p:not(:first-child) {
-    font-size: 15px;
-    line-height: 1.32;
-  }
-  #sobre .about-stage p {
-    margin-bottom: 0.6em;
-  }
-}
-@media print {
-  #sobre .reading-letter {
-    opacity: 1 !important;
-  }
+
 }
 #sobre p {
   font-size: clamp(18px, 1.5vw, 32px);
@@ -532,22 +472,18 @@ html:has(dialog[open]) {
   .drag {
     display: none;
   }
-  .about-stage {
-    padding: 76px 0 48px;
-    grid-template-columns: 1fr;
+  #sobre {
+    display: block;
   }
   h2 {
     font-size: 13vw;
   }
-  #rest section:where(:not(.hero)),
+  #rest section,
   footer {
     padding-block: 65px 55px;
   }
-  #sobre p {
-    font-size: clamp(18px, 5vw, 23px);
-  }
   #sobre p:first-child {
-    font-size: clamp(25px, 7.3vw, 40px);
+    font-size: 7.3vw;
   }
 
 }

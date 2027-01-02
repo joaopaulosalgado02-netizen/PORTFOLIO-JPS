@@ -1,4 +1,4 @@
-import { mountAbout } from './about'
+import { CinematicIntro } from './CinematicIntro'
 import { setupNavigation } from './navigation'
 import { portfolio, mountPortfolio } from './portfolio'
 import { motion, reveal, motionLabel } from './motion'
@@ -22,31 +22,23 @@ const dialog = document.createElement('dialog')
 document.body.append(dialog)
 dialog.setAttribute('aria-labelledby', 'caseName')
 $('#rest').innerHTML = `
-<div class="reading-track"><div class="reading-frame"><div class="reading-sheet">
-<section id="sobre"><div class="about-stage">
-<h2>${tr('Sobre', 'About')}<svg aria-hidden="true" viewBox="0 0 215 18" fill="none" stroke-linecap="round">
-<path id="reading-line" pathLength="1" d="M2 10C50 10 59 -3 111 5S165 11 211 8"/>
-<use href="#reading-line" stroke="var(--hair)" stroke-width="2"/>
-<use class="reading-path" href="#reading-line" stroke="var(--fire)" stroke-width="3" stroke-dasharray="1"/>
-</svg></h2>
+<section id="sobre">
+<h2>${tr('Sobre', 'About')}</h2>
 <div><p>${tr('Sou João, estudante de desenvolvimento de software. Na web, crio sites para empresas. No mobile, meu foco é Flutter e Dart.', 'I’m João, a software development student. I build websites for businesses and focus on Flutter and Dart for mobile apps.')}</p>
 <p>${tr('Gosto de começar pelo que a pessoa veio fazer. Na DiPaula, por exemplo, ela pode montar um pedido enquanto navega pela vitrine e levar a seleção direto para o WhatsApp.', 'I like to start with what someone came to do. On DiPaula, for instance, visitors can build an order while browsing the storefront and take their selection straight to WhatsApp.')}</p>
 <p>${tr('Concluí uma formação em Flutter e Dart pela Udemy. Hoje também estudo Java e Supabase e pratico a integração de aplicativos com bancos de dados.', 'I completed a Flutter and Dart course on Udemy. I’m also studying Java and Supabase and practicing connecting apps to databases.')}</p>
 <a href="#projetos" class="to-work">${tr('Explorar projetos','Explore work')}<i class="down"></i></a>
-</div></div>
-</section></div></div></div>
+</div>
+</section>
 ${portfolio(tr)}
 ${contact(tr)}`
-$('.reading-sheet').prepend($('#inicio'))
 setupFooter()
 setup()
 setupNavigation()
-const about = mountAbout()
 const show = createGallery(dialog, () => english)
 mountPortfolio(show)
 const lang = $('#lang')
 lang.onclick = () => {
-  about.reset()
   english = !english
   $('#theme').title = $('#theme').ariaLabel = english ? 'Dark mode' : 'Modo escuro'
   document.documentElement.lang = english ? 'en' : 'pt-BR'
@@ -61,7 +53,6 @@ lang.onclick = () => {
     el.dataset.label ??= el.ariaLabel!
     el.ariaLabel = english ? ['Sound', 'Top'][i] : el.dataset.label
   })
-  about.render()
   motionLabel()
   all('header nav, .intro p, h1 span:last-child').forEach((el, i) => reveal(el, 8, 35 * i))
 }
@@ -95,11 +86,12 @@ installFlow(model, (n) => {
 })
 motion.events.addEventListener('change', () => {
   if (motion.reduced) {
-    for (const tween of gsap.getTweensOf('h1 span,.art,footer h2,.screen'))
+    for (const tween of gsap.getTweensOf('h1 span,.art,#sobre p,footer h2,.screen'))
       tween.progress(1)
   }
 })
-if (!motion.reduced) {
+const cinematic = CinematicIntro()
+if (!cinematic && !motion.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.from('h1 span', {
     clipPath: 'inset(0 0 100% 0)',
     y: 32,
@@ -119,7 +111,7 @@ const observer = new IntersectionObserver(
     }),
   { threshold: 0.08 },
 )
-all('footer h2').forEach((el) => observer.observe(el))
+all('#sobre p,footer h2').forEach((el) => observer.observe(el))
 
-document.getElementById('boot')?.remove()
+
 

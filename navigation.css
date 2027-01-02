@@ -43,7 +43,7 @@ nav a {
 }
 
 /* Keep the space in the layout while the destination is still outside the viewport. */
-.incoming#projetos > :not(.inspect),
+.incoming:is(#projetos, #sobre) > :not(.inspect),
 .incoming:is(#contato) > :not(.inspect),
 .incoming#inicio :is(.stage, .foot) {
   opacity: 0;
@@ -56,6 +56,7 @@ nav a {
 .arriving h1 {
   position: relative;
 }
+.arriving#sobre h2::after,
 .arriving .invitation h2::after,
 .arriving h1::after {
   content: '';
